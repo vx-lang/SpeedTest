@@ -108,17 +108,18 @@ struct Node {
   item : i64,
 }
 
+// It makes the node first and then its children, as the C and Rust programs do. One `get_mut`
+// does both stores, because two `n.get_mut().left = ..` statements get E4004 (Vx #4287).
 fn make_tree(item : i64, depth : i32) -> Box<Node> {
-  if depth > 0 {
-    let left = make_tree(2 * item + 1, depth - 1);
-    let right = make_tree(2 * item + 2, depth - 1);
-    return Box<Node>::new(Node {
-      left : Option<Box<Node>>::Some(left), right : Option<Box<Node>>::Some(right), item : item
-    });
-  }
-  return Box<Node>::new(Node {
+  let mut n = Box<Node>::new(Node {
     left : Option<Box<Node>>::None(), right : Option<Box<Node>>::None(), item : item
   });
+  if depth > 0 {
+    let node = n.get_mut();
+    node.left = Option<Box<Node>>::Some(make_tree(2 * item + 1, depth - 1));
+    node.right = Option<Box<Node>>::Some(make_tree(2 * item + 2, depth - 1));
+  }
+  return n;
 }
 
 fn check_tree(n : &Node) -> i64 {
