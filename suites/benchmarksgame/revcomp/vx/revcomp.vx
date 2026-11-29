@@ -1,0 +1,190 @@
+// The Computer Language Benchmarks Game, reverse-complement, in Vx.
+// It reads all of the input, and then writes each line of the output from at most two lines of
+// the input, read backwards through a table of complements. The lines are jobs for one task per
+// CPU.
+import core::option;
+import core::ptr;
+import core::result;
+import core::slice;
+import std::io;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+extern "C" {
+  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
+}
+
+// The number of CPUs that the program may run on. Vx has no function for this yet.
+fn cpu_count() -> i64 {
+  let mut mask = Vec<u64>::new();
+  for _i in 0..16 {
+    mask.push(0u64);
+  }
+  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
+    return 1;
+  }
+  let mut n : i64 = 0;
+  for i in 0..16 {
+    n += mask[i].count_ones() as i64;
+  }
+  return n;
+}
+
+fn read_all(input : &mut Stdin) -> Vec<u8> {
+  let mut data = Vec<u8>::with_capacity(1048576);
+  let mut chunk : Vec<u8> = unsafe { Vec<u8>::zeroed(1048576) };
+  loop {
+    let got = input.read(&mut chunk).unwrap() as i32;
+    if got == 0 {
+      break;
+    }
+    // Vec has no safe method that appends part of another Vec yet.
+    unsafe { data.extend_from_raw(chunk.as_mut_ptr() as *const u8, got); }
+  }
+  return data;
+}
+
+// The index of the first `byte` in `data` from `from` on, or the length of `data`. Vx has no safe
+// method yet that finds a byte in a Vec or a Slice.
+fn find(data : &Vec<u8>, byte : u8, from : i32) -> i32 {
+  let rest = data.len() - from;
+  let p = add(data.as_mut_ptr() as *const u8, from as usize);
+  match unsafe { find_byte(p, byte, rest as usize) } {
+    Option<usize>::Some(at) => {
+      return from + at as i32;
+    },
+    Option<usize>::None => {
+      return data.len();
+    }
+  }
+}
+
+fn complements() -> Vec<u8> {
+  let mut t = Vec<u8>::with_capacity(256);
+  for i in 0..256 {
+    t.push(i as u8);
+  }
+  // A literal is a C string, and Vx has no safe way yet to make a String of one.
+  let from_text = unsafe {
+    String::from_c_str("ACGTUMRWSYKVHDBNacgtumrwsykvhdbn")
+  };
+  let to_text = unsafe {
+    String::from_c_str("TGCAAKYWSRMBDHVNTGCAAKYWSRMBDHVN")
+  };
+  let from = from_text.to_bytes();
+  let to = to_text.to_bytes();
+  for i in 0..from.len() {
+    t.set(from[i] as i32, to[i]);
+  }
+  return t;
+}
+
+// A part of the output: lines `from_line` to `to_line` of the sequence whose `len` letters
+// start at `start` in the input.
+struct Lines {
+  start : i32,
+  len : i32,
+  from_line : i32,
+  to_line : i32,
+}
+
+fn write_lines(data : &Vec<u8>, table : &Vec<u8>, part : &Lines) -> Vec<u8> {
+  // A length known while compiling, so that `comp[b]` needs no range check.
+  let comp = table.slice(0, 256);
+  let len = part.len;
+  let mut end = part.to_line * 60;
+  if end > len {
+    end = len;
+  }
+  let first = part.from_line * 60;
+  let mut out : Vec<u8> = unsafe {
+    Vec<u8>::zeroed(end - first + part.to_line - part.from_line)
+  };
+  let mut pos = 0;
+  let mut k = first;
+  while k < end {
+    let mut line_end = k + 60;
+    if line_end > end {
+      line_end = end;
+    }
+    // Letter `k` of the output is the complement of letter `len - 1 - k` of the input.
+    let mut s = len - 1 - k;
+    while k < line_end {
+      let mut take = s % 60 + 1;
+      if take > line_end - k {
+        take = line_end - k;
+      }
+      let raw = part.start + s + s / 60;
+      let src = data.slice(raw + 1 - take, raw + 1);
+      for t in 0..take {
+        out[pos + t] = comp[src[take - 1 - t] as i32];
+      }
+      pos += take;
+      k += take;
+      s -= take;
+    }
+    out[pos] = 10u8;
+    pos += 1;
+  }
+  return out;
+}
+
+fn main(root : Root) -> i32 {
+  let mut input = root.stdin;
+  let mut out = root.stdout;
+  let data = read_all(&mut input);
+  let table = complements();
+  let n = data.len();
+  let mut i = 0;
+  while i < n {
+    // The header line goes out as it is.
+    let header_end = find(&data, 10u8, i);
+    let mut header = Vec<u8>::with_capacity(header_end + 1 - i);
+    for h in i..header_end + 1 {
+      header.push(data[h]);
+    }
+    out.write_all(&header).unwrap();
+    let start = header_end + 1;
+    let stop = find(&data, 62u8, start);
+    // Each line has 60 letters and a newline, except the last one, which can be shorter.
+    let raw = stop - start;
+    let lines = (raw + 60) / 61;
+    let len = raw - lines;
+    // Rounds of jobs. Each round writes its output before the next one starts, so that the next
+    // round reuses the same memory.
+    let threads = cpu_count();
+    let lines_per_job = 1024;
+    let per_round = lines_per_job * 4 * (threads as i32);
+    let mut round = 0;
+    while round < lines {
+      let mut round_end = round + per_round;
+      if round_end > lines {
+        round_end = lines;
+      }
+      let mut parts = Vec<Lines>::new();
+      let mut l = round;
+      while l < round_end {
+        let mut to = l + lines_per_job;
+        if to > round_end {
+          to = round_end;
+        }
+        parts.push(Lines {
+          start : start, len : len, from_line : l, to_line : to
+        });
+        l = to;
+      }
+      let result : Result<Vec<Vec<u8>>, RunJobsError> = run_jobs(&parts, threads, | p : &Lines | -> Vec<u8> {
+        write_lines(&data, &table, p)
+      });
+      let pieces = result.unwrap();
+      for p in 0..pieces.len() {
+        out.write_all(pieces.get_ref(p)).unwrap();
+      }
+      round = round_end;
+    }
+    i = stop;
+  }
+  return 0;
+}

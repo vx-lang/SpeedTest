@@ -1,0 +1,18 @@
+[package]
+name = "knucleotide"
+version = "0.0.0"
+# The site builds with rustc and no --edition flag, which means edition 2015.
+edition = "2015"
+publish = false
+autobins = false
+
+[[bin]]
+name = "knucleotide"
+path = "knucleotide.rust-7.rs"
+
+[dependencies]
+futures = "=0.1.31"
+tokio-threadpool = "=0.1.18"
+itertools = "=0.14.0"
+num = "=0.4.3"
+hashbrown = "=0.15.2"

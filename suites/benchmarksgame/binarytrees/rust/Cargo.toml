@@ -1,0 +1,15 @@
+[package]
+name = "binarytrees"
+version = "0.0.0"
+# The site builds with rustc and no --edition flag, which means edition 2015.
+edition = "2015"
+publish = false
+autobins = false
+
+[[bin]]
+name = "binarytrees"
+path = "binarytrees.rust-5.rs"
+
+[dependencies]
+bumpalo = "=3.17.0"
+rayon = "=1.10.0"

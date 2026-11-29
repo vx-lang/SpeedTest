@@ -1,0 +1,119 @@
+// The Computer Language Benchmarks Game, mandelbrot, in Vx.
+// It works on the 8 pixels of one output byte at a time, in arrays of 8, so that LLVM can use one
+// vector register for them. The rows are jobs for one task per CPU.
+import core::option;
+import core::result;
+import core::slice;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+extern "C" {
+  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
+}
+
+// The number of CPUs that the program may run on. Vx has no function for this yet.
+fn cpu_count() -> i64 {
+  let mut mask = Vec<u64>::new();
+  for _i in 0..16 {
+    mask.push(0u64);
+  }
+  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
+    return 1;
+  }
+  let mut n : i64 = 0;
+  for i in 0..16 {
+    n += mask[i].count_ones() as i64;
+  }
+  return n;
+}
+
+// One step for each of the 8 pixels: `sum` gets |z|^2, and z becomes z^2 + c.
+fn step(r : &mut Tensor<f64, [8]>, i : &mut Tensor<f64, [8]>, sum : &mut Tensor<f64, [8]>,
+cr : &Tensor<f64, [8]>, ci : f64) -> void {
+  for k in 0..8 {
+    let r2 = r[k] * r[k];
+    let i2 = i[k] * i[k];
+    let ri = r[k] * i[k];
+    sum[k] = r2 + i2;
+    r[k] = r2 - i2 + cr[k];
+    i[k] = ri + ri + ci;
+  }
+}
+
+// The byte of 8 pixels with real parts `cr` and imaginary part `ci`. A bit is 1 when the pixel
+// stays inside |z| <= 2 for 50 steps.
+fn byte_of_8(cr : &Tensor<f64, [8]>, ci : f64) -> u8 {
+  let mut r : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
+  let mut i : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
+  let mut sum : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
+  for k in 0..8 {
+    r[k] = cr[k];
+    i[k] = ci;
+  }
+  // 6 rounds of 8 steps. After a round where each pixel is out, the byte is 0.
+  for _round in 0..6 {
+    for _s in 0..8 {
+      step(&mut r, &mut i, &mut sum, cr, ci);
+    }
+    let mut inside = false;
+    for k in 0..8 {
+      inside = inside || sum[k] <= 4.0;
+    }
+    if !inside {
+      return 0u8;
+    }
+  }
+  step(&mut r, &mut i, &mut sum, cr, ci);
+  step(&mut r, &mut i, &mut sum, cr, ci);
+  let mut bits : u8 = 0u8;
+  for k in 0..8 {
+    bits = bits << 1u8;
+    if sum[k] <= 4.0 {
+      bits = bits | 1u8;
+    }
+  }
+  return bits;
+}
+
+fn main(root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let mut n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  n = (n + 7) / 8 * 8;
+  let scale : f64 = 2.0 / f64::from(n);
+  // The real part of each pixel of a row, 8 at a time.
+  let mut cr = Vec<Tensor<f64, [8]>>::new();
+  for x8 in 0..n / 8 {
+    let mut t : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
+    for k in 0..8 {
+      t[k] = scale * f64::from(x8 * 8 + k) - 1.5;
+    }
+    cr.push(t);
+  }
+  let mut rows = Vec<i32>::new();
+  for y in 0..n {
+    rows.push(y);
+  }
+  let result : Result<Vec<Vec<u8>>, RunJobsError> = run_jobs(&rows, cpu_count(), | y : &i32 | -> Vec<u8> {
+    let ci : f64 = scale * f64::from(*y) - 1.0;
+    let mut out = Vec<u8>::with_capacity(n / 8);
+    for x8 in 0..n / 8 {
+      out.push(byte_of_8(cr.get_ref(x8), ci));
+    }
+    out
+  });
+  let pixels = result.unwrap();
+  let mut image = Vec<u8>::with_capacity(n / 8 * n);
+  for y in 0..pixels.len() {
+    let row = pixels.get_ref(y);
+    // Vec has no safe method that appends another Vec yet.
+    unsafe {
+      image.extend_from_raw(row.as_mut_ptr() as *const u8, row.len());
+    }
+  }
+  print!("P4\n{} {}\n", n, n);
+  let mut stdout = root.stdout;
+  stdout.write_all(&image).unwrap();
+  return 0;
+}

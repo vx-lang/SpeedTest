@@ -1,0 +1,16 @@
+[package]
+name = "pidigits"
+version = "0.0.0"
+# The site builds with rustc and no --edition flag, which means edition 2015.
+edition = "2015"
+publish = false
+autobins = false
+
+[[bin]]
+name = "pidigits"
+path = "pidigits.rust-4.rs"
+
+[dependencies]
+rug = { version = "=1.27.0", default-features = false, features = ["integer"] }
+# Link the GMP of the system, as the C, C++, Python and OCaml programs do.
+gmp-mpfr-sys = { version = "=1.6.4", default-features = false, features = ["use-system-libs"] }

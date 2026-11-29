@@ -1,0 +1,176 @@
+// The Computer Language Benchmarks Game, fannkuch-redux, in Vx.
+// A permutation of at most 16 values is 16 four-bit fields of a u64, value 0 in the low bits.
+// So a flip of the first k values is a few shifts and masks. The permutations are split into
+// blocks, and the blocks are jobs for one task per CPU.
+import core::option;
+import core::result;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+extern "C" {
+  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
+}
+
+// The number of CPUs that the program may run on. Vx has no function for this yet.
+fn cpu_count() -> i64 {
+  let mut mask = Vec<u64>::new();
+  for _i in 0..16 {
+    mask.push(0u64);
+  }
+  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
+    return 1;
+  }
+  let mut n : i64 = 0;
+  for i in 0..16 {
+    n += mask[i].count_ones() as i64;
+  }
+  return n;
+}
+
+// The value at position `i`.
+fn at(p : u64, i : u64) -> u64 {
+  return (p >> (4u64 * i)) & 15u64;
+}
+
+// The 16 fields in the opposite order.
+fn reverse_fields(p : u64) -> u64 {
+  let b = p.swap_bytes();
+  return ((b >> 4u64) & 0x0F0F0F0F0F0F0F0Fu64) | ((b & 0x0F0F0F0F0F0F0F0Fu64) << 4u64);
+}
+
+// The first `k` values move one place to the front, and the first value goes to place k - 1.
+fn rotate(p : u64, k : u64) -> u64 {
+  let low = (1u64 << (4u64 * k)) - 1u64;
+  let first = p & 15u64;
+  return (p & !low) | ((p & low) >> 4u64) | (first << (4u64 * (k - 1u64)));
+}
+
+struct Block {
+  first : i64,
+  count : i64,
+}
+
+struct Result2 {
+  checksum : i64,
+  max_flips : i64,
+}
+
+fn run_block(n : i32, block : &Block) -> Result2 {
+  // The permutation number `block.first`, from its digits in the factorial number system.
+  let mut fact : Tensor<i64, [17]> = Tensor<i64, [17]>::new();
+  fact[0] = 1;
+  for i in 1..17 {
+    fact[i] = fact[i - 1] * i64::from(i);
+  }
+  let mut count : Tensor<i64, [16]> = Tensor<i64, [16]>::new();
+  let mut p : u64 = 0u64;
+  for i in 0..n {
+    p = p | (u64::from(i as u32) << (4u64 * u64::from(i as u32)));
+  }
+  let mut idx = block.first;
+  let mut i = n - 1;
+  while i > 0 {
+    let d = idx / fact[i];
+    idx = idx % fact[i];
+    count[i] = d;
+    for _r in 0..d {
+      p = rotate(p, u64::from((i + 1) as u32));
+    }
+    i -= 1;
+  }
+  let mut checksum : i64 = 0;
+  let mut max_flips : i64 = 0;
+  let mut perm = block.first;
+  let end = block.first + block.count;
+  loop {
+    let mut first = p & 15u64;
+    if first != 0u64 {
+      let mut flips : i64 = 0;
+      // `t` and the same fields in the opposite order. A flip of the first k values of `t`
+      // takes them from `r`, and puts the old ones at the top of `r`. So no step reverses
+      // a whole word.
+      let mut t = p;
+      let mut r = reverse_fields(p);
+      while first != 0u64 {
+        let next = at(t, first);
+        let shift = 60u64 - 4u64 * first;
+        let low = 0xFFFFFFFFFFFFFFFFu64 >> shift;
+        let high = low << shift;
+        let t2 = (t & !low) | (r >> shift);
+        r = (r & !high) | ((t & low) << shift);
+        t = t2;
+        first = next;
+        flips += 1;
+      }
+      if perm % 2 == 0 {
+        checksum += flips;
+      } else {
+        checksum -= flips;
+      }
+      if flips > max_flips {
+        max_flips = flips;
+      }
+    }
+    perm += 1;
+    if perm == end {
+      break;
+    }
+    // The next permutation.
+    let mut layer = 1;
+    loop {
+      p = rotate(p, u64::from((layer + 1) as u32));
+      count[layer] += 1;
+      if count[layer] <= i64::from(layer) {
+        break;
+      }
+      count[layer] = 0;
+      layer += 1;
+    }
+  }
+  return Result2 {
+    checksum : checksum, max_flips : max_flips
+  };
+}
+
+fn main(_root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  let mut total : i64 = 1;
+  for i in 1..n + 1 {
+    total = total * i64::from(i);
+  }
+  // Many more blocks than CPUs, so that each CPU gets about the same work.
+  let mut size = total / 512;
+  if size < 1 {
+    size = 1;
+  }
+  let mut blocks = Vec<Block>::new();
+  let mut first : i64 = 0;
+  while first < total {
+    let mut c = size;
+    if first + c > total {
+      c = total - first;
+    }
+    blocks.push(Block {
+      first : first, count : c
+    });
+    first += c;
+  }
+  let result : Result<Vec<Result2>, RunJobsError> = run_jobs(&blocks, cpu_count(), | b : &Block | -> Result2 {
+    run_block(n, b)
+  });
+  let parts = result.unwrap();
+  let mut checksum : i64 = 0;
+  let mut max_flips : i64 = 0;
+  for k in 0..parts.len() {
+    let r = parts.get_ref(k);
+    checksum += r.checksum;
+    if r.max_flips > max_flips {
+      max_flips = r.max_flips;
+    }
+  }
+  println!("{}\nPfannkuchen({}) = {}", checksum, n, max_flips);
+  return 0;
+}

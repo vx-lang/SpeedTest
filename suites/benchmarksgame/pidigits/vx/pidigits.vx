@@ -1,0 +1,108 @@
+// The Computer Language Benchmarks Game, pidigits, in Vx.
+// It calls GMP for the big integers, as the C, C++ and Rust programs do. The steps are those of
+// the C program gcc #2.
+import core::ptr;
+import std::root;
+import std::string;
+import std::vec;
+
+// GMP's `mpz_t`.
+struct Mpz {
+  alloc : i32,
+  size : i32,
+  d : *mut u64,
+}
+
+// The names under which libgmp exports the `mpz_` functions of gmp.h.
+extern "C" {
+  fn __gmpz_init(x : *mut Mpz) -> void;
+  fn __gmpz_init_set_si(x : *mut Mpz, v : i64) -> void;
+  fn __gmpz_tdiv_q(q : *mut Mpz, n : *const Mpz, d : *const Mpz) -> void;
+  fn __gmpz_cmp(a : *const Mpz, b : *const Mpz) -> i32;
+  fn __gmpz_get_si(a : *const Mpz) -> i64;
+  fn __gmpz_mul_si(r : *mut Mpz, a : *const Mpz, b : i64) -> void;
+  fn __gmpz_mul(r : *mut Mpz, a : *const Mpz, b : *const Mpz) -> void;
+  fn __gmpz_add(r : *mut Mpz, a : *const Mpz, b : *const Mpz) -> void;
+}
+
+fn new_mpz() -> Mpz {
+  return Mpz {
+    alloc : 0, size : 0, d : null_mut<u64>()
+  };
+}
+
+fn main(_root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let n = i64::parse(&arg, 0, arg.len()).unwrap();
+  let mut n1 = new_mpz();
+  let mut n2 = new_mpz();
+  let mut d = new_mpz();
+  let mut u = new_mpz();
+  let mut v = new_mpz();
+  let mut w = new_mpz();
+  let pn1 = (&mut n1) as *mut Mpz;
+  let pn2 = (&mut n2) as *mut Mpz;
+  let pd = (&mut d) as *mut Mpz;
+  let pu = (&mut u) as *mut Mpz;
+  let pv = (&mut v) as *mut Mpz;
+  let pw = (&mut w) as *mut Mpz;
+  unsafe {
+    __gmpz_init(pu);
+    __gmpz_init(pv);
+    __gmpz_init_set_si(pw, 0);
+    __gmpz_init_set_si(pn1, 4);
+    __gmpz_init_set_si(pn2, 3);
+    __gmpz_init_set_si(pd, 1);
+  }
+  let mut k : i64 = 1;
+  let mut i : i64 = 0;
+  let mut line = String::new();
+  loop {
+    let same = unsafe {
+      __gmpz_tdiv_q(pu, pn1 as *const Mpz, pd as *const Mpz);
+      __gmpz_tdiv_q(pv, pn2 as *const Mpz, pd as *const Mpz);
+      __gmpz_cmp(pu as *const Mpz, pv as *const Mpz) == 0
+    };
+    if same {
+      let digit = unsafe { __gmpz_get_si(pu as *const Mpz) };
+      line.push_ascii((48 + digit) as u8);
+      i += 1;
+      if i % 10 == 0 {
+        println!("{}\t:{}", line, i);
+        line = String::new();
+      }
+      if i == n {
+        break;
+      }
+      // Take the digit out.
+      unsafe {
+        __gmpz_mul_si(pu, pu as *const Mpz, -10);
+        __gmpz_mul(pu, pd as *const Mpz, pu as *const Mpz);
+        __gmpz_mul_si(pn1, pn1 as *const Mpz, 10);
+        __gmpz_add(pn1, pn1 as *const Mpz, pu as *const Mpz);
+        __gmpz_mul_si(pn2, pn2 as *const Mpz, 10);
+        __gmpz_add(pn2, pn2 as *const Mpz, pu as *const Mpz);
+      }
+    } else {
+      // Take in the next term.
+      let k2 = k * 2;
+      unsafe {
+        __gmpz_mul_si(pu, pn1 as *const Mpz, k2 - 1);
+        __gmpz_add(pv, pn2 as *const Mpz, pn2 as *const Mpz);
+        __gmpz_mul_si(pw, pn1 as *const Mpz, k - 1);
+        __gmpz_add(pn1, pu as *const Mpz, pv as *const Mpz);
+        __gmpz_mul_si(pu, pn2 as *const Mpz, k + 2);
+        __gmpz_add(pn2, pw as *const Mpz, pu as *const Mpz);
+        __gmpz_mul_si(pd, pd as *const Mpz, k2 + 1);
+      }
+      k += 1;
+    }
+  }
+  if i % 10 != 0 {
+    for _s in 0..10 - n % 10 {
+      line.push_ascii(32u8);
+    }
+    println!("{}\t:{}", line, n);
+  }
+  return 0;
+}

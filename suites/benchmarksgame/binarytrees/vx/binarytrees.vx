@@ -1,0 +1,137 @@
+// The Computer Language Benchmarks Game, binary-trees, in Vx.
+// Each node is a Box of its own: Vx has no arena allocator yet. The trees of each depth are split
+// into jobs for one task per CPU.
+import core::option;
+import core::result;
+import std::box;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+extern "C" {
+  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
+}
+
+// The number of CPUs that the program may run on. Vx has no function for this yet.
+fn cpu_count() -> i64 {
+  let mut mask = Vec<u64>::new();
+  for _i in 0..16 {
+    mask.push(0u64);
+  }
+  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
+    return 1;
+  }
+  let mut n : i64 = 0;
+  for i in 0..16 {
+    n += mask[i].count_ones() as i64;
+  }
+  return n;
+}
+
+struct Node {
+  left : Option<Box<Node>>,
+  right : Option<Box<Node>>,
+}
+
+fn bottom_up_tree(depth : i32) -> Box<Node> {
+  let mut n = Box<Node>::new(Node {
+    left : Option<Box<Node>>::None(), right : Option<Box<Node>>::None()
+  });
+  if depth > 0 {
+    let node = n.get_mut();
+    node.left = Option<Box<Node>>::Some(bottom_up_tree(depth - 1));
+    node.right = Option<Box<Node>>::Some(bottom_up_tree(depth - 1));
+  }
+  return n;
+}
+
+// The number of nodes.
+fn check(n : &Node) -> i64 {
+  match &n.left {
+    Option<Box<Node>>::Some(l) => {
+      match &n.right {
+        Option<Box<Node>>::Some(r) => {
+          return 1 + check(l.get()) + check(r.get());
+        },
+        Option<Box<Node>>::None() => {
+          return 1;
+        }
+      }
+    },
+    Option<Box<Node>>::None() => {
+      return 1;
+    }
+  }
+}
+
+fn stretch(depth : i32) -> void {
+  let tree = bottom_up_tree(depth);
+  println!("stretch tree of depth {}\t check: {}", depth, check(tree.get()));
+}
+
+// `count` trees of `depth`: one job.
+struct Trees {
+  depth : i32,
+  count : i64,
+}
+
+fn main(_root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  let min_depth = 4;
+  let mut max_depth = n;
+  if min_depth + 2 > n {
+    max_depth = min_depth + 2;
+  }
+  // A function, so that the tree is freed before the next one is made.
+  stretch(max_depth + 1);
+  let long_lived = bottom_up_tree(max_depth);
+  // Each depth makes the same number of nodes, so each one is split into the same number of
+  // jobs.
+  let parts : i64 = 4 * cpu_count();
+  let mut jobs = Vec<Trees>::new();
+  let mut d = min_depth;
+  while d <= max_depth {
+    let iterations : i64 = 1i64 << ((max_depth - d + min_depth) as i64);
+    let mut per_job = iterations / parts;
+    if per_job < 1 {
+      per_job = 1;
+    }
+    let mut left = iterations;
+    while left > 0 {
+      let mut c = per_job;
+      if c > left {
+        c = left;
+      }
+      jobs.push(Trees {
+        depth : d, count : c
+      });
+      left -= c;
+    }
+    d += 2;
+  }
+  let result : Result<Vec<i64>, RunJobsError> = run_jobs(&jobs, cpu_count(), | t : &Trees | -> i64 {
+    let mut sum : i64 = 0;
+    for _i in 0..t.count {
+      let tree = bottom_up_tree(t.depth);
+      sum += check(tree.get());
+    }
+    sum
+  });
+  let sums = result.unwrap();
+  let mut k = 0;
+  d = min_depth;
+  while d <= max_depth {
+    let iterations : i64 = 1i64 << ((max_depth - d + min_depth) as i64);
+    let mut sum : i64 = 0;
+    while k < jobs.len() && jobs.get_ref(k).depth == d {
+      sum += sums.get(k);
+      k += 1;
+    }
+    println!("{}\t trees of depth {}\t check: {}", iterations, d, sum);
+    d += 2;
+  }
+  println!("long lived tree of depth {}\t check: {}", max_depth, check(long_lived.get()));
+  return 0;
+}
