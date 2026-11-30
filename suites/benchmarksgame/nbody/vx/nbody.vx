@@ -1,6 +1,6 @@
 // The Computer Language Benchmarks Game, n-body, in Vx.
-// The 10 pairs of bodies are in arrays, so that LLVM can do the square roots of all pairs with
-// vector instructions.
+// The differences of the 10 pairs of bodies are in arrays. LLVM does the 10 square roots of a step
+// one at a time.
 import std::root;
 import std::string;
 import std::vec;

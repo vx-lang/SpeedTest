@@ -1,60 +1,61 @@
 // The Computer Language Benchmarks Game, mandelbrot, in Vx.
-// It works on the 8 pixels of one output byte at a time, in arrays of 8, so that LLVM can use one
-// vector register for them. The rows are jobs for one task per CPU.
+// It works on the 8 pixels of one output byte at a time, as the 8 lanes of a vector, and makes the
+// byte from the lanes with one `to_bitmask`. As in the C++ program, a byte after a byte that was
+// all outside tests every 4 steps whether to stop. The rows are jobs for one task per CPU.
 import core::option;
 import core::result;
+import core::simd;
 import core::slice;
 import std::root;
 import std::string;
 import std::sync::jobs;
 import std::vec;
 
-// One step for each of the 8 pixels: `sum` gets |z|^2, and z becomes z^2 + c.
-fn step(r : &mut Tensor<f64, [8]>, i : &mut Tensor<f64, [8]>, sum : &mut Tensor<f64, [8]>,
-cr : &Tensor<f64, [8]>, ci : f64) -> void {
-  for k in 0..8 {
-    let r2 = r[k] * r[k];
-    let i2 = i[k] * i[k];
-    let ri = r[k] * i[k];
-    sum[k] = r2 + i2;
-    r[k] = r2 - i2 + cr[k];
-    i[k] = ri + ri + ci;
-  }
-}
-
 // The byte of 8 pixels with real parts `cr` and imaginary part `ci`. A bit is 1 when the pixel
-// stays inside |z| <= 2 for 50 steps.
-fn byte_of_8(cr : &Tensor<f64, [8]>, ci : f64) -> u8 {
-  let mut r : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
-  let mut i : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
-  let mut sum : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
-  for k in 0..8 {
-    r[k] = cr[k];
-    i[k] = ci;
+// stays inside |z| <= 2 for 50 steps. Each lane of the vectors is one pixel.
+fn byte_of_8(cr : <8 x f64>, ci : f64, prune : bool) -> u8 {
+  let civ : <8 x f64> = splat(ci);
+  let four : <8 x f64> = splat(4.0f64);
+  let mut r = cr;
+  let mut i = civ;
+  let mut sum : <8 x f64> = splat(0.0f64);
+  // After a byte that was all outside, this byte is likely outside too: test every 4 steps and
+  // stop when each pixel is out. Otherwise do the 50 steps with no test. The step is written out
+  // in each loop, because a function cannot take a vector by `&mut` yet (Vx#4381).
+  if prune {
+    for _round in 0..12 {
+      for _s in 0..4 {
+        let r2 = r * r;
+        let i2 = i * i;
+        let ri = r * i;
+        sum = r2 + i2;
+        r = r2 - i2 + cr;
+        i = ri + ri + civ;
+      }
+      if !(sum <= four).any() {
+        return 0u8;
+      }
+    }
+  } else {
+    for _s in 0..48 {
+      let r2 = r * r;
+      let i2 = i * i;
+      let ri = r * i;
+      sum = r2 + i2;
+      r = r2 - i2 + cr;
+      i = ri + ri + civ;
+    }
   }
-  // 6 rounds of 8 steps. After a round where each pixel is out, the byte is 0.
-  for _round in 0..6 {
-    for _s in 0..8 {
-      step(&mut r, &mut i, &mut sum, cr, ci);
-    }
-    let mut inside = false;
-    for k in 0..8 {
-      inside = inside || sum[k] <= 4.0;
-    }
-    if !inside {
-      return 0u8;
-    }
+  for _s in 0..2 {
+    let r2 = r * r;
+    let i2 = i * i;
+    let ri = r * i;
+    sum = r2 + i2;
+    r = r2 - i2 + cr;
+    i = ri + ri + civ;
   }
-  step(&mut r, &mut i, &mut sum, cr, ci);
-  step(&mut r, &mut i, &mut sum, cr, ci);
-  let mut bits : u8 = 0u8;
-  for k in 0..8 {
-    bits = bits << 1u8;
-    if sum[k] <= 4.0 {
-      bits = bits | 1u8;
-    }
-  }
-  return bits;
+  // Lane k is pixel 7 - k, so bit k of the mask is bit k of the byte.
+  return (sum <= four).to_bitmask() as u8;
 }
 
 fn main(root : Root, args : Vec<String>) -> i32 {
@@ -62,14 +63,11 @@ fn main(root : Root, args : Vec<String>) -> i32 {
   let mut n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
   n = (n + 7) / 8 * 8;
   let scale : f64 = 2.0 / f64::from(n);
-  // The real part of each pixel of a row, 8 at a time.
-  let mut cr = Vec<Tensor<f64, [8]>>::new();
-  for x8 in 0..n / 8 {
-    let mut t : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
-    for k in 0..8 {
-      t[k] = scale * f64::from(x8 * 8 + k) - 1.5;
-    }
-    cr.push(t);
+  // The real part of each pixel of a row. Each 8 are in reverse, so that the first pixel of a byte
+  // is lane 7, the high bit of the mask.
+  let mut cr = Vec<f64>::with_capacity(n);
+  for x in 0..n {
+    cr.push(scale * f64::from(x / 8 * 8 + 7 - x % 8) - 1.5);
   }
   let mut rows = Vec<i32>::new();
   for y in 0..n {
@@ -78,8 +76,11 @@ fn main(root : Root, args : Vec<String>) -> i32 {
   let result : Result<Vec<Vec<u8>>, RunJobsError> = run_jobs(&rows, available_parallelism(), | y : &i32 | -> Vec<u8> {
     let ci : f64 = scale * f64::from(*y) - 1.0;
     let mut out = Vec<u8>::with_capacity(n / 8);
+    let mut prune = false;
     for x8 in 0..n / 8 {
-      out.push(byte_of_8(cr.get_ref(x8), ci));
+      let bits = byte_of_8(cr.lanes8(x8 * 8), ci, prune);
+      out.push(bits);
+      prune = bits == 0u8;
     }
     out
   });
