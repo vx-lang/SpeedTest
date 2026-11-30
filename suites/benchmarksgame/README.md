@@ -93,8 +93,8 @@ python3-3.
 ## The Vx programs
 
 Each `<task>/vx/<task>.vx` uses the algorithm of the site's fastest programs. Its first lines say
-how. They need Vx with vx-lang/Vx#4379, for the vector methods. `bg.py` builds each one with
-`vxc -O3 -c` and links it with the release `libvx_std_core.a`.
+how. They need Vx 673c40077 or later (vx-lang/Vx#4379), for the vector methods. `bg.py` builds
+each one with `vxc -O3 -c` and links it with the release `libvx_std_core.a`.
 
 - The work goes to one task per CPU with `run_jobs` from `std::sync::jobs`.
   `available_parallelism` gives the number of CPUs.
@@ -104,7 +104,8 @@ how. They need Vx with vx-lang/Vx#4379, for the vector methods. `bg.py` builds e
   `to_bitmask`, as the C++ program does with AVX-512. In spectral-norm, arrays of 8 values give
   LLVM 8-wide AVX-512 code.
 - n-body is plain code. The C, C++ and Rust programs keep each body in an AVX vector, and they
-  find 1/sqrt with an approximate `f32` instruction. Vx has no approximate square root.
+  find 1/sqrt with an approximate `f32` instruction. Vx has no approximate 1/sqrt yet
+  (vx-lang/Vx#4394).
 - binary-trees keeps the nodes in an `Arena` from `std::arena`, as the C, C++ and Rust programs
   use the arenas of APR, `std::pmr` and bumpalo.
 - k-nucleotide uses the standard `HashMap`, with `u32` keys for short sequences and `u64` keys
