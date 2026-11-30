@@ -9,26 +9,6 @@ import std::string;
 import std::sync::jobs;
 import std::vec;
 
-extern "C" {
-  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
-}
-
-// The number of CPUs that the program may run on. Vx has no function for this yet.
-fn cpu_count() -> i64 {
-  let mut mask = Vec<u64>::new();
-  for _i in 0..16 {
-    mask.push(0u64);
-  }
-  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
-    return 1;
-  }
-  let mut n : i64 = 0;
-  for i in 0..16 {
-    n += mask[i].count_ones() as i64;
-  }
-  return n;
-}
-
 // The value at position `i`.
 fn at(p : u64, i : u64) -> u64 {
   return (p >> (4u64 * i)) & 15u64;
@@ -158,7 +138,7 @@ fn main(_root : Root, args : Vec<String>) -> i32 {
     });
     first += c;
   }
-  let result : Result<Vec<Result2>, RunJobsError> = run_jobs(&blocks, cpu_count(), | b : &Block | -> Result2 {
+  let result : Result<Vec<Result2>, RunJobsError> = run_jobs(&blocks, available_parallelism(), | b : &Block | -> Result2 {
     run_block(n, b)
   });
   let parts = result.unwrap();

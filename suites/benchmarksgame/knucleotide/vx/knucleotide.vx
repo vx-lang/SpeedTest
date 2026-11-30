@@ -2,8 +2,8 @@
 // Each letter is 2 bits, so a k-nucleotide of up to 32 letters is a u64 key of the standard
 // HashMap. Each length k is a job for one task per CPU, the longest first.
 import core::option;
-import core::ptr;
 import core::result;
+import core::slice;
 import std::hash_map;
 import std::io;
 import std::root;
@@ -11,63 +11,29 @@ import std::string;
 import std::sync::jobs;
 import std::vec;
 
-extern "C" {
-  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
-}
-
-// The number of CPUs that the program may run on. Vx has no function for this yet.
-fn cpu_count() -> i64 {
-  let mut mask = Vec<u64>::new();
-  for _i in 0..16 {
-    mask.push(0u64);
-  }
-  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
-    return 1;
-  }
-  let mut n : i64 = 0;
-  for i in 0..16 {
-    n += mask[i].count_ones() as i64;
-  }
-  return n;
-}
-
 fn read_all(input : &mut Stdin) -> Vec<u8> {
-  let mut data = Vec<u8>::with_capacity(1048576);
-  let mut chunk : Vec<u8> = unsafe { Vec<u8>::zeroed(1048576) };
-  loop {
-    let got = input.read(&mut chunk).unwrap() as i32;
-    if got == 0 {
-      break;
-    }
-    // Vec has no safe method that appends part of another Vec yet.
-    unsafe { data.extend_from_raw(chunk.as_mut_ptr() as *const u8, got); }
-  }
+  let mut data = Vec<u8>::new();
+  let _n = input.read_to_end(&mut data).unwrap();
   return data;
 }
 
-// The index of the first `byte` in `data` from `from` on, or the length of `data`. Vx has no safe
-// method yet that finds a byte in a Vec or a Slice.
+// The index of the first `byte` in `data` from `from` on, or the length of `data`.
 fn find(data : &Vec<u8>, byte : u8, from : i32) -> i32 {
-  let rest = data.len() - from;
-  let p = add(data.as_mut_ptr() as *const u8, from as usize);
-  match unsafe { find_byte(p, byte, rest as usize) } {
-    Option<usize>::Some(at) => {
-      return from + at as i32;
+  match data.slice(from, data.len()).find_byte(byte) {
+    Option<i32>::Some(at) => {
+      return from + at;
     },
-    Option<usize>::None => {
+    Option<i32>::None => {
       return data.len();
     }
   }
 }
 
-// A, C, G and T become 0, 1, 2 and 3, in capitals or small letters.
+// A, C, G and T become 0, 1, 2 and 3, in capitals or small letters. Bits 1 and 2 of the ASCII
+// code give A 0, C 1, G 3 and T 2, and the `^` swaps G and T.
 fn code(b : u8) -> u8 {
   let c = (b >> 1u8) & 3u8;
-  // A 0, C 1, G 3, T 2 from the bits of ASCII: swap G and T.
-  if c >= 2u8 {
-    return 5u8 - c;
-  }
-  return c;
+  return c ^ (c >> 1u8);
 }
 
 fn letters(key : u64, k : i32) -> String {
@@ -89,7 +55,24 @@ fn letters(key : u64, k : i32) -> String {
   return s;
 }
 
-// The count of each k-nucleotide of `seq` that starts at `from` to `to`.
+// The count of each k-nucleotide of `seq` that starts at `from` to `to`, for k up to 16. A u32
+// key makes each entry of the map smaller, as the Rust program does.
+fn count_short(seq : &Vec<u8>, k : i32, from : i32, to : i32) -> HashMap<u32, i32> {
+  let mut counts = HashMap<u32, i32>::new();
+  let mask = ((1u64 << (2u64 * u64::from(k as u32))) - 1u64) as u32;
+  let mut key : u32 = 0u32;
+  for i in from..from + k - 1 {
+    key = (key << 2u32) | u32::from(seq[i]);
+  }
+  for i in from + k - 1..to + k - 1 {
+    key = ((key << 2u32) | u32::from(seq[i])) & mask;
+    let c = counts.get_or_insert(key, 0);
+    *c = *c + 1;
+  }
+  return counts;
+}
+
+// The same for k up to 32, with a u64 key.
 fn count(seq : &Vec<u8>, k : i32, from : i32, to : i32) -> HashMap<u64, i32> {
   let mut counts = HashMap<u64, i32>::new();
   let mask = (1u64 << (2u64 * u64::from(k as u32))) - 1u64;
@@ -120,25 +103,34 @@ struct Counted {
   counts : Vec<i32>,
 }
 
+fn count_of_short(counts : &HashMap<u32, i32>, key : u32) -> i32 {
+  match counts.get(&key) {
+    Option<&i32>::Some(c) => {
+      return *c;
+    },
+    Option<&i32>::None => {
+      return 0;
+    }
+  }
+}
+
+fn count_of(counts : &HashMap<u64, i32>, key : u64) -> i32 {
+  match counts.get(&key) {
+    Option<&i32>::Some(c) => {
+      return *c;
+    },
+    Option<&i32>::None => {
+      return 0;
+    }
+  }
+}
+
 fn key_of(text : &Vec<u8>) -> u64 {
   let mut key : u64 = 0u64;
   for i in 0..text.len() {
     key = (key << 2u64) | u64::from(code(text[i]));
   }
   return key;
-}
-
-// Vx cannot format a float with a fixed number of decimals yet, so this gives `%.3f`.
-fn three_decimals(x : f64) -> String {
-  let scaled = (x * 1000.0).round() as i64;
-  let mut s = String::new();
-  (scaled / 1000).append_to(&mut s);
-  s.push_ascii(46u8);
-  let frac = scaled % 1000;
-  s.push_ascii((48 + frac / 100) as u8);
-  s.push_ascii((48 + (frac / 10) % 10) as u8);
-  s.push_ascii((48 + frac % 10) as u8);
-  return s;
 }
 
 fn main(root : Root) -> i32 {
@@ -169,7 +161,7 @@ fn main(root : Root) -> i32 {
   // A literal is a C string, and Vx has no safe way yet to make a String of one.
   let wanted_string = unsafe { String::from_c_str("GGTATTTTAATTTATAGT") };
   let wanted_text = wanted_string.to_bytes();
-  let threads = cpu_count();
+  let threads = available_parallelism();
   let mut parts = Vec<Part>::new();
   let ks : Tensor<i32, [7]> = [18, 12, 6, 4, 3, 2, 1];
   for x in 0..7 {
@@ -185,29 +177,27 @@ fn main(root : Root) -> i32 {
   }
   let result : Result<Vec<Counted>, RunJobsError> = run_jobs(&parts, threads, | part : &Part | -> Counted {
     let k = part.k;
-    let counts = count(&seq, k, part.from, part.to);
     let mut keys = Vec<u64>::new();
     let mut values = Vec<i32>::new();
+    let mut wanted = Vec<u8>::new();
+    for j in 0..k {
+      wanted.push(wanted_text[j]);
+    }
+    let w = key_of(&wanted);
     if k <= 2 {
+      let counts = count_short(&seq, k, part.from, part.to);
       for key in counts.keys() {
-        keys.push(*key);
+        keys.push(u64::from(*key));
         values.push(*counts.get(key).unwrap());
       }
-    } else {
-      let mut wanted = Vec<u8>::new();
-      for j in 0..k {
-        wanted.push(wanted_text[j]);
-      }
-      let w = key_of(&wanted);
+    } else if k <= 16 {
+      let counts = count_short(&seq, k, part.from, part.to);
       keys.push(w);
-      match counts.get(&w) {
-        Option<&i32>::Some(c) => {
-          values.push(*c);
-        },
-        Option<&i32>::None => {
-          values.push(0);
-        }
-      }
+      values.push(count_of_short(&counts, w as u32));
+    } else {
+      let counts = count(&seq, k, part.from, part.to);
+      keys.push(w);
+      values.push(count_of(&counts, w));
     }
     Counted {
       k : k, keys : keys, counts : values
@@ -265,7 +255,7 @@ fn main(root : Root) -> i32 {
     let windows = f64::from(total - c.k + 1);
     for x in 0..n {
       let o = order[x];
-      println!("{} {}", letters(c.keys[o], c.k), three_decimals(100.0f64 * f64::from(c.counts[o]) / windows));
+      println!("{} {:.3}", letters(c.keys[o], c.k), 100.0f64 * f64::from(c.counts[o]) / windows);
     }
     println!("");
     j -= 1;

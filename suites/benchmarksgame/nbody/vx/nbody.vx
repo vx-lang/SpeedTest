@@ -75,23 +75,6 @@ fn energy(b : &Bodies) -> f64 {
   return e;
 }
 
-// Vx cannot format a float with a fixed number of decimals yet, so this prints `%.9f`.
-fn print_9_decimals(x : f64) -> void {
-  let scaled = (x.abs() * 1000000000.0).round() as i64;
-  let whole = scaled / 1000000000;
-  let frac = scaled % 1000000000;
-  let mut digits = String::new();
-  let mut d : i64 = 100000000;
-  while d > 0 {
-    digits.push_ascii((48 + (frac / d) % 10) as u8);
-    d = d / 10;
-  }
-  if x < 0.0 {
-    print!("-");
-  }
-  println!("{}.{}", whole, digits);
-}
-
 fn main(_root : Root, args : Vec<String>) -> i32 {
   let arg = args.get_ref(1).to_bytes();
   let n = i64::parse(&arg, 0, arg.len()).unwrap();
@@ -122,8 +105,8 @@ fn main(_root : Root, args : Vec<String>) -> i32 {
   b.vx[0] = -px / SOLAR_MASS;
   b.vy[0] = -py / SOLAR_MASS;
   b.vz[0] = -pz / SOLAR_MASS;
-  print_9_decimals(energy(&b));
+  println!("{:.9}", energy(&b));
   advance(&mut b, n);
-  print_9_decimals(energy(&b));
+  println!("{:.9}", energy(&b));
   return 0;
 }

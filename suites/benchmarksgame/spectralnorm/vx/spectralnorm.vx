@@ -8,26 +8,6 @@ import std::string;
 import std::sync::jobs;
 import std::vec;
 
-extern "C" {
-  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
-}
-
-// The number of CPUs that the program may run on. Vx has no function for this yet.
-fn cpu_count() -> i64 {
-  let mut mask = Vec<u64>::new();
-  for _i in 0..16 {
-    mask.push(0u64);
-  }
-  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
-    return 1;
-  }
-  let mut n : i64 = 0;
-  for i in 0..16 {
-    n += mask[i].count_ones() as i64;
-  }
-  return n;
-}
-
 struct Rows {
   from : i32,
   to : i32,
@@ -96,27 +76,10 @@ fn at_a_times(u : &Vec<f64>, parts : &Vec<Rows>) -> Vec<f64> {
   return times(&w, parts, true);
 }
 
-// Vx cannot format a float with a fixed number of decimals yet, so this prints `%.9f`.
-fn print_9_decimals(x : f64) -> void {
-  let scaled = (x.abs() * 1000000000.0).round() as i64;
-  let whole = scaled / 1000000000;
-  let frac = scaled % 1000000000;
-  let mut digits = String::new();
-  let mut d : i64 = 100000000;
-  while d > 0 {
-    digits.push_ascii((48 + (frac / d) % 10) as u8);
-    d = d / 10;
-  }
-  if x < 0.0 {
-    print!("-");
-  }
-  println!("{}.{}", whole, digits);
-}
-
 fn main(_root : Root, args : Vec<String>) -> i32 {
   let arg = args.get_ref(1).to_bytes();
   let n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
-  let threads = cpu_count() as i32;
+  let threads = available_parallelism() as i32;
   let mut parts = Vec<Rows>::new();
   for t in 0..threads {
     parts.push(Rows {
@@ -139,6 +102,6 @@ fn main(_root : Root, args : Vec<String>) -> i32 {
     vbv += u[i] * v[i];
     vv += v[i] * v[i];
   }
-  print_9_decimals((vbv / vv).sqrt());
+  println!("{:.9}", (vbv / vv).sqrt());
   return 0;
 }

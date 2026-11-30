@@ -9,26 +9,6 @@ import std::string;
 import std::sync::jobs;
 import std::vec;
 
-extern "C" {
-  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
-}
-
-// The number of CPUs that the program may run on. Vx has no function for this yet.
-fn cpu_count() -> i64 {
-  let mut mask = Vec<u64>::new();
-  for _i in 0..16 {
-    mask.push(0u64);
-  }
-  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
-    return 1;
-  }
-  let mut n : i64 = 0;
-  for i in 0..16 {
-    n += mask[i].count_ones() as i64;
-  }
-  return n;
-}
-
 // One step for each of the 8 pixels: `sum` gets |z|^2, and z becomes z^2 + c.
 fn step(r : &mut Tensor<f64, [8]>, i : &mut Tensor<f64, [8]>, sum : &mut Tensor<f64, [8]>,
 cr : &Tensor<f64, [8]>, ci : f64) -> void {
@@ -95,7 +75,7 @@ fn main(root : Root, args : Vec<String>) -> i32 {
   for y in 0..n {
     rows.push(y);
   }
-  let result : Result<Vec<Vec<u8>>, RunJobsError> = run_jobs(&rows, cpu_count(), | y : &i32 | -> Vec<u8> {
+  let result : Result<Vec<Vec<u8>>, RunJobsError> = run_jobs(&rows, available_parallelism(), | y : &i32 | -> Vec<u8> {
     let ci : f64 = scale * f64::from(*y) - 1.0;
     let mut out = Vec<u8>::with_capacity(n / 8);
     for x8 in 0..n / 8 {

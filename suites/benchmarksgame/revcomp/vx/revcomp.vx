@@ -3,7 +3,6 @@
 // the input, read backwards through a table of complements. The lines are jobs for one task per
 // CPU.
 import core::option;
-import core::ptr;
 import core::result;
 import core::slice;
 import std::io;
@@ -12,50 +11,19 @@ import std::string;
 import std::sync::jobs;
 import std::vec;
 
-extern "C" {
-  fn sched_getaffinity(pid : i32, size : u64, mask : *mut u64) -> i32;
-}
-
-// The number of CPUs that the program may run on. Vx has no function for this yet.
-fn cpu_count() -> i64 {
-  let mut mask = Vec<u64>::new();
-  for _i in 0..16 {
-    mask.push(0u64);
-  }
-  if unsafe { sched_getaffinity(0, 128u64, mask.as_mut_ptr()) } != 0 {
-    return 1;
-  }
-  let mut n : i64 = 0;
-  for i in 0..16 {
-    n += mask[i].count_ones() as i64;
-  }
-  return n;
-}
-
 fn read_all(input : &mut Stdin) -> Vec<u8> {
-  let mut data = Vec<u8>::with_capacity(1048576);
-  let mut chunk : Vec<u8> = unsafe { Vec<u8>::zeroed(1048576) };
-  loop {
-    let got = input.read(&mut chunk).unwrap() as i32;
-    if got == 0 {
-      break;
-    }
-    // Vec has no safe method that appends part of another Vec yet.
-    unsafe { data.extend_from_raw(chunk.as_mut_ptr() as *const u8, got); }
-  }
+  let mut data = Vec<u8>::new();
+  let _n = input.read_to_end(&mut data).unwrap();
   return data;
 }
 
-// The index of the first `byte` in `data` from `from` on, or the length of `data`. Vx has no safe
-// method yet that finds a byte in a Vec or a Slice.
+// The index of the first `byte` in `data` from `from` on, or the length of `data`.
 fn find(data : &Vec<u8>, byte : u8, from : i32) -> i32 {
-  let rest = data.len() - from;
-  let p = add(data.as_mut_ptr() as *const u8, from as usize);
-  match unsafe { find_byte(p, byte, rest as usize) } {
-    Option<usize>::Some(at) => {
-      return from + at as i32;
+  match data.slice(from, data.len()).find_byte(byte) {
+    Option<i32>::Some(at) => {
+      return from + at;
     },
-    Option<usize>::None => {
+    Option<i32>::None => {
       return data.len();
     }
   }
@@ -90,9 +58,7 @@ struct Lines {
   to_line : i32,
 }
 
-fn write_lines(data : &Vec<u8>, table : &Vec<u8>, part : &Lines) -> Vec<u8> {
-  // A length known while compiling, so that `comp[b]` needs no range check.
-  let comp = table.slice(0, 256);
+fn write_lines(data : &Vec<u8>, comp : &Slice<u8>, part : &Lines) -> Vec<u8> {
   let len = part.len;
   let mut end = part.to_line * 60;
   if end > len {
@@ -136,6 +102,8 @@ fn main(root : Root) -> i32 {
   let mut out = root.stdout;
   let data = read_all(&mut input);
   let table = complements();
+  // A length known while compiling, so that `comp[b]` needs no range check.
+  let comp = table.slice(0, 256);
   let n = data.len();
   let mut i = 0;
   while i < n {
@@ -154,7 +122,7 @@ fn main(root : Root) -> i32 {
     let len = raw - lines;
     // Rounds of jobs. Each round writes its output before the next one starts, so that the next
     // round reuses the same memory.
-    let threads = cpu_count();
+    let threads = available_parallelism();
     let lines_per_job = 1024;
     let per_round = lines_per_job * 4 * (threads as i32);
     let mut round = 0;
@@ -176,7 +144,7 @@ fn main(root : Root) -> i32 {
         l = to;
       }
       let result : Result<Vec<Vec<u8>>, RunJobsError> = run_jobs(&parts, threads, | p : &Lines | -> Vec<u8> {
-        write_lines(&data, &table, p)
+        write_lines(&data, &comp, p)
       });
       let pieces = result.unwrap();
       for p in 0..pieces.len() {
