@@ -110,6 +110,7 @@ for `reverse`, `select` and `lookup` of vectors, and vx-lang/Vx#4440 for `Stdin:
 - binary-trees keeps the nodes in an `Arena` from `std::arena`, as the C, C++ and Rust programs
   use the arenas of APR, `std::pmr` and bumpalo.
 - k-nucleotide uses the standard `HashMap`, with `u32` keys for short sequences and `u64` keys
-  for long ones. reverse-complement, k-nucleotide and regex-redux read their input with
-  `read_to_end`.
+  for long ones. reverse-complement and k-nucleotide read their input 64 KiB at a time with
+  `Stdin::read_append`, as the C and Rust programs do. regex-redux reads all of it with
+  `read_to_end`. k-nucleotide turns 16 letters at a time into codes with `lookup`.
 

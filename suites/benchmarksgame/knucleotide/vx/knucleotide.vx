@@ -1,6 +1,7 @@
 // The Computer Language Benchmarks Game, k-nucleotide, in Vx.
 // Each letter is 2 bits, so a k-nucleotide of up to 32 letters is a u64 key of the standard
-// HashMap. Each length k is a job for one task per CPU, the longest first.
+// HashMap. Each length k is a job for one task per CPU, the longest first. The input arrives 64 KiB
+// at a time, and the letters of each line become codes 16 at a time.
 import core::option;
 import core::result;
 import core::slice;
@@ -11,11 +12,6 @@ import std::string;
 import std::sync::jobs;
 import std::vec;
 
-fn read_all(input : &mut Stdin) -> Vec<u8> {
-  let mut data = Vec<u8>::new();
-  let _n = input.read_to_end(&mut data).unwrap();
-  return data;
-}
 
 // The index of the first `byte` in `data` from `from` on, or the length of `data`.
 fn find(data : &Vec<u8>, byte : u8, from : i32) -> i32 {
@@ -34,6 +30,87 @@ fn find(data : &Vec<u8>, byte : u8, from : i32) -> i32 {
 fn code(b : u8) -> u8 {
   let c = (b >> 1u8) & 3u8;
   return c ^ (c >> 1u8);
+}
+
+// `code` uses only the low 4 bits of a letter. So `table.lookup(v)`, with the codes of 0 to 15 in
+// `table`, gives the codes of the 16 letters in `v`.
+fn code_table() -> <16 x u8> {
+  let mut t = Vec<u8>::new();
+  for i in 0..16 {
+    t.push(code(i as u8));
+  }
+  return t.lanes16(0);
+}
+
+// Add the codes of the `n` letters of `buf` from `s` on to the end of `seq`, 16 at a time. The
+// last 16 can overlap the 16 before them.
+fn add_line(buf : &Vec<u8>, s : i32, n : i32, seq : &mut Vec<u8>, table : <16 x u8>) -> void {
+  let len = seq.len();
+  if seq.capacity() - len < n {
+    seq.reserve(n);
+  }
+  // Each code up to `len + n` is written below.
+  unsafe { seq.set_len(len + n); }
+  if n >= 16 {
+    let mut j = 0;
+    while j + 16 < n {
+      seq.set_lanes16(len + j, table.lookup(buf.lanes16(s + j)));
+      j += 16;
+    }
+    seq.set_lanes16(len + n - 16, table.lookup(buf.lanes16(s + n - 16)));
+  } else {
+    for j in 0..n {
+      seq.set(len + j, code(buf[s + j]));
+    }
+  }
+}
+
+// The codes of the letters of the sequence THREE. The input arrives 64 KiB at a time, and each
+// line goes to the sequence when its newline arrives, as in the C++ and Rust programs.
+fn read_three(input : &mut Stdin) -> Vec<u8> {
+  let table = code_table();
+  let mut buf = Vec<u8>::new();
+  let mut seq = Vec<u8>::new();
+  let mut in_three = false;
+  let mut done = false;
+  // The start of the first line that is not handled yet.
+  let mut s = 0;
+  while !done {
+    let count = input.read_append(&mut buf, 65536).unwrap();
+    let ended = count == 0u64;
+    while !done && s < buf.len() {
+      let e = find(&buf, 10u8, s);
+      if e == buf.len() && !ended {
+        break;
+      }
+      if !in_three {
+        // The header line of THREE starts with `>THR`.
+        let head = e - s >= 6 && buf[s] == 62u8 && buf[s + 1] == 84u8;
+        in_three = head && buf[s + 2] == 72u8 && buf[s + 3] == 82u8;
+      } else if buf[s] == 62u8 {
+        done = true;
+      } else {
+        add_line(&buf, s, e - s, &mut seq, table);
+      }
+      s = e + 1;
+    }
+    // A last line with no newline leaves `s` one past the end.
+    if s > buf.len() {
+      s = buf.len();
+    }
+    if ended {
+      done = true;
+    }
+    // The start of a line goes to the front of `buf`.
+    let rest = buf.len() - s;
+    for b in 0..rest {
+      let x = buf[s + b];
+      buf.set(b, x);
+    }
+    unsafe { buf.set_len(rest); }
+    s = 0;
+  }
+  return seq;
 }
 
 fn letters(key : u64, k : i32) -> String {
@@ -59,13 +136,19 @@ fn letters(key : u64, k : i32) -> String {
 // key makes each entry of the map smaller, as the Rust program does.
 fn count_short(seq : &Vec<u8>, k : i32, from : i32, to : i32) -> HashMap<u32, i32> {
   let mut counts = HashMap<u32, i32>::new();
+  // A sequence shorter than k has no k-nucleotide.
+  if to <= from {
+    return counts;
+  }
+  // The letters of the k-nucleotides, as a `Slice`. Its pointer and length stay in registers.
+  let s = seq.slice(from, to + k - 1);
   let mask = ((1u64 << (2u64 * u64::from(k as u32))) - 1u64) as u32;
   let mut key : u32 = 0u32;
-  for i in from..from + k - 1 {
-    key = (key << 2u32) | u32::from(seq[i]);
+  for i in 0..k - 1 {
+    key = (key << 2u32) | u32::from(s[i]);
   }
-  for i in from + k - 1..to + k - 1 {
-    key = ((key << 2u32) | u32::from(seq[i])) & mask;
+  for i in k - 1..s.len() {
+    key = ((key << 2u32) | u32::from(s[i])) & mask;
     let c = counts.get_or_insert(key, 0);
     *c = *c + 1;
   }
@@ -75,13 +158,19 @@ fn count_short(seq : &Vec<u8>, k : i32, from : i32, to : i32) -> HashMap<u32, i3
 // The same for k up to 32, with a u64 key.
 fn count(seq : &Vec<u8>, k : i32, from : i32, to : i32) -> HashMap<u64, i32> {
   let mut counts = HashMap<u64, i32>::new();
+  // A sequence shorter than k has no k-nucleotide.
+  if to <= from {
+    return counts;
+  }
+  // The letters of the k-nucleotides, as a `Slice`. Its pointer and length stay in registers.
+  let s = seq.slice(from, to + k - 1);
   let mask = (1u64 << (2u64 * u64::from(k as u32))) - 1u64;
   let mut key : u64 = 0u64;
-  for i in from..from + k - 1 {
-    key = (key << 2u64) | u64::from(seq[i]);
+  for i in 0..k - 1 {
+    key = (key << 2u64) | u64::from(s[i]);
   }
-  for i in from + k - 1..to + k - 1 {
-    key = ((key << 2u64) | u64::from(seq[i])) & mask;
+  for i in k - 1..s.len() {
+    key = ((key << 2u64) | u64::from(s[i])) & mask;
     let c = counts.get_or_insert(key, 0);
     *c = *c + 1;
   }
@@ -135,28 +224,7 @@ fn key_of(text : &Vec<u8>) -> u64 {
 
 fn main(root : Root) -> i32 {
   let mut input = root.stdin;
-  let data = read_all(&mut input);
-  // The sequence THREE starts after its header line.
-  let mut at = 0;
-  loop {
-    at = find(&data, 62u8, at);
-    if at + 6 <= data.len() && data[at + 1] == 84u8 && data[at + 2] == 72u8 && data[at + 3] == 82u8 {
-      break;
-    }
-    at += 1;
-  }
-  let mut i = find(&data, 10u8, at) + 1;
-  let mut seq = Vec<u8>::with_capacity(data.len() - i);
-  while i < data.len() {
-    let b = data[i];
-    if b == 62u8 {
-      break;
-    }
-    if b != 10u8 {
-      seq.push(code(b));
-    }
-    i += 1;
-  }
+  let seq = read_three(&mut input);
 
   // A literal is a C string, and Vx has no safe way yet to make a String of one.
   let wanted_string = unsafe { String::from_c_str("GGTATTTTAATTTATAGT") };
@@ -167,7 +235,10 @@ fn main(root : Root) -> i32 {
   for x in 0..7 {
     let k = ks[x];
     // Each length is split into one part per CPU, as the C++ program does.
-    let windows = seq.len() - k + 1;
+    let mut windows = seq.len() - k + 1;
+    if windows < 0 {
+      windows = 0;
+    }
     let t = threads as i32;
     for p in 0..t {
       parts.push(Part {
