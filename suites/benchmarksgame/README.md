@@ -95,6 +95,7 @@ python3-3.
 Each `<task>/vx/<task>.vx` uses the algorithm of the site's fastest programs. Its first lines say
 how. They need Vx 91b92ad58 or later: vx-lang/Vx#4379 for the vector methods, vx-lang/Vx#4434
 for `reverse`, `select` and `lookup` of vectors, and vx-lang/Vx#4440 for `Stdin::read_append`.
+fannkuch-redux needs Vx ad5a31578 or later, for `lookup_or_zero` (vx-lang/Vx#4468).
 `bg.py` builds each one with `vxc -O3 -c` and links it with the release `libvx_std_core.a`.
 
 - The work goes to one task per CPU with `run_jobs` from `std::sync::jobs`.
@@ -104,6 +105,9 @@ for `reverse`, `select` and `lookup` of vectors, and vx-lang/Vx#4440 for `Stdin:
 - mandelbrot keeps the 8 pixels of a byte in a `<8 x f64>`, and makes the byte with
   `to_bitmask`, as the C++ program does with AVX-512. In spectral-norm, arrays of 8 values give
   LLVM 8-wide AVX-512 code.
+- fannkuch-redux keeps a permutation in the lanes of a `<16 x u8>`, as the C program does, and
+  flips it with `lookup_or_zero`, one `pshufb` on x86-64. Each step makes the permutation after
+  the next one before it flips. The place of the flip loop in memory moves the time by 5%.
 - n-body is plain code. The C, C++ and Rust programs keep each body in an AVX vector, and they
   find 1/sqrt with an approximate `f32` instruction. Vx has no approximate 1/sqrt yet
   (vx-lang/Vx#4394).
