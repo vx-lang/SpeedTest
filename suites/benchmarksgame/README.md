@@ -93,10 +93,9 @@ python3-3.
 ## The Vx programs
 
 Each `<task>/vx/<task>.vx` uses the algorithm of the site's fastest programs. Its first lines say
-how. They need Vx 673c40077 or later (vx-lang/Vx#4379), for the vector methods. revcomp also
-needs vx-lang/Vx#4434 (`reverse`, `select` and `lookup` of vectors) and vx-lang/Vx#4440
-(`Stdin::read_append`), which are not merged yet. `bg.py` builds each one with `vxc -O3 -c` and
-links it with the release `libvx_std_core.a`.
+how. They need Vx 91b92ad58 or later: vx-lang/Vx#4379 for the vector methods, vx-lang/Vx#4434
+for `reverse`, `select` and `lookup` of vectors, and vx-lang/Vx#4440 for `Stdin::read_append`.
+`bg.py` builds each one with `vxc -O3 -c` and links it with the release `libvx_std_core.a`.
 
 - The work goes to one task per CPU with `run_jobs` from `std::sync::jobs`.
   `available_parallelism` gives the number of CPUs.
