@@ -1,7 +1,9 @@
 // The Computer Language Benchmarks Game, binary-trees, in Vx.
-// The nodes of each tree live in an Arena from std::arena, as the C, C++ and Rust programs use
-// the arenas of APR, std::pmr and bumpalo. The trees of each depth are split into jobs for one
-// task per CPU.
+// The nodes of each tree live in a RefArena from std::arena, and a node holds references to its
+// children, as the C, C++ and Rust programs use the arenas of APR, std::pmr and bumpalo. There is
+// one job for each CPU. A job makes its share of the trees of every depth in one arena, and
+// clears the arena after each tree, as the C++ program keeps one memory pool for each thread.
+import core::convert;
 import core::option;
 import core::result;
 import std::arena;
@@ -11,38 +13,39 @@ import std::sync::jobs;
 import std::vec;
 
 struct Node {
-  left : Option<ArenaRef<Node>>,
-  right : Option<ArenaRef<Node>>,
+  left : Option<&Node>,
+  right : Option<&Node>,
 }
 
-fn bottom_up_tree(a : &mut Arena<Node>, depth : i32) -> ArenaRef<Node> {
+impl Copy for Node {}
+
+fn bottom_up_tree(a : &RefArena<Node>, depth : i32) -> &Node {
   if depth > 0 {
     let left = bottom_up_tree(a, depth - 1);
     let right = bottom_up_tree(a, depth - 1);
     return a.alloc(Node {
-      left : Option<ArenaRef<Node>>::Some(left), right : Option<ArenaRef<Node>>::Some(right)
+      left : Option<&Node>::Some(left), right : Option<&Node>::Some(right)
     });
   }
   return a.alloc(Node {
-    left : Option<ArenaRef<Node>>::None(), right : Option<ArenaRef<Node>>::None()
+    left : Option<&Node>::None(), right : Option<&Node>::None()
   });
 }
 
 // The number of nodes.
-fn check(a : &Arena<Node>, r : ArenaRef<Node>) -> i64 {
-  let n = a.get(r);
+fn check(n : &Node) -> i64 {
   match &n.left {
-    Option<ArenaRef<Node>>::Some(l) => {
+    Option<&Node>::Some(l) => {
       match &n.right {
-        Option<ArenaRef<Node>>::Some(rr) => {
-          return 1 + check(a, *l) + check(a, *rr);
+        Option<&Node>::Some(rr) => {
+          return 1 + check(*l) + check(*rr);
         },
-        Option<ArenaRef<Node>>::None() => {
+        Option<&Node>::None() => {
           return 1;
         }
       }
     },
-    Option<ArenaRef<Node>>::None() => {
+    Option<&Node>::None() => {
       return 1;
     }
   }
@@ -50,15 +53,15 @@ fn check(a : &Arena<Node>, r : ArenaRef<Node>) -> i64 {
 
 // A function, so that the arena and its tree go away before the next tree is made.
 fn stretch(depth : i32) -> void {
-  let mut a = Arena<Node>::new();
-  let tree = bottom_up_tree(&mut a, depth);
-  println!("stretch tree of depth {}\t check: {}", depth, check(&a, tree));
+  let a = RefArena<Node>::new();
+  let tree = bottom_up_tree(&a, depth);
+  println!("stretch tree of depth {}\t check: {}", depth, check(tree));
 }
 
-// `count` trees of `depth`: one job.
-struct Trees {
-  depth : i32,
-  count : i64,
+// Job `index` of `parts` makes this share of the trees of each depth.
+struct Share {
+  index : i64,
+  parts : i64,
 }
 
 fn main(_root : Root, args : Vec<String>) -> i32 {
@@ -71,57 +74,47 @@ fn main(_root : Root, args : Vec<String>) -> i32 {
   }
   // A function, so that the tree is freed before the next one is made.
   stretch(max_depth + 1);
-  let mut long_arena = Arena<Node>::new();
-  let long_lived = bottom_up_tree(&mut long_arena, max_depth);
-  // Each depth makes the same number of nodes, so each one is split into the same number of
-  // jobs.
-  let parts : i64 = 4 * available_parallelism();
-  let mut jobs = Vec<Trees>::new();
+  let long_arena = RefArena<Node>::new();
+  let long_lived = bottom_up_tree(&long_arena, max_depth);
+  let parts : i64 = available_parallelism();
+  let mut shares = Vec<Share>::new();
+  for p in 0..parts {
+    shares.push(Share {
+      index : p, parts : parts
+    });
+  }
+  let result : Result<Vec<Vec<i64>>, RunJobsError> = run_jobs(&shares, parts, | s : &Share | -> Vec<i64> {
+    let mut sums = Vec<i64>::new();
+    let mut a = RefArena<Node>::new();
+    let mut d = min_depth;
+    while d <= max_depth {
+      let iterations : i64 = 1i64 << i64::from(max_depth - d + min_depth);
+      let from = iterations * s.index / s.parts;
+      let to = iterations * (s.index + 1) / s.parts;
+      let mut sum : i64 = 0;
+      for _i in from..to {
+        let tree = bottom_up_tree(&a, d);
+        sum += check(tree);
+        a.clear();
+      }
+      sums.push(sum);
+      d += 2;
+    }
+    sums
+  });
+  let all = result.unwrap();
+  let mut k = 0;
   let mut d = min_depth;
   while d <= max_depth {
-    let iterations : i64 = 1i64 << ((max_depth - d + min_depth) as i64);
-    let mut per_job = iterations / parts;
-    if per_job < 1 {
-      per_job = 1;
-    }
-    let mut left = iterations;
-    while left > 0 {
-      let mut c = per_job;
-      if c > left {
-        c = left;
-      }
-      jobs.push(Trees {
-        depth : d, count : c
-      });
-      left -= c;
-    }
-    d += 2;
-  }
-  let result : Result<Vec<i64>, RunJobsError> = run_jobs(&jobs, available_parallelism(), | t : &Trees | -> i64 {
+    let iterations : i64 = 1i64 << i64::from(max_depth - d + min_depth);
     let mut sum : i64 = 0;
-    // One arena for the trees of this job. `clear` frees a tree at once, and the next tree
-    // reuses the memory.
-    let mut a = Arena<Node>::new();
-    for _i in 0..t.count {
-      let tree = bottom_up_tree(&mut a, t.depth);
-      sum += check(&a, tree);
-      a.clear();
-    }
-    sum
-  });
-  let sums = result.unwrap();
-  let mut k = 0;
-  d = min_depth;
-  while d <= max_depth {
-    let iterations : i64 = 1i64 << ((max_depth - d + min_depth) as i64);
-    let mut sum : i64 = 0;
-    while k < jobs.len() && jobs.get_ref(k).depth == d {
-      sum += sums.get(k);
-      k += 1;
+    for p in 0..all.len() {
+      sum += all.get_ref(p).get(k);
     }
     println!("{}\t trees of depth {}\t check: {}", iterations, d, sum);
+    k += 1;
     d += 2;
   }
-  println!("long lived tree of depth {}\t check: {}", max_depth, check(&long_arena, long_lived));
+  println!("long lived tree of depth {}\t check: {}", max_depth, check(long_lived));
   return 0;
 }
