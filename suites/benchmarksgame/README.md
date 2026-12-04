@@ -9,6 +9,38 @@ change. Only the name changed, for example `nbody.gcc-9.gcc` became `nbody/c/nbo
 `bg.py` at the repository root builds and times them. `<task>/vx/<task>.vx` is the Vx program,
 which the last section explains.
 
+## Results
+
+The newest run, on 2026-12-04, with Vx 414bb296a. Intel Xeon 6975P-C, CPUs 8-11
+(`taskset -c 8-11`), 3 rounds. Before each run, the load average was 1.5 to 4.0. Each time is
+the median of the 3 rounds, in seconds, and the fastest is in bold. The last column is the Vx
+time divided by the time of the fastest other program. `runs/bg-2026-12-04-vx-414bb296a.json`
+at the repository root has every run, with the compiler versions and the build commands.
+
+| Task | C (gcc) | C (clang) | C++ | Rust | Java | OCaml | Python | Vx | Vx / fastest |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| binary-trees | 0.634 | 0.964 | **0.531** | 0.846 | 1.337 | 1.918 | 11.65 | 0.803 | 1.51 |
+| fannkuch-redux | 2.191 | **1.980** | 3.248 | 3.294 | 6.625 | 6.632 | 101.66 | 2.007 | 1.01 |
+| fasta | 0.711 | 0.710 | 0.645 | **0.643** | 2.514 | 2.704 | 15.65 | 0.714 | 1.11 |
+| k-nucleotide | 1.696 | 3.490 | 0.994 | **0.936** | 2.782 | 20.89 | 92.45 | 0.937 | 1.00 |
+| mandelbrot | 0.666 | 0.700 | **0.504** | 0.565 | 2.234 | 3.873 | 87.81 | 0.515 | 1.02 |
+| n-body | 1.372 | 1.414 | **1.350** | 1.436 | 2.304 | 2.339 | 144.02 | 1.461 | 1.08 |
+| pidigits | **0.506** | 0.506 | 0.567 | 0.558 | 5.238 | 1.509 | 0.791 | 0.509 | 1.01 |
+| regex-redux | 0.734 | 0.721 | 0.856 | 0.656 | 2.805 | 1.409 | 1.272 | **0.650** | 0.99 |
+| reverse-complement | 0.748 | 0.728 | 0.935 | 0.837 | 2.845 | 1.537 | 3.108 | **0.643** | 0.88 |
+| spectral-norm | 0.214 | 0.218 | **0.161** | 0.164 | 0.442 | 1.965 | 28.00 | 0.167 | 1.04 |
+
+All the programs gave the expected output. In round 1, reverse-complement was slow for several
+languages (C 6.97 s, Vx 2.56 s). The median is the middle value, so these slow runs do not
+change the table. Vx is the fastest in two tasks, and within 4% of the fastest in five. It is 8%
+or more behind in three:
+
+- binary-trees: GCC inlines the recursion of the C++ and gcc C programs into itself, and LLVM
+  does not (vx-lang/Vx#4420).
+- fasta: Vx takes the same time as the two C programs.
+- n-body: the C, C++ and Rust programs find 1/sqrt with an approximate `f32` instruction
+  (vx-lang/Vx#4394).
+
 ## Which program
 
 For each task and language, the program is the fastest one on the site: status 0, the largest
