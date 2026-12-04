@@ -1,0 +1,22 @@
+# The Rust programs, one package each. Each crate is the newest version released before
+# 2025-02-19, the date of the site's Rust measurements. spin 0.9.8 is yanked, so fasta uses 0.9.9.
+[workspace]
+resolver = "2"
+members = [
+    "binarytrees/rust",
+    "fannkuchredux/rust",
+    "fasta/rust",
+    "knucleotide/rust",
+    "mandelbrot/rust",
+    "nbody/rust",
+    "pidigits/rust",
+    "regexredux/rust",
+    "revcomp/rust",
+    "spectralnorm/rust",
+]
+
+# The site builds with: rustc -C opt-level=3 -C target-cpu=ivybridge -C codegen-units=1.
+# bg.py sets RUSTFLAGS="-C target-cpu=native".
+[profile.release]
+opt-level = 3
+codegen-units = 1

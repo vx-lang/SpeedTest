@@ -1,0 +1,134 @@
+// The Computer Language Benchmarks Game, fasta, in Vx.
+// As the C program gcc #3 does, a table of 139968 bytes gives the letter for each value of the
+// random number generator, and the output goes out 100 lines at a time.
+import core::option;
+import core::result;
+import core::slice;
+import std::io;
+import std::root;
+import std::string;
+import std::vec;
+
+const IM : u32 = 139968u32;
+const IA : u32 = 3877u32;
+const IC : u32 = 29573u32;
+const LINE : i32 = 60;
+const LINES : i32 = 100;
+
+// The bytes of a string literal. A literal is a C string, and Vx has no safe way yet to make a
+// String of one.
+fn bytes_of(s : *const i8) -> Vec<u8> {
+  let text = unsafe { String::from_c_str(s) };
+  return text.to_bytes();
+}
+
+fn repeat_fasta(out : &mut Stdout, seq : &Vec<u8>, n : i32) -> void {
+  let len = seq.len();
+  // `len` lines in a row start at each place of `seq` once, so they repeat after that.
+  let mut lines = Vec<u8>::with_capacity((LINE + 1) * len);
+  for i in 0..len {
+    for k in 0..LINE {
+      lines.push(seq[(i * LINE + k) % len]);
+    }
+    lines.push(10u8);
+  }
+  let whole = n / (len * LINE);
+  for _i in 0..whole {
+    out.write_all(&lines).unwrap();
+  }
+  let rest = n - whole * len * LINE;
+  let mut tail = Vec<u8>::with_capacity(rest + rest / LINE + 1);
+  for i in 0..rest + rest / LINE {
+    tail.push(lines[i]);
+  }
+  if n % LINE != 0 {
+    tail.push(10u8);
+  }
+  out.write_all(&tail).unwrap();
+}
+
+// The letter for each value of the random number generator.
+fn letter_table(letters : &Vec<u8>, p : &Vec<f32>) -> Vec<u8> {
+  let mut table = Vec<u8>::with_capacity(IM as i32);
+  let mut sum : f32 = p[0];
+  let mut j = 0;
+  let im = IM as i32;
+  let mut i = 0;
+  while i < im && j < letters.len() {
+    let r : f64 = 1.0f64 * f64::from(i) / f64::from(im);
+    if r >= f64::from(sum) {
+      j += 1;
+      sum += p[j];
+    }
+    table.push(letters[j]);
+    i += 1;
+  }
+  return table;
+}
+
+fn random_fasta(out : &mut Stdout, letters : &Vec<u8>, p : &Vec<f32>, n : i32, seed : &mut u32) -> void {
+  let table_vec = letter_table(letters, p);
+  // A slice of a length known while compiling, so that `table[v]` needs no range check.
+  let table = table_vec.slice(0, 139968);
+  let mut buf = Vec<u8>::with_capacity((LINE + 1) * LINES);
+  for _i in 0..(LINE + 1) * LINES {
+    buf.push(10u8);
+  }
+  let mut s = *seed;
+  let blocks = n / LINE / LINES;
+  for _b in 0..blocks {
+    for j in 0..LINES {
+      for k in 0..LINE {
+        s = (s * IA + IC) % IM;
+        buf[j * (LINE + 1) + k] = table[s as i32];
+      }
+    }
+    out.write_all(&buf).unwrap();
+  }
+  let left = n - blocks * LINE * LINES;
+  let mut tail = Vec<u8>::with_capacity(left + left / LINE + 1);
+  for i in 0..left {
+    s = (s * IA + IC) % IM;
+    tail.push(table[s as i32]);
+    if i % LINE == LINE - 1 {
+      tail.push(10u8);
+    }
+  }
+  if n % LINE != 0 {
+    tail.push(10u8);
+  }
+  out.write_all(&tail).unwrap();
+  *seed = s;
+}
+
+fn main(root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  let mut out = root.stdout;
+  let alu = bytes_of("GGCCGGGCGCGGTGGCTCACGCCTGTAATCCCAGCACTTTGGGAGGCCGAGGCGGGCGGATCACCTGAGGTCAGGAGTTCGAGACCAGCCTGGCCAACATGGTGAAACCCCGTCTCTACTAAAAATACAAAAATTAGCCGGGCGTGGTGGCGCGCGCCTGTAATCCCAGCTACTCGGGAGGCTGAGGCAGGAGAATCGCTTGAACCCGGGAGGCGGAGGTTGCAGTGAGCCGAGATCGCGCCACTGCACTCCAGCCTGGGCGACAGAGCGAGACTCCGTCTCAAAAA");
+  out.write_all(&bytes_of(">ONE Homo sapiens alu\n")).unwrap();
+  repeat_fasta(&mut out, &alu, n * 2);
+
+  let mut seed : u32 = 42u32;
+  let iub = bytes_of("acgtBDHKMNRSVWY");
+  let mut iub_p = Vec<f32>::new();
+  iub_p.push(0.27f32);
+  iub_p.push(0.12f32);
+  iub_p.push(0.12f32);
+  iub_p.push(0.27f32);
+  for _i in 0..11 {
+    iub_p.push(0.02f32);
+  }
+  out.write_all(&bytes_of(">TWO IUB ambiguity codes\n")).unwrap();
+  random_fasta(&mut out, &iub, &iub_p, n * 3, &mut seed);
+
+  let homo = bytes_of("acgt");
+  let mut homo_p = Vec<f32>::new();
+  homo_p.push(0.3029549426680f32);
+  homo_p.push(0.1979883004921f32);
+  homo_p.push(0.1975473066391f32);
+  homo_p.push(0.3015094502008f32);
+  out.write_all(&bytes_of(">THREE Homo sapiens frequency\n")).unwrap();
+  random_fasta(&mut out, &homo, &homo_p, n * 5, &mut seed);
+  return 0;
+}

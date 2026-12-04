@@ -1,0 +1,222 @@
+// The Computer Language Benchmarks Game, fannkuch-redux, in Vx.
+// As the C program #6 does, a permutation of at most 16 values is the lanes of a <16 x u8>. A
+// flip of the first k values is a table lookup in each lane and a `select`, and the step to the
+// next permutation is one lookup. `lookup_or_zero` is one `pshufb` on x86-64, and an `and` and a
+// `tbl` on AArch64. The permutations are split into blocks, and the blocks are jobs for one task
+// per CPU.
+import core::option;
+import core::result;
+import core::simd;
+import core::slice;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+// The value at position `i`.
+fn at(p : u64, i : u64) -> u64 {
+  return (p >> (4u64 * i)) & 15u64;
+}
+
+// The first `k` values move one place to the front, and the first value goes to place k - 1.
+fn rotate(p : u64, k : u64) -> u64 {
+  let low = (1u64 << (4u64 * k)) - 1u64;
+  let first = p & 15u64;
+  return (p & !low) | ((p & low) >> 4u64) | (first << (4u64 * (k - 1u64)));
+}
+
+struct Block {
+  first : i64,
+  count : i64,
+}
+
+struct Result2 {
+  checksum : i64,
+  max_flips : i64,
+}
+
+fn run_block(n : i32, block : &Block, table : &Vec<u8>, ramp : <16 x u8>) -> Result2 {
+  // A Slice, so that its pointer stays in a register.
+  let shifts = table.slice(0, 272);
+  // The permutation number `block.first`, from its digits in the factorial number system.
+  let mut fact : Tensor<i64, [17]> = Tensor<i64, [17]>::new();
+  fact[0] = 1;
+  for i in 1..17 {
+    fact[i] = fact[i - 1] * i64::from(i);
+  }
+  let mut count : Tensor<i64, [16]> = Tensor<i64, [16]>::new();
+  let mut p : u64 = 0u64;
+  for i in 0..n {
+    p = p | (u64::from(i as u32) << (4u64 * u64::from(i as u32)));
+  }
+  let mut idx = block.first;
+  let mut i = n - 1;
+  while i > 0 {
+    let d = idx / fact[i];
+    idx = idx % fact[i];
+    count[i] = d;
+    for _r in 0..d {
+      p = rotate(p, u64::from((i + 1) as u32));
+    }
+    i -= 1;
+  }
+  // The permutation, and the count of each layer, as lanes. A lane from `n` on keeps its place.
+  let mut lanes = Vec<u8>::new();
+  let mut counts = Vec<u8>::new();
+  for j in 0..16 {
+    if j < n {
+      lanes.push(at(p, u64::from(j as u32)) as u8);
+      counts.push(count[j] as u8);
+    } else {
+      lanes.push(j as u8);
+      counts.push(0u8);
+    }
+  }
+  let mut current = lanes.lanes16(0);
+  let mut count_vec = counts.lanes16(0);
+  let zero : <16 x u8> = splat(0u8);
+  let one : <16 x u8> = splat(1u8);
+  let negative : <16 x u8> = splat(128u8);
+  let mut checksum : i64 = 0;
+  let mut max_flips : i64 = 0;
+  let mut perm = block.first;
+  let end = block.first + block.count;
+  // `nxt` is the permutation after `current`. Each pass makes the one after `nxt` before it
+  // flips `current`, so that the next pass can start its flips at once. The last passes make
+  // permutations after the block, which no pass flips.
+  let mut nxt = current;
+  // The next permutation. Layer `i` is the first one whose count is below `i`. Its count goes
+  // up by 1, the counts below it go back to 0, and `shifts` moves the lanes in one lookup.
+  let below = (count_vec - ramp) >= negative;
+  let mut i = below.to_bitmask().trailing_zeros();
+  if i > 16u64 {
+    i = 16u64;
+  }
+  let layer : <16 x u8> = splat(i as u8);
+  count_vec = (layer > ramp).select(zero, count_vec) + (layer == ramp).select(one, zero);
+  nxt = nxt.lookup_or_zero(shifts.lanes16((i as i32) * 16));
+  loop {
+    let start = current;
+    let first = start[0];
+    current = nxt;
+    let below = (count_vec - ramp) >= negative;
+    let mut i = below.to_bitmask().trailing_zeros();
+    if i > 16u64 {
+      i = 16u64;
+    }
+    let layer : <16 x u8> = splat(i as u8);
+    count_vec = (layer > ramp).select(zero, count_vec) + (layer == ramp).select(one, zero);
+    nxt = nxt.lookup_or_zero(shifts.lanes16((i as i32) * 16));
+    if first != 0u8 {
+      // `top` has the first value in each lane. Lane j of `flipped` is lane `top - j` of `v`
+      // for j up to `top`. The lanes after `top` keep their values.
+      let mut v = start;
+      let mut top = start.lookup_or_zero(zero);
+      let mut flips : i64 = 0;
+      let mut f = first;
+      while f != 0u8 {
+        let flipped = v.lookup_or_zero(top - ramp);
+        let keep = ramp > top;
+        top = v.lookup_or_zero(top);
+        v = keep.select(v, flipped);
+        f = top[0];
+        flips += 1;
+      }
+      if perm % 2 == 0 {
+        checksum += flips;
+      } else {
+        checksum -= flips;
+      }
+      if flips > max_flips {
+        max_flips = flips;
+      }
+    }
+    perm += 1;
+    if perm == end {
+      break;
+    }
+  }
+  return Result2 {
+    checksum : checksum, max_flips : max_flips
+  };
+}
+
+// Lanes 0 to 15.
+fn ramp_lanes() -> <16 x u8> {
+  let mut v = Vec<u8>::new();
+  for j in 0..16 {
+    v.push(j as u8);
+  }
+  return v.lanes16(0);
+}
+
+// The lookup that takes a permutation to the next one when layer `i` counts up: 16 bytes for each
+// `i` from 0 to 16. It moves each layer up to `i` one place to the front, in turn, as the C
+// program does. The bytes for 16 are never used, so that the table has room for any `i`.
+fn shift_masks() -> Vec<u8> {
+  let mut table = Vec<u8>::new();
+  let mut old = Vec<u8>::new();
+  for j in 0..16 {
+    old.push(j as u8);
+  }
+  for i in 0..17 {
+    let mut next = Vec<u8>::new();
+    for j in 0..16 {
+      let mut from = j;
+      if j < i && j < 15 {
+        from = j + 1;
+      } else if j == i {
+        from = 0;
+      }
+      next.push(old[from]);
+    }
+    for j in 0..16 {
+      table.push(next[j]);
+    }
+    old = next;
+  }
+  return table;
+}
+
+fn main(_root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  let mut total : i64 = 1;
+  for i in 1..n + 1 {
+    total = total * i64::from(i);
+  }
+  // Many more blocks than CPUs, so that each CPU gets about the same work.
+  let mut size = total / 512;
+  if size < 1 {
+    size = 1;
+  }
+  let mut blocks = Vec<Block>::new();
+  let mut first : i64 = 0;
+  while first < total {
+    let mut c = size;
+    if first + c > total {
+      c = total - first;
+    }
+    blocks.push(Block {
+      first : first, count : c
+    });
+    first += c;
+  }
+  let shifts = shift_masks();
+  let ramp = ramp_lanes();
+  let result : Result<Vec<Result2>, RunJobsError> = run_jobs(&blocks, available_parallelism(), | b : &Block | -> Result2 {
+    run_block(n, b, &shifts, ramp)
+  });
+  let parts = result.unwrap();
+  let mut checksum : i64 = 0;
+  let mut max_flips : i64 = 0;
+  for k in 0..parts.len() {
+    let r = parts.get_ref(k);
+    checksum += r.checksum;
+    if r.max_flips > max_flips {
+      max_flips = r.max_flips;
+    }
+  }
+  println!("{}\nPfannkuchen({}) = {}", checksum, n, max_flips);
+  return 0;
+}

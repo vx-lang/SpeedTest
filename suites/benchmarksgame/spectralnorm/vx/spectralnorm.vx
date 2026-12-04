@@ -1,0 +1,107 @@
+// The Computer Language Benchmarks Game, spectral-norm, in Vx.
+// Each product of the matrix and a vector splits its rows into one job per CPU.
+import core::option;
+import core::result;
+import core::slice;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+struct Rows {
+  from : i32,
+  to : i32,
+}
+
+// The element at row `r` and column `c` of A is 1 / a(r, c).
+fn a(r : i32, c : i32) -> f64 {
+  return f64::from((r + c) * (r + c + 1) / 2 + r + 1);
+}
+
+// Row `i` of A times `u`, or row `i` of the transpose of A times `u`. A plain sum in one
+// variable must add in order, so it cannot use vector instructions. The 8 partial sums can.
+fn row_times(u : &Vec<f64>, i : i32, transpose : bool) -> f64 {
+  let n = u.len();
+  let mut part : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
+  let mut j = 0;
+  while j + 8 <= n {
+    // One range check for the 8 values, so that the loop over `k` has none.
+    let block = u.slice(j, j + 8);
+    for k in 0..8 {
+      if transpose {
+        part[k] += block[k] / a(j + k, i);
+      } else {
+        part[k] += block[k] / a(i, j + k);
+      }
+    }
+    j += 8;
+  }
+  let mut sum : f64 = 0.0;
+  while j < n {
+    if transpose {
+      sum += u[j] / a(j, i);
+    } else {
+      sum += u[j] / a(i, j);
+    }
+    j += 1;
+  }
+  for k in 0..8 {
+    sum += part[k];
+  }
+  return sum;
+}
+
+fn times(u : &Vec<f64>, parts : &Vec<Rows>, transpose : bool) -> Vec<f64> {
+  let threads = i64::from(parts.len());
+  let result : Result<Vec<Vec<f64>>, RunJobsError> = run_jobs(parts, threads, | rows : &Rows | -> Vec<f64> {
+    let mut out = Vec<f64>::with_capacity(rows.to - rows.from);
+    for i in rows.from..rows.to {
+      out.push(row_times(u, i, transpose));
+    }
+    out
+  });
+  let pieces = result.unwrap();
+  let mut v = Vec<f64>::with_capacity(u.len());
+  for p in 0..pieces.len() {
+    let piece = pieces.get_ref(p);
+    for i in 0..piece.len() {
+      v.push(piece[i]);
+    }
+  }
+  return v;
+}
+
+fn at_a_times(u : &Vec<f64>, parts : &Vec<Rows>) -> Vec<f64> {
+  let w = times(u, parts, false);
+  return times(&w, parts, true);
+}
+
+fn main(_root : Root, args : Vec<String>) -> i32 {
+  let arg = args.get_ref(1).to_bytes();
+  let n = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  let threads = available_parallelism() as i32;
+  let mut parts = Vec<Rows>::new();
+  for t in 0..threads {
+    parts.push(Rows {
+      from : n * t / threads, to : n * (t + 1) / threads
+    });
+  }
+  let mut u = Vec<f64>::new();
+  for _i in 0..n {
+    u.push(1.0f64);
+  }
+  let mut v = at_a_times(&u, &parts);
+  u = at_a_times(&v, &parts);
+  for _k in 0..9 {
+    v = at_a_times(&u, &parts);
+    u = at_a_times(&v, &parts);
+  }
+  let mut vbv : f64 = 0.0;
+  let mut vv : f64 = 0.0;
+  for i in 0..n {
+    vbv += u[i] * v[i];
+    vv += v[i] * v[i];
+  }
+  println!("{:.9}", (vbv / vv).sqrt());
+  return 0;
+}

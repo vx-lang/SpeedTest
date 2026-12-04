@@ -1,0 +1,189 @@
+// The Computer Language Benchmarks Game, regex-redux, in Vx.
+// Vx has no regular expressions, so it calls PCRE2 with its JIT, as the C program gcc #5 and the
+// Rust program #7 do. The chain of 5 replacements and the 9 counts are jobs for one task per CPU.
+import core::option;
+import core::ptr;
+import core::result;
+import std::io;
+import std::root;
+import std::string;
+import std::sync::jobs;
+import std::vec;
+
+extern "C" {
+  fn pcre2_compile_8(pattern : *const i8, length : u64, options : u32, error : *mut i32,
+  offset : *mut usize, context : *mut i8) -> *mut i8;
+  fn pcre2_jit_compile_8(code : *mut i8, options : u32) -> i32;
+  fn pcre2_code_free_8(code : *mut i8) -> void;
+  fn pcre2_match_data_create_8(pairs : u32, context : *mut i8) -> *mut i8;
+  fn pcre2_match_data_free_8(data : *mut i8) -> void;
+  fn pcre2_get_ovector_pointer_8(data : *mut i8) -> *mut usize;
+  fn pcre2_match_context_create_8(context : *mut i8) -> *mut i8;
+  fn pcre2_match_context_free_8(context : *mut i8) -> void;
+  fn pcre2_jit_stack_create_8(first : usize, most : usize, context : *mut i8) -> *mut i8;
+  fn pcre2_jit_stack_free_8(stack : *mut i8) -> void;
+  fn pcre2_jit_stack_assign_8(context : *mut i8, callback : *mut i8, stack : *mut i8) -> void;
+  fn pcre2_jit_match_8(code : *mut i8, subject : *const u8, length : usize, start : usize,
+  options : u32, data : *mut i8, context : *mut i8) -> i32;
+}
+
+fn read_all(input : &mut Stdin) -> Vec<u8> {
+  let mut data = Vec<u8>::new();
+  let _n = input.read_to_end(&mut data).unwrap();
+  return data;
+}
+
+// The bytes of a string literal. A literal is a C string, and Vx has no safe way yet to make a
+// String of one.
+fn bytes_of(s : *const i8) -> Vec<u8> {
+  let text = unsafe { String::from_c_str(s) };
+  return text.to_bytes();
+}
+
+// What PCRE2 needs for the matches of one task.
+struct Matcher {
+  context : *mut i8,
+  stack : *mut i8,
+  data : *mut i8,
+}
+
+fn new_matcher() -> Matcher {
+  let context = unsafe { pcre2_match_context_create_8(null_mut<i8>()) };
+  let stack = unsafe {
+    pcre2_jit_stack_create_8(16384u64 as usize, 16384u64 as usize, null_mut<i8>())
+  };
+  unsafe { pcre2_jit_stack_assign_8(context, null_mut<i8>(), stack) };
+  let data = unsafe { pcre2_match_data_create_8(16u32, null_mut<i8>()) };
+  return Matcher {
+    context : context, stack : stack, data : data
+  };
+}
+
+fn free_matcher(m : &Matcher) -> void {
+  unsafe {
+    pcre2_match_context_free_8(m.context);
+    pcre2_jit_stack_free_8(m.stack);
+    pcre2_match_data_free_8(m.data);
+  }
+}
+
+fn compile(pattern : *const i8) -> *mut i8 {
+  let mut error : i32 = 0;
+  let mut offset : usize = 0u64 as usize;
+  // PCRE2_ZERO_TERMINATED is the largest size_t. A Vx usize holds at most the largest i64, so
+  // the length is a u64 here.
+  let all = 18446744073709551615u64;
+  let code = unsafe {
+    pcre2_compile_8(pattern, all, 0u32, (&mut error) as *mut i32, (&mut offset) as *mut usize, null_mut<i8>())
+  };
+  // PCRE2_JIT_COMPLETE.
+  let _jit = unsafe { pcre2_jit_compile_8(code, 1u32) };
+  return code;
+}
+
+// A copy of `src` with each match of `pattern` replaced by `with`.
+fn replace(m : &Matcher, pattern : *const i8, with : *const i8, src : &Vec<u8>) -> Vec<u8> {
+  let code = compile(pattern);
+  let rep = bytes_of(with);
+  let ov = unsafe { pcre2_get_ovector_pointer_8(m.data) };
+  let p = src.as_mut_ptr() as *const u8;
+  let len = src.len() as usize;
+  let mut dst = Vec<u8>::with_capacity(src.len());
+  let mut pos : usize = 0u64 as usize;
+  while unsafe {
+    pcre2_jit_match_8(code, p, len, pos, 0u32, m.data, m.context)
+  } >= 0 {
+    let first = unsafe { read(ov as *const usize) };
+    let after = unsafe { read(add(ov as *const usize, 1u64 as usize)) };
+    unsafe {
+      dst.extend_from_raw(add(p, pos), (first - pos) as i32);
+      dst.extend_from_raw(rep.as_mut_ptr() as *const u8, rep.len());
+    }
+    pos = after;
+  }
+  unsafe {
+    dst.extend_from_raw(add(p, pos), (len - pos) as i32);
+    pcre2_code_free_8(code);
+  }
+  return dst;
+}
+
+fn count(m : &Matcher, pattern : *const i8, src : &Vec<u8>) -> i64 {
+  let code = compile(pattern);
+  let ov = unsafe { pcre2_get_ovector_pointer_8(m.data) };
+  let p = src.as_mut_ptr() as *const u8;
+  let len = src.len() as usize;
+  let mut n : i64 = 0;
+  let mut pos : usize = 0u64 as usize;
+  while unsafe {
+    pcre2_jit_match_8(code, p, len, pos, 0u32, m.data, m.context)
+  } >= 0 {
+    n += 1;
+    pos = unsafe { read(add(ov as *const usize, 1u64 as usize)) };
+  }
+  unsafe { pcre2_code_free_8(code) };
+  return n;
+}
+
+fn count_pattern(i : i32) -> *const i8 {
+  if i == 0 {
+    return "agggtaaa|tttaccct";
+  } else if i == 1 {
+    return "[cgt]gggtaaa|tttaccc[acg]";
+  } else if i == 2 {
+    return "a[act]ggtaaa|tttacc[agt]t";
+  } else if i == 3 {
+    return "ag[act]gtaaa|tttac[agt]ct";
+  } else if i == 4 {
+    return "agg[act]taaa|ttta[agt]cct";
+  } else if i == 5 {
+    return "aggg[acg]aaa|ttt[cgt]ccct";
+  } else if i == 6 {
+    return "agggt[cgt]aa|tt[acg]accct";
+  } else if i == 7 {
+    return "agggta[cgt]a|t[acg]taccct";
+  }
+  return "agggtaa[cgt]|[acg]ttaccct";
+}
+
+// The 5 replacements, one after the other. It gives the length at the end.
+fn replace_all(m : &Matcher, seq : &Vec<u8>) -> i64 {
+  let a = replace(m, "tHa[Nt]", "<4>", seq);
+  let b = replace(m, "aND|caN|Ha[DS]|WaS", "<3>", &a);
+  let c = replace(m, "a[NSt]|BY", "<2>", &b);
+  let d = replace(m, "<[^>]*>", "|", &c);
+  let e = replace(m, "\\|[^|][^|]*\\|", "-", &d);
+  return i64::from(e.len());
+}
+
+fn main(root : Root) -> i32 {
+  let mut input = root.stdin;
+  let data = read_all(&mut input);
+  let first = new_matcher();
+  let seq = replace(&first, ">.*\\n|\\n", "", &data);
+  free_matcher(&first);
+  // Job 9 is the chain of replacements, and jobs 0 to 8 are the counts.
+  let mut jobs = Vec<i32>::new();
+  jobs.push(9);
+  for i in 0..9 {
+    jobs.push(i);
+  }
+  let result : Result<Vec<i64>, RunJobsError> = run_jobs(&jobs, available_parallelism(), | job : &i32 | -> i64 {
+    let m = new_matcher();
+    let mut n : i64 = 0;
+    if *job == 9 {
+      n = replace_all(&m, &seq);
+    } else {
+      n = count(&m, count_pattern(*job), &seq);
+    }
+    free_matcher(&m);
+    n
+  });
+  let answers = result.unwrap();
+  for i in 0..9 {
+    let text = unsafe { String::from_c_str(count_pattern(i)) };
+    println!("{} {}", text, answers.get(i + 1));
+  }
+  println!("\n{}\n{}\n{}", data.len(), seq.len(), answers.get(0));
+  return 0;
+}

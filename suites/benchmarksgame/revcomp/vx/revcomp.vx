@@ -1,0 +1,290 @@
+// The Computer Language Benchmarks Game, reverse-complement, in Vx.
+// It reads one sequence at a time. Each line of the output is the start of one input line and then
+// the end of the input line before it, backwards and complemented, 16 letters at a time. Chunks
+// of lines are jobs for one task per CPU, and the buffers of the chunks go back to a queue for
+// reuse.
+import core::mem;
+import core::option;
+import core::result;
+import core::simd;
+import core::slice;
+import core::sync::atomic;
+import std::io;
+import std::root;
+import std::string;
+import std::sync::channel;
+import std::sync::jobs;
+import std::sync::work_queue;
+import std::vec;
+
+// The index of the first `byte` in `data` from `from` on, or the length of `data`.
+fn find(data : &Vec<u8>, byte : u8, from : i32) -> i32 {
+  match data.slice(from, data.len()).find_byte(byte) {
+    Option<i32>::Some(at) => {
+      return from + at;
+    },
+    Option<i32>::None => {
+      return data.len();
+    }
+  }
+}
+
+fn complements() -> Vec<u8> {
+  let mut t = Vec<u8>::with_capacity(256);
+  for i in 0..256 {
+    t.push(i as u8);
+  }
+  // A literal is a C string, and Vx has no safe way yet to make a String of one.
+  let from_text = unsafe {
+    String::from_c_str("ACGTUMRWSYKVHDBNacgtumrwsykvhdbn")
+  };
+  let to_text = unsafe {
+    String::from_c_str("TGCAAKYWSRMBDHVNTGCAAKYWSRMBDHVN")
+  };
+  let from = from_text.to_bytes();
+  let to = to_text.to_bytes();
+  for i in 0..from.len() {
+    t.set(from[i] as i32, to[i]);
+  }
+  return t;
+}
+
+// A part of the output: lines `from_line` to `to_line` of the sequence whose `len` letters
+// start at `start` in the input.
+struct Lines {
+  start : i32,
+  len : i32,
+  from_line : i32,
+  to_line : i32,
+}
+
+// The complements of 16 letters. A letter `& 31` is the same for upper and lower case, from 1
+// for A to 26 for Z. `low` holds the complements of 0 to 15, and `high` of 16 to 31. A lower case
+// letter with no complement comes out in upper case, and `complements` keeps it as it is. The
+// input of the benchmark has upper case letters only.
+fn complement16(v : <16 x u8>, low : <16 x u8>, high : <16 x u8>) -> <16 x u8> {
+  let i = v & splat(31u8);
+  let upper = i > splat(15u8);
+  return upper.select(high.lookup(i), low.lookup(i));
+}
+
+// Chunk `chunk` of the output, in the buffer `bytes`.
+struct Filled {
+  chunk : i32,
+  bytes : Vec<u8>,
+}
+
+// The number of lines in a chunk. The buffer of a chunk, 500 KB, stays in the cache of its CPU.
+const CHUNK_LINES : i32 = 8192;
+
+// Write the output line that starts with letter `k` from `pos` on, one letter at a time. It
+// gives the position after its newline.
+fn write_short_line(data : &Vec<u8>, comp : &Slice<u8>, part : &Lines, k : i32, out : &mut Vec<u8>, pos : i32) -> i32 {
+  let len = part.len;
+  let mut p = pos;
+  let mut s = len - 1 - k;
+  while s >= 0 && p < pos + 60 {
+    out[p] = comp[data[part.start + s + s / 60] as i32];
+    p += 1;
+    s -= 1;
+  }
+  out[p] = 10u8;
+  return p + 1;
+}
+
+// Lines `part.from_line` to `part.to_line` of the output, in `out`.
+//
+// Output letter `k` is the complement of input letter `s = len - 1 - k`, at `start + s + s / 60`.
+// The first letter of each full output line has the same column `c` in its input line. So each
+// full output line is the first `c + 1` letters of one input line, backwards, and then the last
+// `59 - c` letters of the input line before it, backwards.
+fn fill_lines(data : &Vec<u8>, comp : &Slice<u8>, part : &Lines, out : &mut Vec<u8>) -> void {
+  let len = part.len;
+  let mut end = part.to_line * 60;
+  if end > len {
+    end = len;
+  }
+  let size = end - part.from_line * 60 + part.to_line - part.from_line;
+  // `out` came from `Vec<u8>::zeroed` with room for a whole chunk and 16 more bytes, so each
+  // byte up to its capacity has a value. The 16 bytes take what the last store writes after the
+  // chunk.
+  unsafe { out.set_len(size + 16); }
+  // The complements of the upper case letters, `@` = 64 to `_` = 95.
+  let low = comp.lanes16(64);
+  let high = comp.lanes16(80);
+  let a = (len - 1) % 60 + 1;
+  let mut pos = 0;
+  for line in part.from_line..part.to_line {
+    let k = line * 60;
+    // The input line of letter `len - 1 - k` starts at `first`.
+    let first = part.start + (len - 1 - k) / 60 * 61;
+    // 16 letters at a time. The last store of each part can write up to 15 bytes more, which the
+    // next store replaces. A line near the start of `data` goes one letter at a time, so that no
+    // load starts before `data`.
+    if k + 60 <= len && first >= 80 {
+      // The first `a` letters of the input line, backwards.
+      let mut j = 0;
+      while j < a {
+        let v = data.lanes16(first + a - j - 16).reverse();
+        out.set_lanes16(pos + j, complement16(v, low, high));
+        j += 16;
+      }
+      // The last `60 - a` letters of the input line before it, backwards.
+      j = 0;
+      while j < 60 - a {
+        let v = data.lanes16(first - 17 - j).reverse();
+        out.set_lanes16(pos + a + j, complement16(v, low, high));
+        j += 16;
+      }
+      out[pos + 60] = 10u8;
+      pos += 61;
+    } else {
+      pos = write_short_line(data, comp, part, k, out, pos);
+    }
+  }
+  unsafe { out.set_len(size); }
+}
+
+// Write the sequence whose header line starts at `i` in `data` and whose letters end at
+// `stop`, as its header line and then the reverse complement of its letters.
+fn write_sequence(data : &Vec<u8>, i : i32, stop : i32, comp : &Slice<u8>, out : &mut Stdout) -> void {
+  // The header line goes out as it is.
+  let header_end = find(data, 10u8, i);
+  let mut header = Vec<u8>::with_capacity(header_end + 1 - i);
+  for h in i..header_end + 1 {
+    header.push(data[h]);
+  }
+  out.write_all(&header).unwrap();
+  let start = header_end + 1;
+  // Each line has 60 letters and a newline, except the last one, which can be shorter.
+  let raw = stop - start;
+  let lines = (raw + 60) / 61;
+  let len = raw - lines;
+  // Chunks of `CHUNK_LINES` lines. A worker takes a free buffer, then the number of the next
+  // chunk, fills the chunk in the buffer, and sends the buffer here. This task writes the chunks
+  // in order, while the workers fill the next ones, and gives each buffer back to the queue of
+  // free buffers. A worker has its buffer before it takes a chunk, so the next chunk to write
+  // always has one.
+  let chunks = (lines + CHUNK_LINES - 1) / CHUNK_LINES;
+  let mut workers = available_parallelism() as i32;
+  if workers > chunks {
+    workers = chunks;
+  }
+  let next = AtomicI64::new(0);
+  let (done_tx, done_rx) = channel<Filled>(i64::from(2 * workers));
+  let (free_tx, free_rx) = work_queue<Vec<u8>>(i64::from(2 * workers));
+  for _b in 0..2 * workers {
+    let buffer : Vec<u8> = unsafe { Vec<u8>::zeroed(CHUNK_LINES * 61 + 16) };
+    free_tx.send(buffer).unwrap();
+  }
+  let mut slots = empty_slots<Filled>(chunks);
+  let mut written = 0;
+  tasks {
+    for _w in 0..workers {
+      // Each task gets a clone of the same two ends. With vx-lang/Vx#4345, a task can get the
+      // clone of another pass, which is an end of the same channel.
+      let mine = done_tx.clone();
+      let free = free_rx.clone();
+      spawn {
+        while !cancelled() {
+          let mut buffer = match free.recv() {
+            Result<Vec<u8>, RecvError>::Ok(b) => {
+              b
+            },
+            Result<Vec<u8>, RecvError>::Err(_e) => {
+              return;
+            }
+          };
+          let c = next.fetch_add(1, AtomicOrdering::Relaxed);
+          if c >= i64::from(chunks) {
+            return;
+          }
+          let from = (c as i32) * CHUNK_LINES;
+          let mut to = from + CHUNK_LINES;
+          if to > lines {
+            to = lines;
+          }
+          let part = Lines {
+            start : start, len : len, from_line : from, to_line : to
+          };
+          fill_lines(data, comp, &part, &mut buffer);
+          if mine.send(Filled {
+            chunk : c as i32, bytes : buffer
+          }).is_err() {
+            return;
+          }
+        }
+      };
+    }
+    drop(done_tx);
+    while written < chunks {
+      match done_rx.recv() {
+        Result<Filled, RecvError>::Ok(f) => {
+          let at = f.chunk;
+          slots.set(at, Option<Filled>::Some(f));
+          // Write the chunks that are next in order.
+          let mut more = true;
+          while more && written < chunks {
+            match replace(&mut slots[written], Option<Filled>::None) {
+              Option<Filled>::Some(ready) => {
+                out.write_all(&ready.bytes).unwrap();
+                let _back = free_tx.send(ready.bytes);
+                written += 1;
+              },
+              Option<Filled>::None => {
+                more = false;
+              }
+            }
+          }
+        },
+        Result<Filled, RecvError>::Err(_e) => {
+          break;
+        }
+      }
+    }
+    // The workers that wait for a buffer stop when the queue has no sender.
+    drop(free_tx);
+  };
+}
+
+fn main(root : Root) -> i32 {
+  let mut input = root.stdin;
+  let mut out = root.stdout;
+  let table = complements();
+  // A length known while compiling, so that `comp[b]` needs no range check.
+  let comp = table.slice(0, 256);
+  // One sequence at a time, its header line and its letters, as the C program reads them. Each
+  // read adds at most 64 KiB, and a sequence goes out when the `>` of the next one arrives. The
+  // buffer keeps its memory for the next sequence.
+  let mut data = Vec<u8>::new();
+  let mut searched = 1;
+  loop {
+    let count = input.read_append(&mut data, 65536).unwrap();
+    if count == 0u64 {
+      break;
+    }
+    loop {
+      // A `>` after the first byte starts the next sequence.
+      let next = find(&data, 62u8, searched);
+      if next == data.len() {
+        searched = data.len();
+        break;
+      }
+      write_sequence(&data, 0, next, &comp, &mut out);
+      // The start of the next sequence, less than 64 KiB, goes to the front.
+      let mut rest = Vec<u8>::with_capacity(data.len() - next);
+      for b in next..data.len() {
+        rest.push(data[b]);
+      }
+      data.clear();
+      for b in 0..rest.len() {
+        data.push(rest[b]);
+      }
+      searched = 1;
+    }
+  }
+  if data.len() > 0 {
+    write_sequence(&data, 0, data.len(), &comp, &mut out);
+  }
+  return 0;
+}
