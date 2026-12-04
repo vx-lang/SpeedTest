@@ -97,6 +97,8 @@ how. They need Vx 91b92ad58 or later: vx-lang/Vx#4379 for the vector methods, vx
 for `reverse`, `select` and `lookup` of vectors, and vx-lang/Vx#4440 for `Stdin::read_append`.
 fannkuch-redux needs Vx ad5a31578 or later, for `lookup_or_zero` (vx-lang/Vx#4468).
 binary-trees needs Vx d8a8afda3 or later, for `RefArena` (vx-lang/Vx#4498).
+n-body needs Vx 414bb296a or later, for vectors in struct fields and through references
+(vx-lang/Vx#4565).
 `bg.py` builds each one with `vxc -O3 -c` and links it with the release `libvx_std_core.a`.
 
 - The work goes to one task per CPU with `run_jobs` from `std::sync::jobs`.
@@ -109,9 +111,12 @@ binary-trees needs Vx d8a8afda3 or later, for `RefArena` (vx-lang/Vx#4498).
 - fannkuch-redux keeps a permutation in the lanes of a `<16 x u8>`, as the C program does, and
   flips it with `lookup_or_zero`, one `pshufb` on x86-64. Each step makes the permutation after
   the next one before it flips. The place of the flip loop in memory moves the time by 5%.
-- n-body is plain code. The C, C++ and Rust programs keep each body in an AVX vector, and they
-  find 1/sqrt with an approximate `f32` instruction. Vx has no approximate 1/sqrt yet
-  (vx-lang/Vx#4394).
+- n-body keeps the position and the velocity of each body in a `<4 x f64>`, as the C, C++ and
+  Rust programs keep them in AVX vectors. The 10 squared distances of a step go into three
+  vectors, so a step takes three vector square roots. From Vx f70c012f8 (vx-lang/Vx#4568), LLVM
+  adds the lanes of four vectors with `vhaddpd`, as the C++ program does by hand. The C, C++ and
+  Rust programs find 1/sqrt with an approximate `f32` instruction. Vx has no approximate 1/sqrt
+  yet (vx-lang/Vx#4394).
 - binary-trees keeps the nodes in a `RefArena` from `std::arena`, as the C, C++ and Rust programs
   use the arenas of APR, `std::pmr` and bumpalo. A node holds references to its children. There is
   one job for each CPU, and each job keeps one arena for all of its trees, as the C++ program

@@ -1,6 +1,9 @@
 // The Computer Language Benchmarks Game, n-body, in Vx.
-// The differences of the 10 pairs of bodies are in arrays. LLVM does the 10 square roots of a step
-// one at a time.
+// Each body keeps its position and velocity in a <4 x f64> (x, y, z, 0), as the C++ program
+// keeps them in __m256d. The 10 squared distances of a step go into three vectors, so a step
+// takes three vector square roots and three vector divides.
+import core::convert;
+import core::simd;
 import std::root;
 import std::string;
 import std::vec;
@@ -9,67 +12,102 @@ const PI : f64 = 3.141592653589793;
 const SOLAR_MASS : f64 = 4.0 * PI * PI;
 const DAYS_PER_YEAR : f64 = 365.24;
 
-struct Bodies {
-  x : Tensor<f64, [5]>,
-  y : Tensor<f64, [5]>,
-  z : Tensor<f64, [5]>,
-  vx : Tensor<f64, [5]>,
-  vy : Tensor<f64, [5]>,
-  vz : Tensor<f64, [5]>,
-  mass : Tensor<f64, [5]>,
+struct Body {
+  p : <4 x f64>,
+  v : <4 x f64>,
+  m : <4 x f64>,
 }
 
-fn advance(b : &mut Bodies, steps : i64) -> void {
-  let dt : f64 = 0.01;
-  let mut dx : Tensor<f64, [10]> = Tensor<f64, [10]>::new();
-  let mut dy : Tensor<f64, [10]> = Tensor<f64, [10]>::new();
-  let mut dz : Tensor<f64, [10]> = Tensor<f64, [10]>::new();
-  let mut mag : Tensor<f64, [10]> = Tensor<f64, [10]>::new();
+impl Copy for Body {}
+
+fn body(x : f64, y : f64, z : f64, vx : f64, vy : f64, vz : f64, mass : f64) -> Body {
+  let mut p : <4 x f64> = splat(0.0f64);
+  p[0] = x;
+  p[1] = y;
+  p[2] = z;
+  let mut v : <4 x f64> = splat(0.0f64);
+  v[0] = vx * DAYS_PER_YEAR;
+  v[1] = vy * DAYS_PER_YEAR;
+  v[2] = vz * DAYS_PER_YEAR;
+  return Body {
+    p : p, v : v, m : splat(mass * SOLAR_MASS)
+  };
+}
+
+// The velocity change of one pair: `w` is dt / d^3.
+fn kick(bi : &mut Body, bj : &mut Body, r : <4 x f64>, w : f64) -> void {
+  let t = r * splat(w);
+  let tn = r * splat(-w);
+  bi.v = tn.mul_add(bj.m, bi.v);
+  bj.v = t.mul_add(bi.m, bj.v);
+}
+
+fn advance(b : &mut Vec<Body>, steps : i64) -> void {
+  let dt : <4 x f64> = splat(0.01f64);
+  let mut b0 = b.get(0);
+  let mut b1 = b.get(1);
+  let mut b2 = b.get(2);
+  let mut b3 = b.get(3);
+  let mut b4 = b.get(4);
   for _s in 0..steps {
-    let mut k = 0;
-    for i in 0..5 {
-      for j in i + 1..5 {
-        dx[k] = b.x[i] - b.x[j];
-        dy[k] = b.y[i] - b.y[j];
-        dz[k] = b.z[i] - b.z[j];
-        k += 1;
-      }
-    }
-    for p in 0..10 {
-      let d2 = dx[p] * dx[p] + dy[p] * dy[p] + dz[p] * dz[p];
-      mag[p] = dt / (d2 * d2.sqrt());
-    }
-    k = 0;
-    for i in 0..5 {
-      for j in i + 1..5 {
-        let mi = b.mass[i] * mag[k];
-        let mj = b.mass[j] * mag[k];
-        b.vx[i] -= dx[k] * mj;
-        b.vy[i] -= dy[k] * mj;
-        b.vz[i] -= dz[k] * mj;
-        b.vx[j] += dx[k] * mi;
-        b.vy[j] += dy[k] * mi;
-        b.vz[j] += dz[k] * mi;
-        k += 1;
-      }
-    }
-    for i in 0..5 {
-      b.x[i] += dt * b.vx[i];
-      b.y[i] += dt * b.vy[i];
-      b.z[i] += dt * b.vz[i];
-    }
+    let r0 = b0.p - b1.p;
+    let r1 = b0.p - b2.p;
+    let r2 = b0.p - b3.p;
+    let r3 = b0.p - b4.p;
+    let r4 = b1.p - b2.p;
+    let r5 = b1.p - b3.p;
+    let r6 = b1.p - b4.p;
+    let r7 = b2.p - b3.p;
+    let r8 = b2.p - b4.p;
+    let r9 = b3.p - b4.p;
+    let mut q0 : <4 x f64> = splat(1.0f64);
+    let mut q1 : <4 x f64> = splat(1.0f64);
+    let mut q2 : <4 x f64> = splat(1.0f64);
+    q0[0] = (r0 * r0).sum();
+    q0[1] = (r1 * r1).sum();
+    q0[2] = (r2 * r2).sum();
+    q0[3] = (r3 * r3).sum();
+    q1[0] = (r4 * r4).sum();
+    q1[1] = (r5 * r5).sum();
+    q1[2] = (r6 * r6).sum();
+    q1[3] = (r7 * r7).sum();
+    q2[0] = (r8 * r8).sum();
+    q2[1] = (r9 * r9).sum();
+    let w0 = dt / (q0 * q0.sqrt());
+    let w1 = dt / (q1 * q1.sqrt());
+    let w2 = dt / (q2 * q2.sqrt());
+    kick(&mut b0, &mut b1, r0, w0[0]);
+    kick(&mut b0, &mut b2, r1, w0[1]);
+    kick(&mut b0, &mut b3, r2, w0[2]);
+    kick(&mut b0, &mut b4, r3, w0[3]);
+    kick(&mut b1, &mut b2, r4, w1[0]);
+    kick(&mut b1, &mut b3, r5, w1[1]);
+    kick(&mut b1, &mut b4, r6, w1[2]);
+    kick(&mut b2, &mut b3, r7, w1[3]);
+    kick(&mut b2, &mut b4, r8, w2[0]);
+    kick(&mut b3, &mut b4, r9, w2[1]);
+    b0.p = b0.v.mul_add(dt, b0.p);
+    b1.p = b1.v.mul_add(dt, b1.p);
+    b2.p = b2.v.mul_add(dt, b2.p);
+    b3.p = b3.v.mul_add(dt, b3.p);
+    b4.p = b4.v.mul_add(dt, b4.p);
   }
+  b[0] = b0;
+  b[1] = b1;
+  b[2] = b2;
+  b[3] = b3;
+  b[4] = b4;
 }
 
-fn energy(b : &Bodies) -> f64 {
+fn energy(b : &Vec<Body>) -> f64 {
   let mut e : f64 = 0.0;
   for i in 0..5 {
-    e += 0.5 * b.mass[i] * (b.vx[i] * b.vx[i] + b.vy[i] * b.vy[i] + b.vz[i] * b.vz[i]);
+    let bi = b.get(i);
+    e += 0.5 * bi.m[0] * (bi.v * bi.v).sum();
     for j in i + 1..5 {
-      let dx = b.x[i] - b.x[j];
-      let dy = b.y[i] - b.y[j];
-      let dz = b.z[i] - b.z[j];
-      e -= b.mass[i] * b.mass[j] / (dx * dx + dy * dy + dz * dz).sqrt();
+      let bj = b.get(j);
+      let d = bi.p - bj.p;
+      e -= bi.m[0] * bj.m[0] / (d * d).sum().sqrt();
     }
   }
   return e;
@@ -78,33 +116,34 @@ fn energy(b : &Bodies) -> f64 {
 fn main(_root : Root, args : Vec<String>) -> i32 {
   let arg = args.get_ref(1).to_bytes();
   let n = i64::parse(&arg, 0, arg.len()).unwrap();
-  let mut b = Bodies {
-    x : [0.0, 4.84143144246472090e+00, 8.34336671824457987e+00, 1.28943695621391310e+01,
-    1.53796971148509165e+01],
-    y : [0.0, -1.16032004402742839e+00, 4.12479856412430479e+00, -1.51111514016986312e+01,
-    -2.59193146099879641e+01],
-    z : [0.0, -1.03622044471123109e-01, -4.03523417114321381e-01, -2.23307578892655734e-01,
-    1.79258772950371181e-01],
-    vx : [0.0, 1.66007664274403694e-03 * DAYS_PER_YEAR, -2.76742510726862411e-03 * DAYS_PER_YEAR,
-    2.96460137564761618e-03 * DAYS_PER_YEAR, 2.68067772490389322e-03 * DAYS_PER_YEAR],
-    vy : [0.0, 7.69901118419740425e-03 * DAYS_PER_YEAR, 4.99852801234917238e-03 * DAYS_PER_YEAR,
-    2.37847173959480950e-03 * DAYS_PER_YEAR, 1.62824170038242295e-03 * DAYS_PER_YEAR],
-    vz : [0.0, -6.90460016972063023e-05 * DAYS_PER_YEAR, 2.30417297573763929e-05 * DAYS_PER_YEAR,
-    -2.96589568540237556e-05 * DAYS_PER_YEAR, -9.51592254519715870e-05 * DAYS_PER_YEAR],
-    mass : [SOLAR_MASS, 9.54791938424326609e-04 * SOLAR_MASS, 2.85885980666130812e-04 * SOLAR_MASS,
-    4.36624404335156298e-05 * SOLAR_MASS, 5.15138902046611451e-05 * SOLAR_MASS],
-  };
-  let mut px : f64 = 0.0;
-  let mut py : f64 = 0.0;
-  let mut pz : f64 = 0.0;
+  let mut b = Vec<Body>::with_capacity(5);
+  b.push(body(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0));
+  b.push(body(
+    4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01,
+    1.66007664274403694e-03, 7.69901118419740425e-03, -6.90460016972063023e-05,
+    9.54791938424326609e-04
+  ));
+  b.push(body(
+    8.34336671824457987e+00, 4.12479856412430479e+00, -4.03523417114321381e-01,
+    -2.76742510726862411e-03, 4.99852801234917238e-03, 2.30417297573763929e-05,
+    2.85885980666130812e-04
+  ));
+  b.push(body(
+    1.28943695621391310e+01, -1.51111514016986312e+01, -2.23307578892655734e-01,
+    2.96460137564761618e-03, 2.37847173959480950e-03, -2.96589568540237556e-05,
+    4.36624404335156298e-05
+  ));
+  b.push(body(
+    1.53796971148509165e+01, -2.59193146099879641e+01, 1.79258772950371181e-01,
+    2.68067772490389322e-03, 1.62824170038242295e-03, -9.51592254519715870e-05,
+    5.15138902046611451e-05
+  ));
+  let mut o : <4 x f64> = splat(0.0f64);
   for i in 0..5 {
-    px += b.vx[i] * b.mass[i];
-    py += b.vy[i] * b.mass[i];
-    pz += b.vz[i] * b.mass[i];
+    o = o + b.get(i).v * b.get(i).m;
   }
-  b.vx[0] = -px / SOLAR_MASS;
-  b.vy[0] = -py / SOLAR_MASS;
-  b.vz[0] = -pz / SOLAR_MASS;
+  let sun = &mut b[0];
+  sun.v = o * splat(-1.0f64 / SOLAR_MASS);
   println!("{:.9}", energy(&b));
   advance(&mut b, n);
   println!("{:.9}", energy(&b));
