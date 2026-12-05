@@ -19,10 +19,12 @@ struct Node {
 
 impl Copy for Node {}
 
+// A node makes its right subtree first. The arena then holds the nodes in the reverse of the order
+// that `check` visits them, so `check` reads the memory in one pass.
 fn bottom_up_tree(a : &RefArena<Node>, depth : i32) -> &Node {
   if depth > 0 {
-    let left = bottom_up_tree(a, depth - 1);
     let right = bottom_up_tree(a, depth - 1);
+    let left = bottom_up_tree(a, depth - 1);
     return a.alloc(Node {
       left : Option<&Node>::Some(left), right : Option<&Node>::Some(right)
     });
