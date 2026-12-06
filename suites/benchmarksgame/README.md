@@ -120,8 +120,11 @@ n-body needs Vx 414bb296a or later, for vectors in struct fields and through ref
 - binary-trees keeps the nodes in a `RefArena` from `std::arena`, as the C, C++ and Rust programs
   use the arenas of APR, `std::pmr` and bumpalo. A node holds references to its children. There is
   one job for each CPU, and each job keeps one arena for all of its trees, as the C++ program
-  keeps one memory pool for each thread. GCC inlines the recursion of the C and C++ programs into
-  itself, and LLVM does not (vx-lang/Vx#4420). So C++ and gcc C are still faster.
+  keeps one memory pool for each thread. A node makes its right subtree first, so `check` reads
+  the arena in one pass. From Vx 4cb0292cf, vxc inlines the recursion into itself two levels
+  deep, as GCC does for the C and C++ programs (vx-lang/Vx#4420). A `&` parameter is also
+  `noalias` from then on, so a function reads the fields of the arena once, not after each call
+  (vx-lang/Vx#4632).
 - k-nucleotide uses the standard `HashMap`, with `u32` keys for short sequences and `u64` keys
   for long ones. From Vx 16a969988 (vx-lang/Vx#4460), a search of the map starts at the slot of
   its hash, as in Rust's hashbrown, and k-nucleotide takes about 10% less time.
