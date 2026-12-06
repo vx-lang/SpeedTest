@@ -11,35 +11,38 @@ which the last section explains.
 
 ## Results
 
-The newest run, on 2026-12-04, with Vx 414bb296a. Intel Xeon 6975P-C, CPUs 8-11
-(`taskset -c 8-11`), 3 rounds. Before each run, the load average was 1.5 to 4.0. Each time is
-the median of the 3 rounds, in seconds, and the fastest is in bold. The last column is the Vx
-time divided by the time of the fastest other program. `runs/bg-2026-12-04-vx-414bb296a.json`
-at the repository root has every run, with the compiler versions and the build commands.
+The newest run, on 2026-12-05, with Vx 4cb0292cf and SpeedTest 74d17f7, which has the
+binary-trees program of #3. Intel Xeon 6975P-C, CPUs 8-11 (`taskset -c 8-11`), 3 rounds. Before
+each run, the load average was 1.6 to 4.0. Each time is the median of the 3 rounds, in seconds,
+and the fastest is in bold. The last column is the Vx time divided by the time of the fastest
+other program. `runs/bg-2026-12-05-vx-4cb0292cf.json` at the repository root has every run, with
+the compiler versions and the build commands.
 
 | Task | C (gcc) | C (clang) | C++ | Rust | Java | OCaml | Python | Vx | Vx / fastest |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| binary-trees | 0.634 | 0.964 | **0.531** | 0.846 | 1.337 | 1.918 | 11.65 | 0.803 | 1.51 |
-| fannkuch-redux | 2.191 | **1.980** | 3.248 | 3.294 | 6.625 | 6.632 | 101.66 | 2.007 | 1.01 |
-| fasta | 0.711 | 0.710 | 0.645 | **0.643** | 2.514 | 2.704 | 15.65 | 0.714 | 1.11 |
-| k-nucleotide | 1.696 | 3.490 | 0.994 | **0.936** | 2.782 | 20.89 | 92.45 | 0.937 | 1.00 |
-| mandelbrot | 0.666 | 0.700 | **0.504** | 0.565 | 2.234 | 3.873 | 87.81 | 0.515 | 1.02 |
-| n-body | 1.372 | 1.414 | **1.350** | 1.436 | 2.304 | 2.339 | 144.02 | 1.461 | 1.08 |
-| pidigits | **0.506** | 0.506 | 0.567 | 0.558 | 5.238 | 1.509 | 0.791 | 0.509 | 1.01 |
-| regex-redux | 0.734 | 0.721 | 0.856 | 0.656 | 2.805 | 1.409 | 1.272 | **0.650** | 0.99 |
-| reverse-complement | 0.748 | 0.728 | 0.935 | 0.837 | 2.845 | 1.537 | 3.108 | **0.643** | 0.88 |
-| spectral-norm | 0.214 | 0.218 | **0.161** | 0.164 | 0.442 | 1.965 | 28.00 | 0.167 | 1.04 |
+| binary-trees | 0.637 | 0.948 | **0.523** | 0.840 | 1.583 | 1.914 | 11.59 | 0.532 | 1.02 |
+| fannkuch-redux | 2.186 | **1.968** | 3.241 | 3.285 | 6.537 | 6.627 | 101.74 | 2.112 | 1.07 |
+| fasta | 0.716 | 0.715 | **0.647** | **0.647** | 2.494 | 2.716 | 15.80 | 0.718 | 1.11 |
+| k-nucleotide | 1.686 | 3.493 | 1.004 | 0.937 | 2.777 | 20.81 | 93.57 | **0.906** | 0.97 |
+| mandelbrot | 0.668 | 0.702 | **0.512** | 0.562 | 2.238 | 3.879 | 87.12 | 0.527 | 1.03 |
+| n-body | 1.377 | 1.422 | **1.357** | 1.457 | 2.344 | 2.357 | 146.11 | 1.468 | 1.08 |
+| pidigits | **0.510** | **0.510** | 0.573 | 0.565 | 5.414 | 1.529 | 0.801 | 0.512 | 1.00 |
+| regex-redux | 0.731 | 0.723 | 0.883 | **0.646** | 2.845 | 1.427 | 1.356 | 0.652 | 1.01 |
+| reverse-complement | 0.758 | 0.762 | 0.895 | 0.835 | 2.912 | 1.865 | 3.189 | **0.655** | 0.86 |
+| spectral-norm | 0.209 | 0.219 | **0.161** | 0.167 | 0.436 | 2.003 | 28.10 | 0.171 | 1.06 |
 
-All the programs gave the expected output. In round 1, reverse-complement was slow for several
-languages (C 6.97 s, Vx 2.56 s). The median is the middle value, so these slow runs do not
-change the table. Vx is the fastest in two tasks, and within 4% of the fastest in five. It is 8%
-or more behind in three:
+All the programs gave the expected output. Vx is the fastest in two tasks, and within 3% of the
+fastest in four. binary-trees is one of the four, and it was at 1.51 in the run of 2026-12-04,
+with Vx 414bb296a. Vx is 6% to 11% behind in four tasks:
 
-- binary-trees: GCC inlines the recursion of the C++ and gcc C programs into itself, and LLVM
-  does not (vx-lang/Vx#4420).
+- fannkuch-redux: with Vx 4cb0292cf, the program runs the same 52.1 G instructions as with Vx
+  ea0d9e8ca, and takes 5% more cycles. The cause is probably the place of the flip loop in
+  memory, which the notes below say moves the time by 5%.
 - fasta: Vx takes the same time as the two C programs.
 - n-body: the C, C++ and Rust programs find 1/sqrt with an approximate `f32` instruction
   (vx-lang/Vx#4394).
+- spectral-norm: Vx was 4% behind C++ in the run of 2026-12-04. Vx ea0d9e8ca and 4cb0292cf run
+  the same number of instructions in the same number of cycles.
 
 ## Which program
 
