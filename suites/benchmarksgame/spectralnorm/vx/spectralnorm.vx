@@ -19,22 +19,23 @@ fn a(r : i32, c : i32) -> f64 {
 }
 
 // Row `i` of A times `u`, or row `i` of the transpose of A times `u`. A plain sum in one
-// variable must add in order, so it cannot use vector instructions. The 8 partial sums can.
+// variable must add in order, so it cannot use vector instructions. The 4 partial sums can. With
+// 8, the sums fill a 512-bit vector, and the CPU runs at a lower clock.
 fn row_times(u : &Vec<f64>, i : i32, transpose : bool) -> f64 {
   let n = u.len();
-  let mut part : Tensor<f64, [8]> = Tensor<f64, [8]>::new();
+  let mut part : Tensor<f64, [4]> = Tensor<f64, [4]>::new();
   let mut j = 0;
-  while j + 8 <= n {
-    // One range check for the 8 values, so that the loop over `k` has none.
-    let block = u.slice(j, j + 8);
-    for k in 0..8 {
+  while j + 4 <= n {
+    // One range check for the 4 values, so that the loop over `k` has none.
+    let block = u.slice(j, j + 4);
+    for k in 0..4 {
       if transpose {
         part[k] += block[k] / a(j + k, i);
       } else {
         part[k] += block[k] / a(i, j + k);
       }
     }
-    j += 8;
+    j += 4;
   }
   let mut sum : f64 = 0.0;
   while j < n {
@@ -45,7 +46,7 @@ fn row_times(u : &Vec<f64>, i : i32, transpose : bool) -> f64 {
     }
     j += 1;
   }
-  for k in 0..8 {
+  for k in 0..4 {
     sum += part[k];
   }
   return sum;
