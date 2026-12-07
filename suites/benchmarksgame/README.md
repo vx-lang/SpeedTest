@@ -11,47 +11,37 @@ which the last section explains.
 
 ## Results
 
-The newest run, on 2026-12-05, with Vx 4cb0292cf and SpeedTest 74d17f7, which has the
-binary-trees program of #3. Intel Xeon 6975P-C, CPUs 8-11 (`taskset -c 8-11`), 3 rounds. Before
-each run, the load average was 1.6 to 4.0. Each time is the median of the 3 rounds, in seconds,
-and the fastest is in bold. The last column is the Vx time divided by the time of the fastest
-other program. `runs/bg-2026-12-05-vx-4cb0292cf.json` at the repository root has every run, with
-the compiler versions and the build commands.
+The newest run, on 2026-12-07, with Vx 540bd39f3 and SpeedTest 87e904a, which has the fasta
+program of #4. Intel Xeon 6975P-C, CPUs 8-11 (`taskset -c 8-11`), 3 rounds. Before each run, the
+load average was 1.55 to 4.0. Each time is the median of the 3 rounds, in seconds, and the
+fastest is in bold. The last column is the Vx time divided by the time of the fastest other
+program. `runs/bg-2026-12-07-vx-540bd39f3.json` at the repository root has every run, with the
+compiler versions and the build commands.
 
 | Task | C (gcc) | C (clang) | C++ | Rust | Java | OCaml | Python | Vx | Vx / fastest |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| binary-trees | 0.637 | 0.948 | **0.523** | 0.840 | 1.583 | 1.914 | 11.59 | 0.532 | 1.02 |
-| fannkuch-redux | 2.186 | **1.968** | 3.241 | 3.285 | 6.537 | 6.627 | 101.74 | 2.112 | 1.07 |
-| fasta | 0.716 | 0.715 | **0.647** | **0.647** | 2.494 | 2.716 | 15.80 | 0.718 | 1.11 |
-| k-nucleotide | 1.686 | 3.493 | 1.004 | 0.937 | 2.777 | 20.81 | 93.57 | **0.906** | 0.97 |
-| mandelbrot | 0.668 | 0.702 | **0.512** | 0.562 | 2.238 | 3.879 | 87.12 | 0.527 | 1.03 |
-| n-body | 1.377 | 1.422 | **1.357** | 1.457 | 2.344 | 2.357 | 146.11 | 1.468 | 1.08 |
-| pidigits | **0.510** | **0.510** | 0.573 | 0.565 | 5.414 | 1.529 | 0.801 | 0.512 | 1.00 |
-| regex-redux | 0.731 | 0.723 | 0.883 | **0.646** | 2.845 | 1.427 | 1.356 | 0.652 | 1.01 |
-| reverse-complement | 0.758 | 0.762 | 0.895 | 0.835 | 2.912 | 1.865 | 3.189 | **0.655** | 0.86 |
-| spectral-norm | 0.209 | 0.219 | **0.161** | 0.167 | 0.436 | 2.003 | 28.10 | 0.171 | 1.06 |
+| binary-trees | 0.661 | 0.945 | **0.520** | 0.832 | 1.415 | 1.962 | 11.46 | 0.534 | 1.03 |
+| fannkuch-redux | 2.196 | **1.976** | 3.259 | 3.307 | 6.380 | 6.659 | 101.76 | 2.103 | 1.06 |
+| fasta | 0.716 | 0.717 | 0.643 | 0.646 | 2.504 | 2.707 | 15.74 | **0.507** | 0.79 |
+| k-nucleotide | 1.850 | 3.489 | 0.996 | 0.924 | 2.793 | 20.94 | 92.69 | **0.922** | 1.00 |
+| mandelbrot | 0.663 | 0.696 | **0.512** | 0.557 | 2.230 | 3.868 | 87.15 | 0.528 | 1.03 |
+| n-body | 1.384 | 1.428 | **1.368** | 1.449 | 2.332 | 2.355 | 145.69 | 1.450 | 1.06 |
+| pidigits | 0.510 | **0.505** | 0.567 | 0.561 | 5.406 | 1.497 | 0.798 | 0.509 | 1.01 |
+| regex-redux | 0.724 | 0.728 | 0.878 | **0.624** | 2.820 | 1.420 | 1.297 | 0.647 | 1.04 |
+| reverse-complement | 0.767 | 0.751 | 0.904 | 0.757 | 2.940 | 1.738 | 3.147 | **0.636** | 0.85 |
+| spectral-norm | 0.209 | 0.218 | **0.160** | 0.163 | 0.435 | 1.971 | 28.09 | 0.171 | 1.07 |
 
-All the programs gave the expected output. Vx is the fastest in two tasks, and within 3% of the
-fastest in four. binary-trees is one of the four, and it was at 1.51 in the run of 2026-12-04,
-with Vx 414bb296a. Vx is 6% to 11% behind in four tasks:
+All the programs gave the expected output. Vx is the fastest in three tasks. In k-nucleotide, Vx
+is 0.2% ahead of Rust, so that one is a tie. fasta was at 1.11 in the run of 2026-12-05, with Vx
+4cb0292cf. Vx is within 4% of the fastest in four tasks, and 6% to 7% behind in three:
 
 - fannkuch-redux: with Vx 4cb0292cf, the program runs the same 52.1 G instructions as with Vx
   ea0d9e8ca, and takes 5% more cycles. The cause is probably the place of the flip loop in
   memory, which the notes below say moves the time by 5%.
-- fasta: Vx takes the same time as the two C programs. From Vx 540bd39f3, Vx is the fastest in
-  fasta. The run below shows it.
-- n-body: the C, C++ and Rust programs find 1/sqrt with an approximate `f32` instruction
-  (vx-lang/Vx#4394).
-- spectral-norm: Vx was 4% behind C++ in the run of 2026-12-04. Vx ea0d9e8ca and 4cb0292cf run
-  the same number of instructions in the same number of cycles.
-
-A run of fasta only, on 2026-12-07, with Vx 540bd39f3 and the program of SpeedTest 526787c. CPUs
-8-11, 5 rounds, load average 1.5 to 1.7. The times are medians, in seconds.
-`runs/bg-2026-12-07-vx-540bd39f3-fasta.json` has every run.
-
-| Task | C (gcc) | C (clang) | C++ | Rust | Vx | Vx / fastest |
-|---|---:|---:|---:|---:|---:|---:|
-| fasta | 0.719 | 0.719 | 0.647 | 0.647 | **0.508** | 0.79 |
+- n-body: the C, C++ and Rust programs find 1/sqrt with an approximate `f32` instruction. The
+  portable `rsqrt_approx` of Vx is slower than `sqrt` in n-body (vx-lang/Vx#4635).
+- spectral-norm: Vx took 0.171 s in this run and in the run of 2026-12-05. C++ took 0.160 s and
+  0.161 s. So the gap is not noise. Its cause is not known yet.
 
 ## Which program
 
@@ -159,8 +149,9 @@ n-body needs Vx 414bb296a or later, for vectors in struct fields and through ref
   Rust programs keep them in AVX vectors. The 10 squared distances of a step go into three
   vectors, so a step takes three vector square roots. From Vx f70c012f8 (vx-lang/Vx#4568), LLVM
   adds the lanes of four vectors with `vhaddpd`, as the C++ program does by hand. The C, C++ and
-  Rust programs find 1/sqrt with an approximate `f32` instruction. Vx has no approximate 1/sqrt
-  yet (vx-lang/Vx#4394).
+  Rust programs find 1/sqrt with an approximate `f32` instruction. Vx has `rsqrt_approx`, which
+  gives the same bits on every target (vx-lang/Vx#4635). In n-body it is slower than `sqrt` and
+  a division, so the program keeps `sqrt`.
 - binary-trees keeps the nodes in a `RefArena` from `std::arena`, as the C, C++ and Rust programs
   use the arenas of APR, `std::pmr` and bumpalo. A node holds references to its children. There is
   one job for each CPU, and each job keeps one arena for all of its trees, as the C++ program
