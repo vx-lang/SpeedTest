@@ -38,11 +38,20 @@ with Vx 414bb296a. Vx is 6% to 11% behind in four tasks:
 - fannkuch-redux: with Vx 4cb0292cf, the program runs the same 52.1 G instructions as with Vx
   ea0d9e8ca, and takes 5% more cycles. The cause is probably the place of the flip loop in
   memory, which the notes below say moves the time by 5%.
-- fasta: Vx takes the same time as the two C programs.
+- fasta: Vx takes the same time as the two C programs. From Vx 540bd39f3, Vx is the fastest in
+  fasta. The run below shows it.
 - n-body: the C, C++ and Rust programs find 1/sqrt with an approximate `f32` instruction
   (vx-lang/Vx#4394).
 - spectral-norm: Vx was 4% behind C++ in the run of 2026-12-04. Vx ea0d9e8ca and 4cb0292cf run
   the same number of instructions in the same number of cycles.
+
+A run of fasta only, on 2026-12-07, with Vx 540bd39f3 and the program of SpeedTest 526787c. CPUs
+8-11, 5 rounds, load average 1.5 to 1.7. The times are medians, in seconds.
+`runs/bg-2026-12-07-vx-540bd39f3-fasta.json` has every run.
+
+| Task | C (gcc) | C (clang) | C++ | Rust | Vx | Vx / fastest |
+|---|---:|---:|---:|---:|---:|---:|
+| fasta | 0.719 | 0.719 | 0.647 | 0.647 | **0.508** | 0.79 |
 
 ## Which program
 
@@ -166,4 +175,11 @@ n-body needs Vx 414bb296a or later, for vectors in struct fields and through ref
   reverse-complement and k-nucleotide read their input 64 KiB at a time with
   `Stdin::read_append`, as the C and Rust programs do. regex-redux reads all of it with
   `read_to_end`. k-nucleotide turns 16 letters at a time into codes with `lookup`.
+- fasta finds each letter in a table of 139968 bytes, as the C program gcc-3 does. Each random
+  number comes from the one before it, so the time is the chain of `(s * IA + IC) % IM`. From
+  Vx 540bd39f3 (vx-lang/Vx#4752), vxc computes this remainder with two multiplications in a row,
+  not three. It does this only when it can prove that `s * IA + IC` stays below 2^32, so the
+  program starts with `*seed % IM`. The Vx program uses one thread. The C++ and Rust programs
+  use two threads. While one thread turns a block of random numbers into letters, the other
+  thread makes the next block.
 

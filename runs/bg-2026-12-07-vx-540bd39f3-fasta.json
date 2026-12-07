@@ -1,0 +1,407 @@
+{
+ "suite": "benchmarksgame",
+ "date": "2026-12-07T00:34:54+00:00",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "cpus": 16,
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 26.04 LTS",
+  "memory_gib": 61.8
+ },
+ "cpus_pinned": "8-11",
+ "rounds": 5,
+ "max_load": 3.0,
+ "speedtest_commit": "526787c6d8135f07f8020b7995d56e2e5240a5ed",
+ "vx_commit": "540bd39f3fb2490773065570279828cd860a7f4b",
+ "languages": {
+  "c": {
+   "name": "C (gcc)",
+   "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+  },
+  "c-clang": {
+   "name": "C (clang)",
+   "version": "Ubuntu clang version 22.1.8 (++20260714015917+ca7933e47d3a-1~exp1~20260714135927.17)"
+  },
+  "cpp": {
+   "name": "C++ (g++)",
+   "version": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+  },
+  "rust": {
+   "name": "Rust",
+   "version": "rustc 1.98.1 (48a229cea 2026-09-01)"
+  },
+  "vx": {
+   "name": "Vx",
+   "version": "vxc 0.0.6"
+  }
+ },
+ "programs": {
+  "fasta/c": {
+   "file": "fasta/c/fasta.gcc-3.c",
+   "build_commands": [
+    [
+     "gcc",
+     "-pipe",
+     "-Wall",
+     "-O3",
+     "-fomit-frame-pointer",
+     "-march=native",
+     "suites/benchmarksgame/fasta/c/fasta.gcc-3.c",
+     "-o",
+     "build/benchmarksgame/fasta/c/fasta"
+    ]
+   ],
+   "build_seconds": 0.067,
+   "sources": {
+    "fasta/c/fasta.gcc-3.c": "a89c67f651edf26c654efc072961475873e664ae9bf4a8b33274feb57288042f"
+   },
+   "run_command": [
+    "build/benchmarksgame/fasta/c/fasta"
+   ]
+  },
+  "fasta/c-clang": {
+   "file": "fasta/c-clang/fasta.clang-3.c",
+   "build_commands": [
+    [
+     "clang",
+     "-pipe",
+     "-Wall",
+     "-O3",
+     "-fomit-frame-pointer",
+     "-march=native",
+     "suites/benchmarksgame/fasta/c-clang/fasta.clang-3.c",
+     "-o",
+     "build/benchmarksgame/fasta/c-clang/fasta"
+    ]
+   ],
+   "build_seconds": 0.087,
+   "sources": {
+    "fasta/c-clang/fasta.clang-3.c": "a89c67f651edf26c654efc072961475873e664ae9bf4a8b33274feb57288042f"
+   },
+   "run_command": [
+    "build/benchmarksgame/fasta/c-clang/fasta"
+   ]
+  },
+  "fasta/cpp": {
+   "file": "fasta/cpp/fasta.gpp-9.c++",
+   "build_commands": [
+    [
+     "g++",
+     "-c",
+     "-pipe",
+     "-O3",
+     "-fomit-frame-pointer",
+     "-march=native",
+     "-std=c++17",
+     "suites/benchmarksgame/fasta/cpp/fasta.gpp-9.c++",
+     "-o",
+     "build/benchmarksgame/fasta/cpp/fasta.o"
+    ],
+    [
+     "g++",
+     "build/benchmarksgame/fasta/cpp/fasta.o",
+     "-o",
+     "build/benchmarksgame/fasta/cpp/fasta",
+     "-lpthread"
+    ]
+   ],
+   "build_seconds": 0.687,
+   "sources": {
+    "fasta/cpp/fasta.gpp-9.c++": "a8596a523e28b598e19993bba73458c8a07df7dc7c3b346af63bdb9031928bb6"
+   },
+   "run_command": [
+    "build/benchmarksgame/fasta/cpp/fasta"
+   ]
+  },
+  "fasta/rust": {
+   "file": "fasta/rust/fasta.rust-7.rs",
+   "build_commands": [
+    [
+     "cargo",
+     "build",
+     "--release",
+     "--locked",
+     "-j",
+     "14",
+     "-p",
+     "fasta",
+     "--manifest-path",
+     "suites/benchmarksgame/Cargo.toml",
+     "--target-dir",
+     "build/benchmarksgame/cargo"
+    ],
+    [
+     "cp",
+     "build/benchmarksgame/cargo/release/fasta",
+     "build/benchmarksgame/fasta/rust/fasta"
+    ]
+   ],
+   "build_seconds": 0.031,
+   "sources": {
+    "fasta/rust/fasta.rust-7.rs": "20fe129fdda92dff4e951ac49236713d99e89cdfa0afaa596321886ca8e15ca2",
+    "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
+   },
+   "run_command": [
+    "build/benchmarksgame/fasta/rust/fasta"
+   ]
+  },
+  "fasta/vx": {
+   "file": "fasta/vx/fasta.vx",
+   "build_commands": [
+    [
+     "VX_ROOT/target/release/vxc",
+     "-O3",
+     "-c",
+     "suites/benchmarksgame/fasta/vx/fasta.vx",
+     "-o",
+     "build/benchmarksgame/fasta/vx/fasta.o"
+    ],
+    [
+     "cc",
+     "build/benchmarksgame/fasta/vx/fasta.o",
+     "VX_ROOT/target/release/libvx_std_core.a",
+     "-lm",
+     "-lpthread",
+     "-ldl",
+     "-s",
+     "-o",
+     "build/benchmarksgame/fasta/vx/fasta"
+    ]
+   ],
+   "build_seconds": 2.075,
+   "sources": {
+    "fasta/vx/fasta.vx": "eeeec39ce894622b8c0fef2548b323de0be7a021d1f0d11e5ecd24d4eb2e7ab1"
+   },
+   "run_command": [
+    "build/benchmarksgame/fasta/vx/fasta"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.717,
+   "load_before": 1.6,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7189,
+   "load_before": 1.6,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "cpp",
+   "seconds": 0.6464,
+   "load_before": 1.63,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "rust",
+   "seconds": 0.6469,
+   "load_before": 1.58,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "vx",
+   "seconds": 0.5079,
+   "load_before": 1.54,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "vx",
+   "seconds": 0.5082,
+   "load_before": 1.54,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "rust",
+   "seconds": 0.6467,
+   "load_before": 1.57,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "cpp",
+   "seconds": 0.6474,
+   "load_before": 1.53,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7172,
+   "load_before": 1.48,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.7235,
+   "load_before": 1.48,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 3,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.7206,
+   "load_before": 1.53,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 3,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7235,
+   "load_before": 1.48,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 3,
+   "task": "fasta",
+   "language": "cpp",
+   "seconds": 0.6484,
+   "load_before": 1.48,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 3,
+   "task": "fasta",
+   "language": "rust",
+   "seconds": 0.6497,
+   "load_before": 1.61,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 3,
+   "task": "fasta",
+   "language": "vx",
+   "seconds": 0.5082,
+   "load_before": 1.64,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 4,
+   "task": "fasta",
+   "language": "vx",
+   "seconds": 0.5093,
+   "load_before": 1.59,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 4,
+   "task": "fasta",
+   "language": "rust",
+   "seconds": 0.6476,
+   "load_before": 1.59,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 4,
+   "task": "fasta",
+   "language": "cpp",
+   "seconds": 0.6494,
+   "load_before": 1.7,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 4,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7209,
+   "load_before": 1.72,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 4,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.7193,
+   "load_before": 1.67,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 5,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.7162,
+   "load_before": 1.67,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 5,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7177,
+   "load_before": 1.69,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 5,
+   "task": "fasta",
+   "language": "cpp",
+   "seconds": 0.6465,
+   "load_before": 1.72,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 5,
+   "task": "fasta",
+   "language": "rust",
+   "seconds": 0.6471,
+   "load_before": 1.66,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 5,
+   "task": "fasta",
+   "language": "vx",
+   "seconds": 0.5085,
+   "load_before": 1.66,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  }
+ ]
+}
