@@ -74,7 +74,9 @@ fn random_fasta(out : &mut Stdout, letters : &Vec<u8>, p : &Vec<f32>, n : i32, s
   for _i in 0..(LINE + 1) * LINES {
     buf.push(10u8);
   }
-  let mut s = *seed;
+  // The seed is always below IM, and `% IM` shows vxc that. Then `s * IA + IC` fits in a `u32`,
+  // and vxc computes each `% IM` below with two multiplications in a row, not three.
+  let mut s = *seed % IM;
   let blocks = n / LINE / LINES;
   for _b in 0..blocks {
     for j in 0..LINES {
