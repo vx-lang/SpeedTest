@@ -1,7 +1,8 @@
 // The Computer Language Benchmarks Game, n-body, in Vx.
 // Each body keeps its position and velocity in a <4 x f64> (x, y, z, 0), as the C++ program
-// keeps them in __m256d. The 10 squared distances of a step go into three vectors, so a step
-// takes three vector square roots and three vector divides.
+// keeps them in __m256d. The 10 squared distances of a step go into three vectors. As in the
+// C++ program, `1 / sqrt` of each vector is the estimate of the CPU and one refinement step, not
+// a square root and a divide.
 import core::convert;
 import core::simd;
 import std::root;
@@ -42,6 +43,16 @@ fn kick(bi : &mut Body, bj : &mut Body, r : <4 x f64>, w : f64) -> void {
   bj.v = t.mul_add(bi.m, bj.v);
 }
 
+// `1 / sqrt` of each lane, as the C++ program computes it: the estimate of the target, then one
+// step of Goldschmidt's method, which about cubes the relative error.
+fn inv_sqrt(s : <4 x f64>) -> <4 x f64> {
+  let x = s.rsqrt_estimate();
+  let y = s * x * x;
+  let a = y * splat(0.375f64) * y;
+  let b = y * splat(1.25f64) - splat(1.875f64);
+  return x * (a - b);
+}
+
 fn advance(b : &mut Vec<Body>, steps : i64) -> void {
   let dt : <4 x f64> = splat(0.01f64);
   let mut b0 = b.get(0);
@@ -73,9 +84,12 @@ fn advance(b : &mut Vec<Body>, steps : i64) -> void {
     q1[3] = (r7 * r7).sum();
     q2[0] = (r8 * r8).sum();
     q2[1] = (r9 * r9).sum();
-    let w0 = dt / (q0 * q0.sqrt());
-    let w1 = dt / (q1 * q1.sqrt());
-    let w2 = dt / (q2 * q2.sqrt());
+    let x0 = inv_sqrt(q0);
+    let w0 = (x0 * x0) * (x0 * dt);
+    let x1 = inv_sqrt(q1);
+    let w1 = (x1 * x1) * (x1 * dt);
+    let x2 = inv_sqrt(q2);
+    let w2 = (x2 * x2) * (x2 * dt);
     kick(&mut b0, &mut b1, r0, w0[0]);
     kick(&mut b0, &mut b2, r1, w0[1]);
     kick(&mut b0, &mut b3, r2, w0[2]);

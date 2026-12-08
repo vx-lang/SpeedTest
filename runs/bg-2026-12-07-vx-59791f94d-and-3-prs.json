@@ -1,6 +1,6 @@
 {
  "suite": "benchmarksgame",
- "date": "2026-12-07T01:54:54+00:00",
+ "date": "2026-12-07T15:07:26+00:00",
  "machine": {
   "cpu": "Intel(R) Xeon(R) 6975P-C",
   "cpus": 16,
@@ -8,11 +8,11 @@
   "os": "Ubuntu 26.04 LTS",
   "memory_gib": 61.8
  },
- "cpus_pinned": "8-11",
+ "cpus_pinned": "8,9,11,12",
  "rounds": 3,
  "max_load": 4.0,
- "speedtest_commit": "87e904a192e141325b168c7186acb8b3e9588b1d",
- "vx_commit": "540bd39f3fb2490773065570279828cd860a7f4b",
+ "speedtest_commit": "96a697738e793694b85867f3689177c75a909494",
+ "vx_commit": "2c531c738ff78fdc25aecb9cb3b75216b1b75d99",
  "languages": {
   "c": {
    "name": "C (gcc)",
@@ -66,7 +66,7 @@
      "-lapr-1"
     ]
    ],
-   "build_seconds": 0.15,
+   "build_seconds": 0.239,
    "sources": {
     "binarytrees/c/binarytrees.gcc-2.c": "6249801e497fdea2a2a8d6e05156f69c07c5cd6c1f9d20eceeb745c6c4e27498"
    },
@@ -92,7 +92,7 @@
      "-lapr-1"
     ]
    ],
-   "build_seconds": 0.106,
+   "build_seconds": 0.115,
    "sources": {
     "binarytrees/c-clang/binarytrees.clang-2.c": "6249801e497fdea2a2a8d6e05156f69c07c5cd6c1f9d20eceeb745c6c4e27498"
    },
@@ -123,7 +123,7 @@
      "-ltbb"
     ]
    ],
-   "build_seconds": 1.103,
+   "build_seconds": 1.257,
    "sources": {
     "binarytrees/cpp/binarytrees.gpp-7.c++": "7b1167dff0d8385bd459a066db6a6d3d7bc91bf0ec0cd765e339b6dc8f495a13"
    },
@@ -154,7 +154,7 @@
      "build/benchmarksgame/binarytrees/rust/binarytrees"
     ]
    ],
-   "build_seconds": 0.094,
+   "build_seconds": 0.157,
    "sources": {
     "binarytrees/rust/binarytrees.rust-5.rs": "fa543ffd0409c90174d96d3cc237ac1ff84affaceef9f215553e953755ef33c4",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -180,7 +180,7 @@
      "build/benchmarksgame/binarytrees/java/binarytrees.java"
     ]
    ],
-   "build_seconds": 0.805,
+   "build_seconds": 1.093,
    "sources": {
     "binarytrees/java/binarytrees.javavm-7.java": "c28a0b7f1bfb705b5cf11c523362114e312df69acf531ee6a8a2f1ca86bab57f"
    },
@@ -218,7 +218,7 @@
      "binarytrees"
     ]
    ],
-   "build_seconds": 0.367,
+   "build_seconds": 0.379,
    "sources": {
     "binarytrees/ocaml/binarytrees.ocaml-2.ml": "a788c405d546226915173ef7bfac400c5739d091946d30d6f73d746fb499ef1d"
    },
@@ -262,7 +262,7 @@
      "build/benchmarksgame/binarytrees/vx/binarytrees"
     ]
    ],
-   "build_seconds": 4.87,
+   "build_seconds": 4.356,
    "sources": {
     "binarytrees/vx/binarytrees.vx": "13be843a40444d39b0c79e39f485d806a6fb5071df592a9897d5b965cd4965f5"
    },
@@ -286,7 +286,7 @@
      "build/benchmarksgame/fannkuchredux/c/fannkuchredux"
     ]
    ],
-   "build_seconds": 0.095,
+   "build_seconds": 0.121,
    "sources": {
     "fannkuchredux/c/fannkuchredux.gcc-6.c": "0049ef7ffd23dd32145db91de7eeac981234f44d098cbb791911f1ad5dfebcf0"
    },
@@ -310,7 +310,7 @@
      "build/benchmarksgame/fannkuchredux/c-clang/fannkuchredux"
     ]
    ],
-   "build_seconds": 0.11,
+   "build_seconds": 0.113,
    "sources": {
     "fannkuchredux/c-clang/fannkuchredux.clang-6.c": "0049ef7ffd23dd32145db91de7eeac981234f44d098cbb791911f1ad5dfebcf0"
    },
@@ -342,7 +342,7 @@
      "-fopenmp"
     ]
    ],
-   "build_seconds": 0.603,
+   "build_seconds": 0.623,
    "sources": {
     "fannkuchredux/cpp/fannkuchredux.gpp-6.c++": "761c156df5d3347978f00a9e6da9a657bf78e4befe87a6ef2c79deac200f006f"
    },
@@ -399,7 +399,7 @@
      "build/benchmarksgame/fannkuchredux/java/fannkuchredux.java"
     ]
    ],
-   "build_seconds": 0.374,
+   "build_seconds": 0.376,
    "sources": {
     "fannkuchredux/java/fannkuchredux.javavm-1.java": "dcff27bde49720bdc698c669dca93ddf3bfacc8e3f349422aefe9c51049600cc"
    },
@@ -437,7 +437,7 @@
      "fannkuchredux"
     ]
    ],
-   "build_seconds": 0.182,
+   "build_seconds": 0.193,
    "sources": {
     "fannkuchredux/ocaml/fannkuchredux.ocaml-3.ml": "633e508dc7f8337d768bcc3652c6d9d9ccfb2ed25f784a19d2467aec009fec28"
    },
@@ -481,7 +481,7 @@
      "build/benchmarksgame/fannkuchredux/vx/fannkuchredux"
     ]
    ],
-   "build_seconds": 3.867,
+   "build_seconds": 4.076,
    "sources": {
     "fannkuchredux/vx/fannkuchredux.vx": "043d03fe0a8fad4118dc8a20e989ea1071de47e839ee15300462459a1f6de84d"
    },
@@ -504,7 +504,7 @@
      "build/benchmarksgame/fasta/c/fasta"
     ]
    ],
-   "build_seconds": 0.068,
+   "build_seconds": 0.074,
    "sources": {
     "fasta/c/fasta.gcc-3.c": "a89c67f651edf26c654efc072961475873e664ae9bf4a8b33274feb57288042f"
    },
@@ -527,7 +527,7 @@
      "build/benchmarksgame/fasta/c-clang/fasta"
     ]
    ],
-   "build_seconds": 0.09,
+   "build_seconds": 0.087,
    "sources": {
     "fasta/c-clang/fasta.clang-3.c": "a89c67f651edf26c654efc072961475873e664ae9bf4a8b33274feb57288042f"
    },
@@ -558,7 +558,7 @@
      "-lpthread"
     ]
    ],
-   "build_seconds": 0.703,
+   "build_seconds": 0.912,
    "sources": {
     "fasta/cpp/fasta.gpp-9.c++": "a8596a523e28b598e19993bba73458c8a07df7dc7c3b346af63bdb9031928bb6"
    },
@@ -589,7 +589,7 @@
      "build/benchmarksgame/fasta/rust/fasta"
     ]
    ],
-   "build_seconds": 0.033,
+   "build_seconds": 0.066,
    "sources": {
     "fasta/rust/fasta.rust-7.rs": "20fe129fdda92dff4e951ac49236713d99e89cdfa0afaa596321886ca8e15ca2",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -615,7 +615,7 @@
      "build/benchmarksgame/fasta/java/fasta.java"
     ]
    ],
-   "build_seconds": 0.345,
+   "build_seconds": 0.347,
    "sources": {
     "fasta/java/fasta.javavm-4.java": "2179b6ff9f52a67de4c73dc012af59aeb3ef2b0e8bf17c9e7be3c9011b416c5e"
    },
@@ -653,7 +653,7 @@
      "fasta"
     ]
    ],
-   "build_seconds": 0.168,
+   "build_seconds": 0.17,
    "sources": {
     "fasta/ocaml/fasta.ocaml-6.ml": "c9fa16ca68bdecc7fc68e8935045195003c0e43098bc6de11fe429a22e9daccb"
    },
@@ -697,7 +697,7 @@
      "build/benchmarksgame/fasta/vx/fasta"
     ]
    ],
-   "build_seconds": 2.126,
+   "build_seconds": 2.13,
    "sources": {
     "fasta/vx/fasta.vx": "eeeec39ce894622b8c0fef2548b323de0be7a021d1f0d11e5ecd24d4eb2e7ab1"
    },
@@ -722,7 +722,7 @@
      "build/benchmarksgame/knucleotide/c/knucleotide"
     ]
    ],
-   "build_seconds": 0.238,
+   "build_seconds": 0.242,
    "sources": {
     "knucleotide/c/knucleotide.gcc-1.c": "25e2d15a0c436f814254ede1bc87342428f28636f6168634db88b63243a15105"
    },
@@ -747,7 +747,7 @@
      "build/benchmarksgame/knucleotide/c-clang/knucleotide"
     ]
    ],
-   "build_seconds": 0.117,
+   "build_seconds": 0.115,
    "sources": {
     "knucleotide/c-clang/knucleotide.clang-1.c": "25e2d15a0c436f814254ede1bc87342428f28636f6168634db88b63243a15105"
    },
@@ -778,7 +778,7 @@
      "-lpthread"
     ]
    ],
-   "build_seconds": 2.195,
+   "build_seconds": 2.196,
    "sources": {
     "knucleotide/cpp/knucleotide.gpp-2.c++": "c94acf6723457fd9b23258bfd8890af9553dcbe7491640b17c6592dddb56b0ac"
    },
@@ -809,7 +809,7 @@
      "build/benchmarksgame/knucleotide/rust/knucleotide"
     ]
    ],
-   "build_seconds": 0.165,
+   "build_seconds": 0.187,
    "sources": {
     "knucleotide/rust/knucleotide.rust-7.rs": "47548a02d18bbc68734b0ef2145e3bd89523f15fa779682031ddbd462dbf7851",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -835,7 +835,7 @@
      "build/benchmarksgame/knucleotide/java/knucleotide.java"
     ]
    ],
-   "build_seconds": 0.551,
+   "build_seconds": 0.572,
    "sources": {
     "knucleotide/java/knucleotide.javavm-1.java": "3e46664f01b528f840cd8bea1ebf5a5767290091ecf14e52170e75452d9975ff"
    },
@@ -873,7 +873,7 @@
      "knucleotide"
     ]
    ],
-   "build_seconds": 0.176,
+   "build_seconds": 0.177,
    "sources": {
     "knucleotide/ocaml/knucleotide.ocaml-1.ml": "5086cc2edd041bc6c7f683732eacdc592b260143ddc2b957f1ca6faa0185406a"
    },
@@ -917,7 +917,7 @@
      "build/benchmarksgame/knucleotide/vx/knucleotide"
     ]
    ],
-   "build_seconds": 10.966,
+   "build_seconds": 12.55,
    "sources": {
     "knucleotide/vx/knucleotide.vx": "6afdd269b3d3e804eb4bc1571cacb9d7a44e84ae50b70a87e3b1fe7d1dc94f07"
    },
@@ -944,7 +944,7 @@
      "build/benchmarksgame/mandelbrot/c/mandelbrot"
     ]
    ],
-   "build_seconds": 0.143,
+   "build_seconds": 0.149,
    "sources": {
     "mandelbrot/c/mandelbrot.gcc-6.c": "a9cb84e481543ed691964aef82cd4d8f1c885be81cb4b233dd6030fdf202cd6c"
    },
@@ -1001,7 +1001,7 @@
      "-fopenmp"
     ]
    ],
-   "build_seconds": 0.384,
+   "build_seconds": 0.386,
    "sources": {
     "mandelbrot/cpp/mandelbrot.gpp-1.c++": "7230028594e4014013946fd2c1edcba064b56d90c632a717f6223f3a2d656101"
    },
@@ -1032,7 +1032,7 @@
      "build/benchmarksgame/mandelbrot/rust/mandelbrot"
     ]
    ],
-   "build_seconds": 0.029,
+   "build_seconds": 0.027,
    "sources": {
     "mandelbrot/rust/mandelbrot.rust-4.rs": "5d7cbf0a4536913670781be454d9fc95817e7f09cacd7082186b176bab08830c",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -1058,7 +1058,7 @@
      "build/benchmarksgame/mandelbrot/java/mandelbrot.java"
     ]
    ],
-   "build_seconds": 0.356,
+   "build_seconds": 0.347,
    "sources": {
     "mandelbrot/java/mandelbrot.javavm-2.java": "818b8443e96f198f4b9e9a578936a8240d9fb44a7db2752dbd87be18211c4512"
    },
@@ -1140,7 +1140,7 @@
      "build/benchmarksgame/mandelbrot/vx/mandelbrot"
     ]
    ],
-   "build_seconds": 3.701,
+   "build_seconds": 3.29,
    "sources": {
     "mandelbrot/vx/mandelbrot.vx": "617844501f862f6929c5b977e614384c0a972374c21ac7453fdd42d8bdfc8797"
    },
@@ -1163,7 +1163,7 @@
      "build/benchmarksgame/nbody/c/nbody"
     ]
    ],
-   "build_seconds": 0.266,
+   "build_seconds": 0.271,
    "sources": {
     "nbody/c/nbody.gcc-9.c": "013b1ecf11578b07523dbf82509ded1f8d70a3ee51165d375d36097e2c5475ed"
    },
@@ -1186,7 +1186,7 @@
      "build/benchmarksgame/nbody/c-clang/nbody"
     ]
    ],
-   "build_seconds": 0.334,
+   "build_seconds": 0.325,
    "sources": {
     "nbody/c-clang/nbody.clang-9.c": "013b1ecf11578b07523dbf82509ded1f8d70a3ee51165d375d36097e2c5475ed"
    },
@@ -1216,7 +1216,7 @@
      "build/benchmarksgame/nbody/cpp/nbody"
     ]
    ],
-   "build_seconds": 0.383,
+   "build_seconds": 0.398,
    "sources": {
     "nbody/cpp/nbody.gpp-0.c++": "b87c816a9b09d6777584aaeec2f5c7a3d52414b9676fcf3cf399563d427bb010"
    },
@@ -1247,7 +1247,7 @@
      "build/benchmarksgame/nbody/rust/nbody"
     ]
    ],
-   "build_seconds": 0.028,
+   "build_seconds": 0.029,
    "sources": {
     "nbody/rust/nbody.rust-9.rs": "f6da9c5ef7e2b2f65f0bf29b55d19b62f4f8ac44f2abd78fc41da19ad086346d",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -1273,7 +1273,7 @@
      "build/benchmarksgame/nbody/java/nbody.java"
     ]
    ],
-   "build_seconds": 0.354,
+   "build_seconds": 0.366,
    "sources": {
     "nbody/java/nbody.javavm-4.java": "6172dfc2c9b08f2396c176dd12174353a6463437ca53055328d73b8ddaa22084"
    },
@@ -1308,7 +1308,7 @@
      "nbody"
     ]
    ],
-   "build_seconds": 0.12,
+   "build_seconds": 0.125,
    "sources": {
     "nbody/ocaml/nbody.ocaml-1.ml": "c01e053c04764ed4861fd5839ff7e6bed2472589803e45579e6fbf797e36f3b8"
    },
@@ -1352,9 +1352,9 @@
      "build/benchmarksgame/nbody/vx/nbody"
     ]
    ],
-   "build_seconds": 1.716,
+   "build_seconds": 1.755,
    "sources": {
-    "nbody/vx/nbody.vx": "172f53fea5dbda0425aa9a6d6e6d42c3f71dff3d95d30ff0918e836505499776"
+    "nbody/vx/nbody.vx": "1845bb1844d74e98339baacceccb46245ae172a206371302b4e1484f9f1ce15d"
    },
    "run_command": [
     "build/benchmarksgame/nbody/vx/nbody"
@@ -1400,7 +1400,7 @@
      "-lgmp"
     ]
    ],
-   "build_seconds": 0.061,
+   "build_seconds": 0.062,
    "sources": {
     "pidigits/c-clang/pidigits.clang-2.c": "0371afc1c531d64ff6b4b132f5d8b39599f8d406d3d3e2d01b879adae67d3969"
    },
@@ -1433,7 +1433,7 @@
      "-lgmpxx"
     ]
    ],
-   "build_seconds": 0.345,
+   "build_seconds": 0.349,
    "sources": {
     "pidigits/cpp/pidigits.gpp-4.c++": "e9ea172b053a24a2fc804a0232af6b242b1fbfedc143500a66355446bb251d98"
    },
@@ -1464,7 +1464,7 @@
      "build/benchmarksgame/pidigits/rust/pidigits"
     ]
    ],
-   "build_seconds": 0.08,
+   "build_seconds": 0.081,
    "sources": {
     "pidigits/rust/pidigits.rust-4.rs": "fb6b33b1bf74612f8ce78d19e70f10f41650b02b72e4c73d2cb0480508fbef65",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -1490,7 +1490,7 @@
      "build/benchmarksgame/pidigits/java/pidigits.java"
     ]
    ],
-   "build_seconds": 0.35,
+   "build_seconds": 0.323,
    "sources": {
     "pidigits/java/pidigits.javavm-1.java": "9d721d35dfb4520a12b1ec118316a277e6ab51ec76d09a8b6015f8bfc1911c1b"
    },
@@ -1528,7 +1528,7 @@
      "pidigits"
     ]
    ],
-   "build_seconds": 0.207,
+   "build_seconds": 0.21,
    "sources": {
     "pidigits/ocaml/pidigits.ocaml-5.ml": "5ccb2d0fa55f285870cc8d3ab764f88675aaa41ac220038de67553fc1942d870"
    },
@@ -1573,7 +1573,7 @@
      "build/benchmarksgame/pidigits/vx/pidigits"
     ]
    ],
-   "build_seconds": 1.389,
+   "build_seconds": 1.419,
    "sources": {
     "pidigits/vx/pidigits.vx": "7007c63dfc809b4d74b40c1973dd981b47be35fbe88d33cbede1cb83cd678258"
    },
@@ -1598,7 +1598,7 @@
      "-lpcre2-8"
     ]
    ],
-   "build_seconds": 0.073,
+   "build_seconds": 0.072,
    "sources": {
     "regexredux/c/regexredux.gcc-5.c": "297865dbe9b65218f5fbcc5324d63b015109a1c40d57a505a692644f19f4c1d4"
    },
@@ -1623,7 +1623,7 @@
      "-lpcre2-8"
     ]
    ],
-   "build_seconds": 0.084,
+   "build_seconds": 0.083,
    "sources": {
     "regexredux/c-clang/regexredux.clang-5.c": "297865dbe9b65218f5fbcc5324d63b015109a1c40d57a505a692644f19f4c1d4"
    },
@@ -1655,7 +1655,7 @@
      "-lpthread"
     ]
    ],
-   "build_seconds": 0.878,
+   "build_seconds": 0.916,
    "sources": {
     "regexredux/cpp/regexredux.gpp-6.c++": "08166cada00044e451086fe5842c596ea1f3e99a4079c6ce5fa6dfc59f80e16f"
    },
@@ -1686,7 +1686,7 @@
      "build/benchmarksgame/regexredux/rust/regexredux"
     ]
    ],
-   "build_seconds": 0.072,
+   "build_seconds": 0.081,
    "sources": {
     "regexredux/rust/regexredux.rust-7.rs": "7120a448ec8b1b6a9ef0fe6576e66a2a4f40527a41a2679c4d0c3f374819dd67",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -1712,7 +1712,7 @@
      "build/benchmarksgame/regexredux/java/regexredux.java"
     ]
    ],
-   "build_seconds": 0.428,
+   "build_seconds": 0.441,
    "sources": {
     "regexredux/java/regexredux.javavm-3.java": "685a1839c2147d535a2bbf3e832e314902333820f6efc0f1da8cecf0bbf848d4"
    },
@@ -1751,7 +1751,7 @@
      "regexredux"
     ]
    ],
-   "build_seconds": 0.245,
+   "build_seconds": 0.247,
    "sources": {
     "regexredux/ocaml/regexredux.ocaml-3.ml": "b85b674dc3efbc06802741ce06991728274a6339af7f65c9f2882421be869cbe"
    },
@@ -1796,7 +1796,7 @@
      "build/benchmarksgame/regexredux/vx/regexredux"
     ]
    ],
-   "build_seconds": 3.409,
+   "build_seconds": 3.445,
    "sources": {
     "regexredux/vx/regexredux.vx": "fb813ab9ad98aa25d73c106452ccb2e2b84e58942d2b69b141e3b32c484ca97d"
    },
@@ -1820,7 +1820,7 @@
      "build/benchmarksgame/revcomp/c/revcomp"
     ]
    ],
-   "build_seconds": 0.275,
+   "build_seconds": 0.28,
    "sources": {
     "revcomp/c/revcomp.gcc-7.c": "6ff6501615e67420633de326afb554a325371f00a8768544caf0d25722a511f9"
    },
@@ -1844,7 +1844,7 @@
      "build/benchmarksgame/revcomp/c-clang/revcomp"
     ]
    ],
-   "build_seconds": 0.252,
+   "build_seconds": 0.255,
    "sources": {
     "revcomp/c-clang/revcomp.clang-7.c": "6ff6501615e67420633de326afb554a325371f00a8768544caf0d25722a511f9"
    },
@@ -1875,7 +1875,7 @@
      "build/benchmarksgame/revcomp/cpp/revcomp"
     ]
    ],
-   "build_seconds": 0.499,
+   "build_seconds": 0.511,
    "sources": {
     "revcomp/cpp/revcomp.gpp-2.c++": "58b4f08bed865119edd3b0d2e49771f73020874f76d45be1840df640fbed4e8e"
    },
@@ -1906,7 +1906,7 @@
      "build/benchmarksgame/revcomp/rust/revcomp"
     ]
    ],
-   "build_seconds": 0.048,
+   "build_seconds": 0.045,
    "sources": {
     "revcomp/rust/revcomp.rust-1.rs": "4c2f8d1f74334d85f16d72cb03075b9888633183d1b82e9cdbb4eed2c805ec2f",
     "Cargo.lock": "15f3dd8a0f13b751e834253145c51c7dbbf04de72b86d0b8fe58ec13cc7d5e66"
@@ -1932,7 +1932,7 @@
      "build/benchmarksgame/revcomp/java/revcomp.java"
     ]
    ],
-   "build_seconds": 0.319,
+   "build_seconds": 0.34,
    "sources": {
     "revcomp/java/revcomp.javavm-6.java": "e02b4eb788be87dfaf8a3ecc716022076e3f02eab9c93270f85d6dcece343fdd"
    },
@@ -1971,7 +1971,7 @@
      "revcomp"
     ]
    ],
-   "build_seconds": 0.169,
+   "build_seconds": 0.171,
    "sources": {
     "revcomp/ocaml/revcomp.ocaml-1.ml": "7c29fac0d938ae02fdf26308dbf9e070eb8d465ae8694a3a0dedd42a6c219d23"
    },
@@ -2015,7 +2015,7 @@
      "build/benchmarksgame/revcomp/vx/revcomp"
     ]
    ],
-   "build_seconds": 4.794,
+   "build_seconds": 4.904,
    "sources": {
     "revcomp/vx/revcomp.vx": "392c0425509db3b68de819ebcf4455aac80a8147c7eb2dfdad3052bbed69fbc2"
    },
@@ -2039,7 +2039,7 @@
      "build/benchmarksgame/spectralnorm/c/spectralnorm"
     ]
    ],
-   "build_seconds": 0.273,
+   "build_seconds": 0.28,
    "sources": {
     "spectralnorm/c/spectralnorm.gcc-6.c": "8de0459b5b79a5bc7cffd2d62d84501cb9dfc2ced2b4584151d3db10f6a5d938"
    },
@@ -2063,7 +2063,7 @@
      "build/benchmarksgame/spectralnorm/c-clang/spectralnorm"
     ]
    ],
-   "build_seconds": 0.246,
+   "build_seconds": 0.247,
    "sources": {
     "spectralnorm/c-clang/spectralnorm.clang-6.c": "8de0459b5b79a5bc7cffd2d62d84501cb9dfc2ced2b4584151d3db10f6a5d938"
    },
@@ -2151,7 +2151,7 @@
      "build/benchmarksgame/spectralnorm/java/spectralnorm.java"
     ]
    ],
-   "build_seconds": 0.354,
+   "build_seconds": 0.342,
    "sources": {
     "spectralnorm/java/spectralnorm.javavm-3.java": "3ae066ea1daeb3675193bec5651074cbd0cb4a60778b0697cf7855fc0ae1136f"
    },
@@ -2233,9 +2233,9 @@
      "build/benchmarksgame/spectralnorm/vx/spectralnorm"
     ]
    ],
-   "build_seconds": 4.465,
+   "build_seconds": 3.989,
    "sources": {
-    "spectralnorm/vx/spectralnorm.vx": "f7827f0a7a114b4a7e3e91b2213e5fc6ec2742794dc4c097ce3bf73249abe171"
+    "spectralnorm/vx/spectralnorm.vx": "5b3099ad024f753cd2fce60bdc17ed521b5303a0ea48340507aac3335fc9bbd2"
    },
    "run_command": [
     "build/benchmarksgame/spectralnorm/vx/spectralnorm"
@@ -2247,8 +2247,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "c",
-   "seconds": 0.6617,
-   "load_before": 2.09,
+   "seconds": 0.6423,
+   "load_before": 3.28,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2256,8 +2256,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "c-clang",
-   "seconds": 0.9496,
-   "load_before": 2.4,
+   "seconds": 0.9531,
+   "load_before": 3.18,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2265,8 +2265,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "cpp",
-   "seconds": 0.5381,
-   "load_before": 2.37,
+   "seconds": 0.5336,
+   "load_before": 3.18,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2274,8 +2274,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "rust",
-   "seconds": 0.8316,
-   "load_before": 2.37,
+   "seconds": 0.8435,
+   "load_before": 3.08,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2283,8 +2283,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "java",
-   "seconds": 1.3315,
-   "load_before": 2.34,
+   "seconds": 1.7314,
+   "load_before": 3.08,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2292,8 +2292,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "ocaml",
-   "seconds": 1.9835,
-   "load_before": 2.34,
+   "seconds": 1.975,
+   "load_before": 3.32,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2301,8 +2301,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "python",
-   "seconds": 11.4425,
-   "load_before": 2.55,
+   "seconds": 11.4505,
+   "load_before": 3.37,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2310,8 +2310,8 @@
    "round": 1,
    "task": "binarytrees",
    "language": "vx",
-   "seconds": 0.5345,
-   "load_before": 3.0,
+   "seconds": 0.5331,
+   "load_before": 3.63,
    "waited_seconds": 0,
    "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
   },
@@ -2319,8 +2319,8 @@
    "round": 1,
    "task": "fannkuchredux",
    "language": "c",
-   "seconds": 2.2163,
-   "load_before": 3.0,
+   "seconds": 2.1923,
+   "load_before": 3.63,
    "waited_seconds": 0,
    "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
@@ -2328,25 +2328,7 @@
    "round": 1,
    "task": "fannkuchredux",
    "language": "c-clang",
-   "seconds": 1.976,
-   "load_before": 3.24,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 1,
-   "task": "fannkuchredux",
-   "language": "cpp",
-   "seconds": 3.2405,
-   "load_before": 3.54,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 1,
-   "task": "fannkuchredux",
-   "language": "rust",
-   "seconds": 3.3,
+   "seconds": 1.9798,
    "load_before": 3.82,
    "waited_seconds": 0,
    "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
@@ -2354,108 +2336,126 @@
   {
    "round": 1,
    "task": "fannkuchredux",
-   "language": "java",
-   "seconds": 6.2657,
-   "load_before": 3.99,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 1,
-   "task": "fannkuchredux",
-   "language": "ocaml",
-   "seconds": 6.6981,
-   "load_before": 3.83,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 1,
-   "task": "fannkuchredux",
-   "language": "python",
-   "seconds": 101.9546,
-   "load_before": 3.9,
-   "waited_seconds": 45,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 1,
-   "task": "fannkuchredux",
-   "language": "vx",
-   "seconds": 2.1035,
-   "load_before": 3.93,
-   "waited_seconds": 70,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 1,
-   "task": "fasta",
-   "language": "c",
-   "seconds": 0.7155,
-   "load_before": 4.0,
-   "waited_seconds": 10,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
-  },
-  {
-   "round": 1,
-   "task": "fasta",
-   "language": "c-clang",
-   "seconds": 0.7168,
-   "load_before": 3.92,
-   "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
-  },
-  {
-   "round": 1,
-   "task": "fasta",
    "language": "cpp",
-   "seconds": 0.6433,
-   "load_before": 3.84,
+   "seconds": 3.2389,
+   "load_before": 3.76,
    "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
    "round": 1,
-   "task": "fasta",
+   "task": "fannkuchredux",
    "language": "rust",
-   "seconds": 0.6406,
-   "load_before": 3.84,
+   "seconds": 3.3012,
+   "load_before": 3.62,
    "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
    "round": 1,
-   "task": "fasta",
+   "task": "fannkuchredux",
    "language": "java",
-   "seconds": 2.4789,
-   "load_before": 3.85,
+   "seconds": 6.5324,
+   "load_before": 3.81,
    "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
    "round": 1,
-   "task": "fasta",
+   "task": "fannkuchredux",
    "language": "ocaml",
-   "seconds": 2.7065,
-   "load_before": 3.87,
+   "seconds": 6.6267,
+   "load_before": 3.82,
    "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
    "round": 1,
-   "task": "fasta",
+   "task": "fannkuchredux",
    "language": "python",
-   "seconds": 15.6811,
-   "load_before": 3.88,
-   "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
-  },
-  {
-   "round": 1,
-   "task": "fasta",
-   "language": "vx",
-   "seconds": 0.506,
+   "seconds": 104.805,
    "load_before": 3.91,
+   "waited_seconds": 50,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 1,
+   "task": "fannkuchredux",
+   "language": "vx",
+   "seconds": 2.4722,
+   "load_before": 3.98,
+   "waited_seconds": 370,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.7137,
+   "load_before": 3.82,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7116,
+   "load_before": 3.82,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "cpp",
+   "seconds": 0.6457,
+   "load_before": 3.76,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "rust",
+   "seconds": 0.6504,
+   "load_before": 3.62,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "java",
+   "seconds": 2.5085,
+   "load_before": 3.49,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "ocaml",
+   "seconds": 2.7061,
+   "load_before": 3.37,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "python",
+   "seconds": 15.7152,
+   "load_before": 3.34,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 1,
+   "task": "fasta",
+   "language": "vx",
+   "seconds": 0.4995,
+   "load_before": 3.24,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -2463,8 +2463,8 @@
    "round": 1,
    "task": "knucleotide",
    "language": "c",
-   "seconds": 2.654,
-   "load_before": 3.84,
+   "seconds": 2.2302,
+   "load_before": 3.22,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -2472,8 +2472,8 @@
    "round": 1,
    "task": "knucleotide",
    "language": "c-clang",
-   "seconds": 3.4818,
-   "load_before": 3.77,
+   "seconds": 3.6094,
+   "load_before": 3.22,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -2481,8 +2481,8 @@
    "round": 1,
    "task": "knucleotide",
    "language": "cpp",
-   "seconds": 0.9798,
-   "load_before": 3.71,
+   "seconds": 0.9674,
+   "load_before": 3.4,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -2490,8 +2490,8 @@
    "round": 1,
    "task": "knucleotide",
    "language": "rust",
-   "seconds": 0.914,
-   "load_before": 3.71,
+   "seconds": 1.2405,
+   "load_before": 3.4,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -2499,8 +2499,8 @@
    "round": 1,
    "task": "knucleotide",
    "language": "java",
-   "seconds": 2.7931,
-   "load_before": 3.97,
+   "seconds": 2.7835,
+   "load_before": 3.37,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -2508,36 +2508,36 @@
    "round": 1,
    "task": "knucleotide",
    "language": "ocaml",
-   "seconds": 20.9432,
-   "load_before": 3.95,
-   "waited_seconds": 15,
+   "seconds": 20.6926,
+   "load_before": 3.34,
+   "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
   {
    "round": 1,
    "task": "knucleotide",
    "language": "python",
-   "seconds": 92.6907,
+   "seconds": 93.9031,
+   "load_before": 3.53,
+   "waited_seconds": 0,
+   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
+  },
+  {
+   "round": 1,
+   "task": "knucleotide",
+   "language": "vx",
+   "seconds": 0.9039,
    "load_before": 3.89,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
   {
    "round": 1,
-   "task": "knucleotide",
-   "language": "vx",
-   "seconds": 0.9216,
-   "load_before": 3.98,
-   "waited_seconds": 0,
-   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
-  },
-  {
-   "round": 1,
    "task": "mandelbrot",
    "language": "c",
-   "seconds": 0.6725,
-   "load_before": 3.93,
-   "waited_seconds": 20,
+   "seconds": 0.6631,
+   "load_before": 3.96,
+   "waited_seconds": 10,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
   },
@@ -2545,8 +2545,8 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "c-clang",
-   "seconds": 0.697,
-   "load_before": 3.85,
+   "seconds": 0.6935,
+   "load_before": 3.89,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -2555,8 +2555,8 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "cpp",
-   "seconds": 0.5123,
-   "load_before": 3.85,
+   "seconds": 0.5095,
+   "load_before": 3.89,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -2565,8 +2565,8 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "rust",
-   "seconds": 0.5572,
-   "load_before": 3.79,
+   "seconds": 0.5684,
+   "load_before": 3.81,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -2575,8 +2575,8 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "java",
-   "seconds": 2.2299,
-   "load_before": 3.79,
+   "seconds": 2.233,
+   "load_before": 3.81,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -2585,8 +2585,8 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "ocaml",
-   "seconds": 3.8676,
-   "load_before": 3.98,
+   "seconds": 3.8632,
+   "load_before": 3.99,
    "waited_seconds": 20,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -2595,8 +2595,8 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "python",
-   "seconds": 88.4212,
-   "load_before": 3.97,
+   "seconds": 87.9178,
+   "load_before": 4.0,
    "waited_seconds": 95,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -2605,9 +2605,9 @@
    "round": 1,
    "task": "mandelbrot",
    "language": "vx",
-   "seconds": 0.5282,
-   "load_before": 3.86,
-   "waited_seconds": 200,
+   "seconds": 0.5774,
+   "load_before": 3.98,
+   "waited_seconds": 355,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
   },
@@ -2615,26 +2615,26 @@
    "round": 1,
    "task": "nbody",
    "language": "c",
-   "seconds": 1.3848,
-   "load_before": 3.94,
-   "waited_seconds": 5,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 1,
-   "task": "nbody",
-   "language": "c-clang",
-   "seconds": 1.4284,
-   "load_before": 3.79,
+   "seconds": 1.3695,
+   "load_before": 3.99,
    "waited_seconds": 0,
    "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
   },
   {
    "round": 1,
    "task": "nbody",
+   "language": "c-clang",
+   "seconds": 1.4324,
+   "load_before": 3.88,
+   "waited_seconds": 120,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 1,
+   "task": "nbody",
    "language": "cpp",
-   "seconds": 1.3738,
-   "load_before": 3.79,
+   "seconds": 1.3607,
+   "load_before": 3.88,
    "waited_seconds": 0,
    "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
   },
@@ -2642,8 +2642,8 @@
    "round": 1,
    "task": "nbody",
    "language": "rust",
-   "seconds": 1.4492,
-   "load_before": 3.72,
+   "seconds": 1.4545,
+   "load_before": 3.81,
    "waited_seconds": 0,
    "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
   },
@@ -2651,53 +2651,53 @@
    "round": 1,
    "task": "nbody",
    "language": "java",
-   "seconds": 2.3317,
+   "seconds": 2.7131,
+   "load_before": 3.59,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 1,
+   "task": "nbody",
+   "language": "ocaml",
+   "seconds": 2.3697,
+   "load_before": 3.38,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 1,
+   "task": "nbody",
+   "language": "python",
+   "seconds": 145.196,
+   "load_before": 3.38,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 1,
+   "task": "nbody",
+   "language": "vx",
+   "seconds": 1.3148,
+   "load_before": 3.63,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 1,
+   "task": "pidigits",
+   "language": "c",
+   "seconds": 0.5129,
    "load_before": 3.58,
    "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 1,
-   "task": "nbody",
-   "language": "ocaml",
-   "seconds": 2.3553,
-   "load_before": 3.46,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 1,
-   "task": "nbody",
-   "language": "python",
-   "seconds": 146.0269,
-   "load_before": 3.46,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 1,
-   "task": "nbody",
-   "language": "vx",
-   "seconds": 1.4646,
-   "load_before": 3.09,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 1,
-   "task": "pidigits",
-   "language": "c",
-   "seconds": 0.5097,
-   "load_before": 3.01,
-   "waited_seconds": 0,
    "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
   },
   {
    "round": 1,
    "task": "pidigits",
    "language": "c-clang",
-   "seconds": 0.5099,
-   "load_before": 3.01,
+   "seconds": 0.5133,
+   "load_before": 3.58,
    "waited_seconds": 0,
    "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
   },
@@ -2705,659 +2705,659 @@
    "round": 1,
    "task": "pidigits",
    "language": "cpp",
-   "seconds": 0.5715,
-   "load_before": 2.93,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 1,
-   "task": "pidigits",
-   "language": "rust",
-   "seconds": 0.5617,
-   "load_before": 2.93,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 1,
-   "task": "pidigits",
-   "language": "java",
-   "seconds": 5.4056,
-   "load_before": 2.85,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 1,
-   "task": "pidigits",
-   "language": "ocaml",
-   "seconds": 1.4959,
-   "load_before": 2.86,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 1,
-   "task": "pidigits",
-   "language": "python",
-   "seconds": 0.8005,
-   "load_before": 2.87,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 1,
-   "task": "pidigits",
-   "language": "vx",
-   "seconds": 0.5114,
-   "load_before": 2.8,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "c",
-   "seconds": 0.8657,
-   "load_before": 2.8,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "c-clang",
-   "seconds": 0.7194,
-   "load_before": 2.74,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "cpp",
-   "seconds": 0.8785,
-   "load_before": 2.74,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "rust",
-   "seconds": 0.6236,
-   "load_before": 2.68,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "java",
-   "seconds": 2.82,
-   "load_before": 2.68,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "ocaml",
-   "seconds": 1.4185,
-   "load_before": 2.95,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "python",
-   "seconds": 1.2966,
-   "load_before": 2.87,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "regexredux",
-   "language": "vx",
-   "seconds": 0.6472,
-   "load_before": 2.96,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "c",
-   "seconds": 6.9729,
-   "load_before": 2.96,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "c-clang",
-   "seconds": 0.6995,
-   "load_before": 2.97,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "cpp",
-   "seconds": 0.9041,
-   "load_before": 3.03,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "rust",
-   "seconds": 0.8798,
-   "load_before": 2.95,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "java",
-   "seconds": 4.2827,
-   "load_before": 2.87,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "ocaml",
-   "seconds": 1.6716,
-   "load_before": 2.89,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "python",
-   "seconds": 3.1112,
-   "load_before": 2.97,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "revcomp",
-   "language": "vx",
-   "seconds": 0.6356,
-   "load_before": 2.98,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "c",
-   "seconds": 0.2087,
-   "load_before": 2.98,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "c-clang",
-   "seconds": 0.2183,
-   "load_before": 2.9,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "cpp",
-   "seconds": 0.1596,
-   "load_before": 2.9,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "rust",
-   "seconds": 0.1651,
-   "load_before": 2.9,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "java",
-   "seconds": 0.4352,
-   "load_before": 2.83,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "ocaml",
-   "seconds": 1.9911,
-   "load_before": 2.83,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "python",
-   "seconds": 28.2884,
-   "load_before": 2.84,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 1,
-   "task": "spectralnorm",
-   "language": "vx",
-   "seconds": 0.1713,
-   "load_before": 3.92,
-   "waited_seconds": 5,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "vx",
-   "seconds": 0.1694,
-   "load_before": 3.77,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "python",
-   "seconds": 28.0852,
-   "load_before": 3.77,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "ocaml",
-   "seconds": 1.9713,
-   "load_before": 3.9,
-   "waited_seconds": 20,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "java",
-   "seconds": 0.441,
-   "load_before": 3.74,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "rust",
-   "seconds": 0.1614,
-   "load_before": 3.74,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "cpp",
-   "seconds": 0.1598,
-   "load_before": 3.6,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "c-clang",
-   "seconds": 0.2184,
-   "load_before": 3.6,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "spectralnorm",
-   "language": "c",
-   "seconds": 0.208,
-   "load_before": 3.47,
-   "waited_seconds": 0,
-   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "vx",
-   "seconds": 0.6403,
-   "load_before": 3.47,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "python",
-   "seconds": 3.1469,
-   "load_before": 3.4,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "ocaml",
-   "seconds": 1.7381,
-   "load_before": 3.3,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "java",
-   "seconds": 2.8624,
-   "load_before": 3.17,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "rust",
-   "seconds": 0.7092,
-   "load_before": 3.15,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "cpp",
-   "seconds": 0.8546,
-   "load_before": 3.28,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "c-clang",
-   "seconds": 0.7616,
-   "load_before": 3.24,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "revcomp",
-   "language": "c",
-   "seconds": 0.7672,
-   "load_before": 3.2,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "vx",
-   "seconds": 0.6544,
-   "load_before": 3.17,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "python",
-   "seconds": 1.3646,
-   "load_before": 3.4,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "ocaml",
-   "seconds": 1.4369,
-   "load_before": 3.29,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "java",
-   "seconds": 2.9005,
-   "load_before": 3.29,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "rust",
-   "seconds": 0.6277,
-   "load_before": 3.5,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "cpp",
-   "seconds": 0.8917,
-   "load_before": 3.38,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "c-clang",
-   "seconds": 0.7315,
-   "load_before": 3.38,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "regexredux",
-   "language": "c",
-   "seconds": 0.7238,
-   "load_before": 3.59,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 2,
-   "task": "pidigits",
-   "language": "vx",
-   "seconds": 0.5082,
-   "load_before": 3.59,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 2,
-   "task": "pidigits",
-   "language": "python",
-   "seconds": 0.7948,
+   "seconds": 0.5708,
    "load_before": 3.54,
    "waited_seconds": 0,
    "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
   },
   {
-   "round": 2,
-   "task": "pidigits",
-   "language": "ocaml",
-   "seconds": 1.4966,
-   "load_before": 3.42,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 2,
-   "task": "pidigits",
-   "language": "java",
-   "seconds": 5.3807,
-   "load_before": 3.42,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 2,
+   "round": 1,
    "task": "pidigits",
    "language": "rust",
-   "seconds": 0.5586,
-   "load_before": 3.28,
+   "seconds": 0.5711,
+   "load_before": 3.54,
    "waited_seconds": 0,
    "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
   },
   {
-   "round": 2,
+   "round": 1,
    "task": "pidigits",
-   "language": "cpp",
-   "seconds": 0.5668,
-   "load_before": 3.28,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 2,
-   "task": "pidigits",
-   "language": "c-clang",
-   "seconds": 0.5048,
-   "load_before": 3.17,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 2,
-   "task": "pidigits",
-   "language": "c",
-   "seconds": 0.5054,
-   "load_before": 3.17,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
-   "language": "vx",
-   "seconds": 1.4502,
-   "load_before": 3.16,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
-   "language": "python",
-   "seconds": 144.3598,
-   "load_before": 3.16,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
-   "language": "ocaml",
-   "seconds": 2.3689,
-   "load_before": 2.93,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
    "language": "java",
-   "seconds": 2.3283,
-   "load_before": 2.85,
+   "seconds": 5.4373,
+   "load_before": 3.49,
    "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
   },
   {
-   "round": 2,
-   "task": "nbody",
-   "language": "rust",
-   "seconds": 1.4493,
-   "load_before": 2.85,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
-   "language": "cpp",
-   "seconds": 1.3679,
-   "load_before": 2.87,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
-   "language": "c-clang",
-   "seconds": 1.4288,
-   "load_before": 2.8,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "nbody",
-   "language": "c",
-   "seconds": 1.3843,
-   "load_before": 2.73,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 2,
-   "task": "mandelbrot",
-   "language": "vx",
-   "seconds": 0.533,
-   "load_before": 2.73,
-   "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
-  },
-  {
-   "round": 2,
-   "task": "mandelbrot",
-   "language": "python",
-   "seconds": 86.4313,
-   "load_before": 2.67,
-   "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
-  },
-  {
-   "round": 2,
-   "task": "mandelbrot",
+   "round": 1,
+   "task": "pidigits",
    "language": "ocaml",
-   "seconds": 3.8705,
+   "seconds": 1.5464,
+   "load_before": 3.53,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 1,
+   "task": "pidigits",
+   "language": "python",
+   "seconds": 0.8538,
+   "load_before": 3.49,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 1,
+   "task": "pidigits",
+   "language": "vx",
+   "seconds": 0.5235,
+   "load_before": 3.49,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "c",
+   "seconds": 0.8721,
+   "load_before": 3.37,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "c-clang",
+   "seconds": 0.7587,
+   "load_before": 3.37,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "cpp",
+   "seconds": 0.8586,
+   "load_before": 3.58,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "rust",
+   "seconds": 0.6791,
+   "load_before": 3.46,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "java",
+   "seconds": 2.961,
+   "load_before": 3.46,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "ocaml",
+   "seconds": 1.4651,
+   "load_before": 3.9,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "python",
+   "seconds": 1.4159,
+   "load_before": 3.75,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "regexredux",
+   "language": "vx",
+   "seconds": 0.6647,
+   "load_before": 3.75,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "c",
+   "seconds": 7.0241,
    "load_before": 3.93,
-   "waited_seconds": 170,
+   "waited_seconds": 5,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "c-clang",
+   "seconds": 0.7035,
+   "load_before": 3.98,
+   "waited_seconds": 10,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "cpp",
+   "seconds": 0.789,
+   "load_before": 4.0,
+   "waited_seconds": 15,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "rust",
+   "seconds": 0.6518,
+   "load_before": 3.95,
+   "waited_seconds": 20,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "java",
+   "seconds": 2.8907,
+   "load_before": 3.74,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "ocaml",
+   "seconds": 1.869,
+   "load_before": 3.7,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "python",
+   "seconds": 3.0176,
+   "load_before": 3.75,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "revcomp",
+   "language": "vx",
+   "seconds": 0.5871,
+   "load_before": 3.79,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "c",
+   "seconds": 0.5149,
+   "load_before": 3.59,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "c-clang",
+   "seconds": 0.4381,
+   "load_before": 3.59,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "cpp",
+   "seconds": 0.3634,
+   "load_before": 3.54,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "rust",
+   "seconds": 0.2324,
+   "load_before": 3.54,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "java",
+   "seconds": 0.4322,
+   "load_before": 3.5,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "ocaml",
+   "seconds": 2.0036,
+   "load_before": 3.5,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "python",
+   "seconds": 29.2147,
+   "load_before": 3.38,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 1,
+   "task": "spectralnorm",
+   "language": "vx",
+   "seconds": 0.3344,
+   "load_before": 3.97,
+   "waited_seconds": 45,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "vx",
+   "seconds": 0.1881,
+   "load_before": 3.81,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "python",
+   "seconds": 28.3984,
+   "load_before": 3.81,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "ocaml",
+   "seconds": 2.0331,
+   "load_before": 3.9,
+   "waited_seconds": 25,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "java",
+   "seconds": 0.7244,
+   "load_before": 3.83,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "rust",
+   "seconds": 0.228,
+   "load_before": 3.83,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "cpp",
+   "seconds": 0.3706,
+   "load_before": 4.0,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "c-clang",
+   "seconds": 0.433,
+   "load_before": 4.0,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "spectralnorm",
+   "language": "c",
+   "seconds": 0.512,
+   "load_before": 3.84,
+   "waited_seconds": 0,
+   "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "vx",
+   "seconds": 0.5921,
+   "load_before": 3.84,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "python",
+   "seconds": 3.0748,
+   "load_before": 3.87,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "ocaml",
+   "seconds": 1.6319,
+   "load_before": 3.74,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "java",
+   "seconds": 2.774,
+   "load_before": 3.63,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "rust",
+   "seconds": 0.6268,
+   "load_before": 3.19,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "cpp",
+   "seconds": 0.765,
+   "load_before": 3.0,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "c-clang",
+   "seconds": 0.7052,
+   "load_before": 3.0,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "revcomp",
+   "language": "c",
+   "seconds": 0.7142,
+   "load_before": 2.92,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "vx",
+   "seconds": 0.6603,
+   "load_before": 2.78,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "python",
+   "seconds": 1.3558,
+   "load_before": 2.78,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "ocaml",
+   "seconds": 1.4539,
+   "load_before": 2.63,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "java",
+   "seconds": 2.928,
+   "load_before": 2.5,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "rust",
+   "seconds": 0.6381,
+   "load_before": 2.38,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "cpp",
+   "seconds": 0.9325,
+   "load_before": 2.38,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "c-clang",
+   "seconds": 0.7341,
+   "load_before": 2.27,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "regexredux",
+   "language": "c",
+   "seconds": 0.7358,
+   "load_before": 2.27,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "vx",
+   "seconds": 0.5128,
+   "load_before": 2.17,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "python",
+   "seconds": 0.7979,
+   "load_before": 2.17,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "ocaml",
+   "seconds": 1.519,
+   "load_before": 2.08,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "java",
+   "seconds": 5.442,
+   "load_before": 2.08,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "rust",
+   "seconds": 0.5613,
+   "load_before": 2.06,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "cpp",
+   "seconds": 0.5724,
+   "load_before": 2.06,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "c-clang",
+   "seconds": 0.5104,
+   "load_before": 2.06,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "pidigits",
+   "language": "c",
+   "seconds": 0.5095,
+   "load_before": 1.97,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "vx",
+   "seconds": 1.3055,
+   "load_before": 1.97,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "python",
+   "seconds": 145.1044,
+   "load_before": 1.89,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "ocaml",
+   "seconds": 2.3545,
+   "load_before": 2.0,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "java",
+   "seconds": 2.3373,
+   "load_before": 2.0,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "rust",
+   "seconds": 1.4503,
+   "load_before": 1.92,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "cpp",
+   "seconds": 1.3638,
+   "load_before": 1.85,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "c-clang",
+   "seconds": 1.4289,
+   "load_before": 1.85,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "nbody",
+   "language": "c",
+   "seconds": 1.3809,
+   "load_before": 1.78,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 2,
+   "task": "mandelbrot",
+   "language": "vx",
+   "seconds": 0.528,
+   "load_before": 1.72,
+   "waited_seconds": 0,
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
+  },
+  {
+   "round": 2,
+   "task": "mandelbrot",
+   "language": "python",
+   "seconds": 88.8618,
+   "load_before": 1.72,
+   "waited_seconds": 0,
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
+  },
+  {
+   "round": 2,
+   "task": "mandelbrot",
+   "language": "ocaml",
+   "seconds": 3.8823,
+   "load_before": 3.78,
+   "waited_seconds": 175,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
   },
@@ -3365,9 +3365,9 @@
    "round": 2,
    "task": "mandelbrot",
    "language": "java",
-   "seconds": 2.242,
-   "load_before": 3.78,
-   "waited_seconds": 55,
+   "seconds": 2.2171,
+   "load_before": 3.83,
+   "waited_seconds": 50,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
   },
@@ -3375,8 +3375,8 @@
    "round": 2,
    "task": "mandelbrot",
    "language": "rust",
-   "seconds": 0.5569,
-   "load_before": 3.78,
+   "seconds": 0.5581,
+   "load_before": 3.83,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -3385,8 +3385,8 @@
    "round": 2,
    "task": "mandelbrot",
    "language": "cpp",
-   "seconds": 0.5088,
-   "load_before": 3.88,
+   "seconds": 0.5122,
+   "load_before": 3.76,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -3395,8 +3395,8 @@
    "round": 2,
    "task": "mandelbrot",
    "language": "c-clang",
-   "seconds": 0.6961,
-   "load_before": 3.65,
+   "seconds": 0.6981,
+   "load_before": 3.76,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -3405,8 +3405,8 @@
    "round": 2,
    "task": "mandelbrot",
    "language": "c",
-   "seconds": 0.6635,
-   "load_before": 3.65,
+   "seconds": 0.668,
+   "load_before": 3.86,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -3415,8 +3415,8 @@
    "round": 2,
    "task": "knucleotide",
    "language": "vx",
-   "seconds": 0.8912,
-   "load_before": 3.52,
+   "seconds": 2.0747,
+   "load_before": 3.63,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3424,8 +3424,8 @@
    "round": 2,
    "task": "knucleotide",
    "language": "python",
-   "seconds": 94.2603,
-   "load_before": 3.52,
+   "seconds": 94.5045,
+   "load_before": 3.63,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3433,8 +3433,8 @@
    "round": 2,
    "task": "knucleotide",
    "language": "ocaml",
-   "seconds": 20.7553,
-   "load_before": 2.23,
+   "seconds": 21.6531,
+   "load_before": 2.22,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3442,7 +3442,25 @@
    "round": 2,
    "task": "knucleotide",
    "language": "java",
-   "seconds": 3.0841,
+   "seconds": 2.8262,
+   "load_before": 2.16,
+   "waited_seconds": 0,
+   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
+  },
+  {
+   "round": 2,
+   "task": "knucleotide",
+   "language": "rust",
+   "seconds": 0.9684,
+   "load_before": 2.15,
+   "waited_seconds": 0,
+   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
+  },
+  {
+   "round": 2,
+   "task": "knucleotide",
+   "language": "cpp",
+   "seconds": 1.0127,
    "load_before": 2.38,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
@@ -3450,27 +3468,9 @@
   {
    "round": 2,
    "task": "knucleotide",
-   "language": "rust",
-   "seconds": 0.9245,
-   "load_before": 2.59,
-   "waited_seconds": 0,
-   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
-  },
-  {
-   "round": 2,
-   "task": "knucleotide",
-   "language": "cpp",
-   "seconds": 1.296,
-   "load_before": 2.46,
-   "waited_seconds": 0,
-   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
-  },
-  {
-   "round": 2,
-   "task": "knucleotide",
    "language": "c-clang",
-   "seconds": 3.7662,
-   "load_before": 2.46,
+   "seconds": 3.6382,
+   "load_before": 2.27,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3478,8 +3478,8 @@
    "round": 2,
    "task": "knucleotide",
    "language": "c",
-   "seconds": 1.688,
-   "load_before": 2.66,
+   "seconds": 1.6691,
+   "load_before": 2.16,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3487,8 +3487,8 @@
    "round": 2,
    "task": "fasta",
    "language": "vx",
-   "seconds": 0.5079,
-   "load_before": 2.69,
+   "seconds": 0.5192,
+   "load_before": 2.16,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3496,8 +3496,8 @@
    "round": 2,
    "task": "fasta",
    "language": "python",
-   "seconds": 15.7393,
-   "load_before": 2.64,
+   "seconds": 15.848,
+   "load_before": 2.15,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3505,8 +3505,8 @@
    "round": 2,
    "task": "fasta",
    "language": "ocaml",
-   "seconds": 2.7093,
-   "load_before": 2.37,
+   "seconds": 2.7197,
+   "load_before": 2.11,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3514,8 +3514,8 @@
    "round": 2,
    "task": "fasta",
    "language": "java",
-   "seconds": 2.5275,
-   "load_before": 2.34,
+   "seconds": 2.4942,
+   "load_before": 2.1,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3523,8 +3523,8 @@
    "round": 2,
    "task": "fasta",
    "language": "rust",
-   "seconds": 0.6464,
-   "load_before": 2.32,
+   "seconds": 0.6518,
+   "load_before": 2.09,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3532,314 +3532,314 @@
    "round": 2,
    "task": "fasta",
    "language": "cpp",
-   "seconds": 0.6433,
-   "load_before": 2.21,
-   "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
-  },
-  {
-   "round": 2,
-   "task": "fasta",
-   "language": "c-clang",
-   "seconds": 0.7143,
-   "load_before": 2.21,
-   "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
-  },
-  {
-   "round": 2,
-   "task": "fasta",
-   "language": "c",
-   "seconds": 0.7113,
-   "load_before": 2.19,
-   "waited_seconds": 0,
-   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
-  },
-  {
-   "round": 2,
-   "task": "fannkuchredux",
-   "language": "vx",
-   "seconds": 2.1033,
-   "load_before": 2.18,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 2,
-   "task": "fannkuchredux",
-   "language": "python",
-   "seconds": 101.2249,
+   "seconds": 0.647,
    "load_before": 2.08,
    "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "c-clang",
+   "seconds": 0.7097,
+   "load_before": 2.0,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fasta",
+   "language": "c",
+   "seconds": 0.7056,
+   "load_before": 2.0,
+   "waited_seconds": 0,
+   "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
+  },
+  {
+   "round": 2,
+   "task": "fannkuchredux",
+   "language": "vx",
+   "seconds": 1.9804,
+   "load_before": 2.0,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 2,
+   "task": "fannkuchredux",
+   "language": "python",
+   "seconds": 101.8389,
+   "load_before": 2.24,
+   "waited_seconds": 0,
    "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
    "round": 2,
    "task": "fannkuchredux",
    "language": "ocaml",
-   "seconds": 6.6585,
-   "load_before": 3.92,
-   "waited_seconds": 10,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 2,
-   "task": "fannkuchredux",
-   "language": "java",
-   "seconds": 6.3802,
-   "load_before": 4.0,
-   "waited_seconds": 55,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 2,
-   "task": "fannkuchredux",
-   "language": "rust",
-   "seconds": 3.3131,
-   "load_before": 3.91,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 2,
-   "task": "fannkuchredux",
-   "language": "cpp",
-   "seconds": 3.2586,
-   "load_before": 4.0,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 2,
-   "task": "fannkuchredux",
-   "language": "c-clang",
-   "seconds": 1.9738,
-   "load_before": 3.83,
+   "seconds": 6.6897,
+   "load_before": 3.97,
    "waited_seconds": 5,
    "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
    "round": 2,
    "task": "fannkuchredux",
-   "language": "c",
-   "seconds": 2.1885,
-   "load_before": 3.61,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "vx",
-   "seconds": 0.5394,
-   "load_before": 3.4,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "python",
-   "seconds": 11.5029,
-   "load_before": 3.4,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "ocaml",
-   "seconds": 1.9556,
-   "load_before": 3.43,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
    "language": "java",
-   "seconds": 1.4151,
-   "load_before": 3.24,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "rust",
-   "seconds": 0.8369,
-   "load_before": 3.24,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "cpp",
-   "seconds": 0.511,
-   "load_before": 3.06,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "c-clang",
-   "seconds": 0.9448,
-   "load_before": 3.06,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 2,
-   "task": "binarytrees",
-   "language": "c",
-   "seconds": 0.6614,
-   "load_before": 3.21,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "c",
-   "seconds": 0.6379,
-   "load_before": 3.21,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "c-clang",
-   "seconds": 0.9338,
-   "load_before": 3.12,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "cpp",
-   "seconds": 0.5201,
-   "load_before": 2.95,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "rust",
-   "seconds": 0.8204,
-   "load_before": 2.95,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "java",
-   "seconds": 1.4777,
-   "load_before": 2.87,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "ocaml",
-   "seconds": 1.9618,
-   "load_before": 2.87,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "python",
-   "seconds": 11.4633,
-   "load_before": 3.44,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "binarytrees",
-   "language": "vx",
-   "seconds": 0.5334,
-   "load_before": 3.47,
-   "waited_seconds": 0,
-   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "c",
-   "seconds": 2.1959,
-   "load_before": 3.47,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "c-clang",
-   "seconds": 1.9799,
-   "load_before": 3.59,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "cpp",
-   "seconds": 3.2589,
-   "load_before": 3.78,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "rust",
-   "seconds": 3.307,
-   "load_before": 3.88,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "java",
-   "seconds": 6.5934,
-   "load_before": 3.97,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "ocaml",
-   "seconds": 6.6457,
-   "load_before": 3.81,
-   "waited_seconds": 0,
-   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
-  },
-  {
-   "round": 3,
-   "task": "fannkuchredux",
-   "language": "python",
-   "seconds": 101.7613,
-   "load_before": 3.87,
+   "seconds": 6.5854,
+   "load_before": 3.95,
    "waited_seconds": 30,
    "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
   {
+   "round": 2,
+   "task": "fannkuchredux",
+   "language": "rust",
+   "seconds": 3.3118,
+   "load_before": 3.79,
+   "waited_seconds": 5,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 2,
+   "task": "fannkuchredux",
+   "language": "cpp",
+   "seconds": 3.2579,
+   "load_before": 3.89,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 2,
+   "task": "fannkuchredux",
+   "language": "c-clang",
+   "seconds": 1.9828,
+   "load_before": 3.98,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 2,
+   "task": "fannkuchredux",
+   "language": "c",
+   "seconds": 2.1902,
+   "load_before": 3.82,
+   "waited_seconds": 5,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "vx",
+   "seconds": 0.5531,
+   "load_before": 3.91,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "python",
+   "seconds": 11.5278,
+   "load_before": 3.68,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "ocaml",
+   "seconds": 2.0441,
+   "load_before": 3.88,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "java",
+   "seconds": 1.3705,
+   "load_before": 3.81,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "rust",
+   "seconds": 0.8519,
+   "load_before": 3.58,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "cpp",
+   "seconds": 0.5206,
+   "load_before": 3.58,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "c-clang",
+   "seconds": 0.9473,
+   "load_before": 3.38,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 2,
+   "task": "binarytrees",
+   "language": "c",
+   "seconds": 0.6468,
+   "load_before": 3.38,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "c",
+   "seconds": 0.6485,
+   "load_before": 3.19,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "c-clang",
+   "seconds": 0.9443,
+   "load_before": 3.19,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "cpp",
+   "seconds": 0.5336,
+   "load_before": 3.33,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "rust",
+   "seconds": 0.8203,
+   "load_before": 3.15,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "java",
+   "seconds": 1.432,
+   "load_before": 3.15,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "ocaml",
+   "seconds": 1.9708,
+   "load_before": 2.97,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "python",
+   "seconds": 11.5519,
+   "load_before": 2.82,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "binarytrees",
+   "language": "vx",
+   "seconds": 0.5282,
+   "load_before": 3.15,
+   "waited_seconds": 0,
+   "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "c",
+   "seconds": 2.1992,
+   "load_before": 2.98,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "c-clang",
+   "seconds": 1.9849,
+   "load_before": 2.82,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "cpp",
+   "seconds": 3.2629,
+   "load_before": 2.82,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "rust",
+   "seconds": 3.3067,
+   "load_before": 3.0,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "java",
+   "seconds": 6.359,
+   "load_before": 2.98,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "ocaml",
+   "seconds": 6.6333,
+   "load_before": 3.15,
+   "waited_seconds": 0,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
+   "round": 3,
+   "task": "fannkuchredux",
+   "language": "python",
+   "seconds": 102.1288,
+   "load_before": 3.87,
+   "waited_seconds": 45,
+   "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
+  },
+  {
    "round": 3,
    "task": "fannkuchredux",
    "language": "vx",
-   "seconds": 2.1035,
-   "load_before": 3.96,
+   "seconds": 1.9531,
+   "load_before": 3.81,
    "waited_seconds": 15,
    "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20"
   },
@@ -3847,17 +3847,17 @@
    "round": 3,
    "task": "fasta",
    "language": "c",
-   "seconds": 0.7192,
-   "load_before": 3.8,
-   "waited_seconds": 5,
+   "seconds": 0.7101,
+   "load_before": 3.58,
+   "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
   {
    "round": 3,
    "task": "fasta",
    "language": "c-clang",
-   "seconds": 0.7186,
-   "load_before": 3.57,
+   "seconds": 0.7094,
+   "load_before": 3.58,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3865,8 +3865,8 @@
    "round": 3,
    "task": "fasta",
    "language": "cpp",
-   "seconds": 0.6472,
-   "load_before": 3.37,
+   "seconds": 0.6409,
+   "load_before": 3.46,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3874,8 +3874,8 @@
    "round": 3,
    "task": "fasta",
    "language": "rust",
-   "seconds": 0.6467,
-   "load_before": 3.37,
+   "seconds": 0.6415,
+   "load_before": 3.26,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3883,8 +3883,8 @@
    "round": 3,
    "task": "fasta",
    "language": "java",
-   "seconds": 2.5036,
-   "load_before": 3.34,
+   "seconds": 2.4832,
+   "load_before": 3.16,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3892,8 +3892,8 @@
    "round": 3,
    "task": "fasta",
    "language": "ocaml",
-   "seconds": 2.705,
-   "load_before": 3.23,
+   "seconds": 2.6918,
+   "load_before": 2.98,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3901,8 +3901,8 @@
    "round": 3,
    "task": "fasta",
    "language": "python",
-   "seconds": 15.7539,
-   "load_before": 3.13,
+   "seconds": 15.6937,
+   "load_before": 2.83,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3911,7 +3911,7 @@
    "task": "fasta",
    "language": "vx",
    "seconds": 0.5075,
-   "load_before": 2.81,
+   "load_before": 2.51,
    "waited_seconds": 0,
    "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa"
   },
@@ -3919,8 +3919,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "c",
-   "seconds": 1.8498,
-   "load_before": 2.74,
+   "seconds": 1.6715,
+   "load_before": 2.51,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3928,8 +3928,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "c-clang",
-   "seconds": 3.4885,
-   "load_before": 2.6,
+   "seconds": 3.721,
+   "load_before": 2.63,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3937,8 +3937,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "cpp",
-   "seconds": 0.996,
-   "load_before": 2.48,
+   "seconds": 1.0003,
+   "load_before": 2.58,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3946,8 +3946,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "rust",
-   "seconds": 0.9254,
-   "load_before": 2.48,
+   "seconds": 0.9347,
+   "load_before": 2.45,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3955,8 +3955,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "java",
-   "seconds": 2.7754,
-   "load_before": 2.68,
+   "seconds": 2.747,
+   "load_before": 2.45,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3964,8 +3964,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "ocaml",
-   "seconds": 21.0185,
-   "load_before": 2.62,
+   "seconds": 21.2302,
+   "load_before": 2.42,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3973,8 +3973,8 @@
    "round": 3,
    "task": "knucleotide",
    "language": "python",
-   "seconds": 92.3722,
-   "load_before": 2.33,
+   "seconds": 93.2318,
+   "load_before": 2.27,
    "waited_seconds": 0,
    "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
@@ -3982,67 +3982,17 @@
    "round": 3,
    "task": "knucleotide",
    "language": "vx",
-   "seconds": 0.9265,
-   "load_before": 2.07,
-   "waited_seconds": 0,
-   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
-  },
-  {
-   "round": 3,
-   "task": "mandelbrot",
-   "language": "c",
-   "seconds": 0.6625,
-   "load_before": 2.31,
-   "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
-  },
-  {
-   "round": 3,
-   "task": "mandelbrot",
-   "language": "c-clang",
-   "seconds": 0.6947,
-   "load_before": 2.2,
-   "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
-  },
-  {
-   "round": 3,
-   "task": "mandelbrot",
-   "language": "cpp",
-   "seconds": 0.5121,
-   "load_before": 2.2,
-   "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
-  },
-  {
-   "round": 3,
-   "task": "mandelbrot",
-   "language": "rust",
-   "seconds": 0.5496,
+   "seconds": 0.8988,
    "load_before": 2.1,
    "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
+   "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7"
   },
   {
    "round": 3,
    "task": "mandelbrot",
-   "language": "java",
-   "seconds": 2.2192,
-   "load_before": 2.1,
-   "waited_seconds": 0,
-   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-   "bytes_different_from_c": 0
-  },
-  {
-   "round": 3,
-   "task": "mandelbrot",
-   "language": "ocaml",
-   "seconds": 3.8643,
-   "load_before": 2.66,
+   "language": "c",
+   "seconds": 0.6664,
+   "load_before": 2.01,
    "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
@@ -4050,317 +4000,367 @@
   {
    "round": 3,
    "task": "mandelbrot",
-   "language": "python",
-   "seconds": 87.1513,
-   "load_before": 3.91,
-   "waited_seconds": 30,
+   "language": "c-clang",
+   "seconds": 0.697,
+   "load_before": 2.01,
+   "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
   },
   {
    "round": 3,
    "task": "mandelbrot",
-   "language": "vx",
-   "seconds": 0.5203,
-   "load_before": 3.83,
-   "waited_seconds": 175,
+   "language": "cpp",
+   "seconds": 0.5149,
+   "load_before": 1.93,
+   "waited_seconds": 0,
    "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
    "bytes_different_from_c": 0
   },
   {
    "round": 3,
-   "task": "nbody",
-   "language": "c",
-   "seconds": 1.38,
-   "load_before": 3.6,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 3,
-   "task": "nbody",
-   "language": "c-clang",
-   "seconds": 1.427,
-   "load_before": 3.6,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 3,
-   "task": "nbody",
-   "language": "cpp",
-   "seconds": 1.3541,
-   "load_before": 3.48,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 3,
-   "task": "nbody",
+   "task": "mandelbrot",
    "language": "rust",
-   "seconds": 1.4439,
-   "load_before": 3.28,
+   "seconds": 0.5502,
+   "load_before": 1.93,
    "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
   },
   {
    "round": 3,
-   "task": "nbody",
+   "task": "mandelbrot",
    "language": "java",
-   "seconds": 2.3899,
-   "load_before": 3.28,
+   "seconds": 2.2258,
+   "load_before": 1.85,
    "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
   },
   {
    "round": 3,
-   "task": "nbody",
+   "task": "mandelbrot",
    "language": "ocaml",
-   "seconds": 2.3495,
-   "load_before": 3.17,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 3,
-   "task": "nbody",
-   "language": "python",
-   "seconds": 145.6904,
-   "load_before": 3.08,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 3,
-   "task": "nbody",
-   "language": "vx",
-   "seconds": 1.449,
-   "load_before": 2.15,
-   "waited_seconds": 0,
-   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "c",
-   "seconds": 0.5097,
-   "load_before": 2.15,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "c-clang",
-   "seconds": 0.5051,
-   "load_before": 2.06,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "cpp",
-   "seconds": 0.5663,
-   "load_before": 2.06,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "rust",
-   "seconds": 0.5606,
-   "load_before": 1.97,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "java",
-   "seconds": 5.414,
-   "load_before": 1.97,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "ocaml",
-   "seconds": 1.545,
-   "load_before": 1.9,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "python",
-   "seconds": 0.7978,
-   "load_before": 1.82,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "pidigits",
-   "language": "vx",
-   "seconds": 0.5088,
-   "load_before": 1.82,
-   "waited_seconds": 0,
-   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "c",
-   "seconds": 0.7195,
-   "load_before": 1.76,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "c-clang",
-   "seconds": 0.7281,
-   "load_before": 1.76,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "cpp",
-   "seconds": 0.8412,
-   "load_before": 1.7,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "rust",
-   "seconds": 0.6221,
-   "load_before": 1.7,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "java",
-   "seconds": 2.8142,
-   "load_before": 1.64,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "ocaml",
-   "seconds": 1.4199,
-   "load_before": 1.59,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "python",
-   "seconds": 1.2731,
-   "load_before": 1.59,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "regexredux",
-   "language": "vx",
-   "seconds": 0.6455,
-   "load_before": 1.62,
-   "waited_seconds": 0,
-   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "c",
-   "seconds": 0.7495,
-   "load_before": 1.57,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "c-clang",
-   "seconds": 0.7508,
-   "load_before": 1.56,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "cpp",
-   "seconds": 0.9237,
-   "load_before": 1.55,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "rust",
-   "seconds": 0.7571,
-   "load_before": 1.62,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "java",
-   "seconds": 2.9401,
-   "load_before": 1.59,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "ocaml",
-   "seconds": 1.7552,
-   "load_before": 1.66,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "python",
-   "seconds": 3.187,
-   "load_before": 1.71,
-   "waited_seconds": 0,
-   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
-  },
-  {
-   "round": 3,
-   "task": "revcomp",
-   "language": "vx",
-   "seconds": 0.6293,
+   "seconds": 3.8587,
    "load_before": 1.78,
    "waited_seconds": 0,
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
+  },
+  {
+   "round": 3,
+   "task": "mandelbrot",
+   "language": "python",
+   "seconds": 87.0776,
+   "load_before": 1.72,
+   "waited_seconds": 0,
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
+  },
+  {
+   "round": 3,
+   "task": "mandelbrot",
+   "language": "vx",
+   "seconds": 0.5211,
+   "load_before": 3.87,
+   "waited_seconds": 165,
+   "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+   "bytes_different_from_c": 0
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "c",
+   "seconds": 1.3808,
+   "load_before": 3.87,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "c-clang",
+   "seconds": 1.4235,
+   "load_before": 3.72,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "cpp",
+   "seconds": 1.3583,
+   "load_before": 3.5,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "rust",
+   "seconds": 1.4622,
+   "load_before": 3.5,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "java",
+   "seconds": 2.3152,
+   "load_before": 3.38,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "ocaml",
+   "seconds": 2.3508,
+   "load_before": 3.19,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "python",
+   "seconds": 146.7306,
+   "load_before": 3.02,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "nbody",
+   "language": "vx",
+   "seconds": 1.3051,
+   "load_before": 2.12,
+   "waited_seconds": 0,
+   "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "c",
+   "seconds": 0.5099,
+   "load_before": 2.11,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "c-clang",
+   "seconds": 0.5078,
+   "load_before": 2.02,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "cpp",
+   "seconds": 0.5699,
+   "load_before": 2.02,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "rust",
+   "seconds": 0.5617,
+   "load_before": 1.94,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "java",
+   "seconds": 5.37,
+   "load_before": 1.94,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "ocaml",
+   "seconds": 1.5036,
+   "load_before": 1.94,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "python",
+   "seconds": 0.8028,
+   "load_before": 1.94,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "pidigits",
+   "language": "vx",
+   "seconds": 0.5105,
+   "load_before": 1.86,
+   "waited_seconds": 0,
+   "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "c",
+   "seconds": 0.7237,
+   "load_before": 1.86,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "c-clang",
+   "seconds": 0.7294,
+   "load_before": 1.96,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "cpp",
+   "seconds": 0.9125,
+   "load_before": 1.96,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "rust",
+   "seconds": 0.6594,
+   "load_before": 2.68,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "java",
+   "seconds": 2.8906,
+   "load_before": 2.55,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "ocaml",
+   "seconds": 1.4214,
+   "load_before": 2.42,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "python",
+   "seconds": 1.3282,
+   "load_before": 2.42,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "regexredux",
+   "language": "vx",
+   "seconds": 0.6525,
+   "load_before": 2.39,
+   "waited_seconds": 0,
+   "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "c",
+   "seconds": 0.6869,
+   "load_before": 2.39,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "c-clang",
+   "seconds": 0.6986,
+   "load_before": 2.33,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "cpp",
+   "seconds": 0.7936,
+   "load_before": 2.35,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "rust",
+   "seconds": 0.6197,
+   "load_before": 2.19,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "java",
+   "seconds": 2.7104,
+   "load_before": 2.08,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "ocaml",
+   "seconds": 1.5304,
+   "load_before": 2.07,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "python",
+   "seconds": 3.0308,
+   "load_before": 2.13,
+   "waited_seconds": 0,
+   "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
+  },
+  {
+   "round": 3,
+   "task": "revcomp",
+   "language": "vx",
+   "seconds": 0.561,
+   "load_before": 2.09,
+   "waited_seconds": 0,
    "sha256": "015394eb6cf5459ffa64ba22e0211e342be1e0a3d46166212329736a96eca51f"
   },
   {
    "round": 3,
    "task": "spectralnorm",
    "language": "c",
-   "seconds": 0.2089,
-   "load_before": 1.81,
+   "seconds": 0.2083,
+   "load_before": 2.0,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4368,8 +4368,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "c-clang",
-   "seconds": 0.2188,
-   "load_before": 1.81,
+   "seconds": 0.2177,
+   "load_before": 2.0,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4377,8 +4377,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "cpp",
-   "seconds": 0.1602,
-   "load_before": 1.75,
+   "seconds": 0.1617,
+   "load_before": 1.92,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4386,8 +4386,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "rust",
-   "seconds": 0.1632,
-   "load_before": 1.75,
+   "seconds": 0.1639,
+   "load_before": 1.92,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4395,8 +4395,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "java",
-   "seconds": 0.4334,
-   "load_before": 1.69,
+   "seconds": 0.4463,
+   "load_before": 1.92,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4404,8 +4404,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "ocaml",
-   "seconds": 1.9614,
-   "load_before": 1.69,
+   "seconds": 1.9668,
+   "load_before": 1.84,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4413,8 +4413,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "python",
-   "seconds": 27.9807,
-   "load_before": 1.71,
+   "seconds": 28.1631,
+   "load_before": 1.77,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   },
@@ -4422,8 +4422,8 @@
    "round": 3,
    "task": "spectralnorm",
    "language": "vx",
-   "seconds": 0.171,
-   "load_before": 3.01,
+   "seconds": 0.1783,
+   "load_before": 2.79,
    "waited_seconds": 0,
    "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
   }
