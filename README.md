@@ -4,16 +4,20 @@
 
 **How fast is [Vx](https://github.com/vx-lang/Vx)?**
 
-Each task of the Computer Language Benchmarks Game, with the fastest program of each language,
+Each task of the Computer Language Benchmarks Game, with one program per language from the site,
 built and timed on one machine.
 
 ![The Benchmarks Game: 10 tasks](https://img.shields.io/badge/Benchmarks%20Game-10%20tasks-2a78d6)
 ![Languages: 8](https://img.shields.io/badge/languages-8-2a78d6)
 ![Last run: 2026-12-07](https://img.shields.io/badge/last%20run-2026--12--07-52514e)
+![Machine: Intel Xeon 6975P-C](https://img.shields.io/badge/machine-Intel%20Xeon%206975P--C-52514e)
 
 </div>
 
 ## 🏁 The result
+
+We measured all the numbers on this page on one machine: an Intel Xeon 6975P-C with 16 CPUs
+and 61.8 GiB, on Ubuntu 26.04 LTS. Each program ran on the same 4 CPUs of that machine.
 
 > **Vx is the fastest in 6 of the 10 tasks.** In two of them, binary-trees and fannkuch-redux,
 > Vx is ahead by less than 0.2%, so these two are ties. In the other 4 tasks, Vx takes at most
@@ -90,7 +94,7 @@ out one slow round.
 | | |
 |---|---|
 | Machine | Intel Xeon 6975P-C, 16 CPUs, 61.8 GiB, Ubuntu 26.04 LTS, Linux 7.0.0-1014-aws |
-| CPUs | 4 CPUs (8, 9, 11 and 12, with `taskset -c`), like the 4-core machine of the site |
+| CPUs | 4 CPUs (8, 9, 11 and 12, with `taskset -c`) |
 | Rounds | 3. spectral-norm ran again with 5 rounds, because load spikes made two of its first 3 rounds slow |
 | Order | first to last in one round, last to first in the next |
 | Load | a load average of at most 4.0 before each run (3.0 for spectral-norm) |
@@ -100,14 +104,14 @@ out one slow round.
 
 | Language | Compiler or runtime | Program |
 |---|---|---|
-| C (gcc) | gcc 15.2.0, the site's flags with `-march=native` | the site's fastest C program |
+| C (gcc) | gcc 15.2.0, the site's flags with `-march=native` | a C program from the site, chosen by the site's ranking |
 | C (clang) | clang 22.1.8, the same flags | the same C programs |
-| C++ | g++ 15.2.0, the site's flags with `-march=native` | the site's fastest C++ program |
-| Rust | rustc 1.98.1, the site's flags with `-C target-cpu=native` | the site's fastest Rust program |
-| Java | OpenJDK 25.0.5.1 | the site's fastest Java program |
-| OCaml | OCaml 5.4.0, the site's flags with `-ccopt -march=native` | the site's fastest OCaml program |
-| Python | Python 3.14.4, `python3 -OO` | the site's fastest Python program |
-| Vx | vxc 2c531c738, `vxc -O3` | written for this repository, with the algorithms of the fastest programs |
+| C++ | g++ 15.2.0, the site's flags with `-march=native` | a C++ program from the site, chosen by the site's ranking |
+| Rust | rustc 1.98.1, the site's flags with `-C target-cpu=native` | a Rust program from the site, chosen by the site's ranking |
+| Java | OpenJDK 25.0.5.1 | a Java program from the site, chosen by the site's ranking |
+| OCaml | OCaml 5.4.0, the site's flags with `-ccopt -march=native` | an OCaml program from the site, chosen by the site's ranking |
+| Python | Python 3.14.4, `python3 -OO` | a Python program from the site, chosen by the site's ranking |
+| Vx | vxc 2c531c738, `vxc -O3` | written for this repository, with the algorithms of those programs |
 
 Vx 2c531c738 is Vx main 59791f94d with the commits of vx-lang/Vx#4784, #4791 and #4794. These
 three are on Vx main now. The other programs come from the site's source zip, at commit
@@ -133,15 +137,6 @@ python3 report.py runs/bg.json runs/bg-spectralnorm.json
 `bg.py` needs a Vx checkout with a release build (`target/release/vxc` and
 `libvx_std_core.a`) and the compilers in the table. Choose 4 CPUs that no other process uses.
 [`runs/`](runs/) has every run of the tables, with the build commands and the compiler versions.
-
-## 🚧 Limits
-
-- One machine: an x86-64 CPU with AVX-512. The site measures on an older 4-core CPU, and builds
-  for `-march=ivybridge`.
-- Only the elapsed time. The run does not measure memory or CPU time.
-- Other work ran on the machine. `bg.py` waits for a low load before each run, but load spikes
-  made some runs slow.
-- The site has no Vx programs. The Vx programs here come from the Vx project.
 
 ## 📁 What is here
 
