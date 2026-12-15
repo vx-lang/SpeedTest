@@ -150,7 +150,7 @@ def bar_path(x0, x1, y, h, r):
             f"V{y + h - r:.1f} A{r:.1f},{r:.1f} 0 0 0 {x1 + r:.1f},{y + h} H{x0:.1f} Z")
 
 
-def svg(rows, theme, date):
+def svg(rows, theme, date, cpu):
     c = THEMES[theme]
     width, row_h, bar_h = 830, 30, 16
     name_x, plot_x0, plot_x1 = 170, 186, 606
@@ -178,7 +178,7 @@ def svg(rows, theme, date):
         f'<text x="24" y="38" font-size="17" font-weight="600" fill="{c["primary"]}">'
         'Vx against the fastest other program in each task</text>',
         f'<text x="24" y="60" font-size="12.5" fill="{c["secondary"]}">The Benchmarks Game, '
-        f'run of {date}. Median times. The right column names the fastest other program.</text>',
+        f'run of {date} on an {cpu}, 4 CPUs. Median times.</text>',
         f'<text x="{zero - 8:.1f}" y="{top - 14}" font-size="11.5" text-anchor="end" '
         f'fill="{c["muted"]}">◀ Vx takes more time</text>',
         f'<text x="{zero + 8:.1f}" y="{top - 14}" font-size="11.5" fill="{c["muted"]}">'
@@ -220,13 +220,18 @@ def main():
     paths = sys.argv[1:]
     if not paths:
         sys.exit(__doc__)
+    runs = [json.loads(Path(p).read_text()) for p in paths]
+    machines = {json.dumps(r["machine"], sort_keys=True) for r in runs}
+    if len(machines) != 1:
+        sys.exit("The run files come from different machines. Use the runs of one machine.")
+    cpu = runs[0]["machine"]["cpu"].replace("(R)", "")
     times = load(paths)
     rows = summary(times)
-    date = json.loads(Path(paths[0]).read_text())["date"][:10]
+    date = runs[0]["date"][:10]
     images = Path(__file__).resolve().parent / "images"
     images.mkdir(exist_ok=True)
     for theme in THEMES:
-        (images / f"vx-against-the-fastest-{theme}.svg").write_text(svg(rows, theme, date))
+        (images / f"vx-against-the-fastest-{theme}.svg").write_text(svg(rows, theme, date, cpu))
     print(markdown(times, rows))
 
 
