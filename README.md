@@ -16,7 +16,7 @@ built and timed on one machine.
 
 ## 🏁 The result
 
-We measured all the numbers on this page on one machine: an Intel Xeon 6975P-C with 16 CPUs
+We measured all the numbers on an Intel Xeon 6975P-C with 16 CPUs
 and 61.8 GiB, on Ubuntu 26.04 LTS. Each program ran on the same 4 CPUs of that machine.
 
 > **Vx is the fastest in 6 of the 10 tasks.** In two of them, binary-trees and fannkuch-redux,
