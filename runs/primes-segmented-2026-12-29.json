@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-30T05:35:28.732399+00:00",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "pinned_cpu": 0,
+  "load_average": [
+    1.0263671875,
+    0.55224609375,
+    0.26220703125
+  ],
+  "compilers": {
+    "vx": "vxc 0.0.7 (375390d4)",
+    "c": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "builds": {
+    "base/vx": [
+      "vxc",
+      "-O3",
+      "--action",
+      "emit-exe",
+      "suites/primes/base/vx/primes.vx",
+      "-o",
+      "build/primes/base/vx"
+    ],
+    "base/c": [
+      "gcc",
+      "-O3",
+      "-DCOMPILE_64_BIT",
+      "suites/primes/common/c/sieve_1of2.c",
+      "-o",
+      "build/primes/base/c",
+      "-lm"
+    ],
+    "segmented/vx": [
+      "vxc",
+      "-O3",
+      "--action",
+      "emit-exe",
+      "suites/primes/segmented/vx/primes.vx",
+      "-o",
+      "build/primes/segmented/vx"
+    ],
+    "wheel/vx": [
+      "vxc",
+      "-O3",
+      "--action",
+      "emit-exe",
+      "suites/primes/wheel/vx/primes.vx",
+      "-o",
+      "build/primes/wheel/vx"
+    ]
+  },
+  "medians": {
+    "base": {
+      "vx": 2332.518361857335,
+      "c": 1526.7624416439355
+    },
+    "segmented": {
+      "vx": 2279.261420905609
+    },
+    "wheel": {
+      "vx": 6781.071159647967
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "test": "base",
+      "implementation": "vx",
+      "passes": 10030,
+      "seconds": 5.00036,
+      "passes_per_second": 2005.8555783983554,
+      "output": "Primes up to and including 1000000: 78498\nvx;10030;5.000360;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 1,
+      "test": "base",
+      "implementation": "c",
+      "passes": 6704,
+      "seconds": 5.000394,
+      "passes_per_second": 1340.6943532849612,
+      "output": "danielspaangberg_1of2;6704;5.000394;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 1,
+      "test": "segmented",
+      "implementation": "vx",
+      "passes": 11397,
+      "seconds": 5.000304,
+      "passes_per_second": 2279.261420905609,
+      "output": "Primes up to and including 1000000: 78498\nvx;11397;5.000304;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 1,
+      "test": "wheel",
+      "implementation": "vx",
+      "passes": 33733,
+      "seconds": 5.000137,
+      "passes_per_second": 6746.415148224939,
+      "output": "Primes up to and including 1000000: 78498\nvx;33733;5.000137;1;algorithm=wheel,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "test": "wheel",
+      "implementation": "vx",
+      "passes": 34572,
+      "seconds": 5.00005,
+      "passes_per_second": 6914.330856691433,
+      "output": "Primes up to and including 1000000: 78498\nvx;34572;5.000050;1;algorithm=wheel,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "test": "segmented",
+      "implementation": "vx",
+      "passes": 12539,
+      "seconds": 5.000352,
+      "passes_per_second": 2507.623463308183,
+      "output": "Primes up to and including 1000000: 78498\nvx;12539;5.000352;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "test": "base",
+      "implementation": "c",
+      "passes": 7634,
+      "seconds": 5.000123,
+      "passes_per_second": 1526.7624416439355,
+      "output": "danielspaangberg_1of2;7634;5.000123;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "test": "base",
+      "implementation": "vx",
+      "passes": 11663,
+      "seconds": 5.000175,
+      "passes_per_second": 2332.518361857335,
+      "output": "Primes up to and including 1000000: 78498\nvx;11663;5.000175;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "test": "base",
+      "implementation": "vx",
+      "passes": 11712,
+      "seconds": 5.000362,
+      "passes_per_second": 2342.23042251741,
+      "output": "Primes up to and including 1000000: 78498\nvx;11712;5.000362;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "test": "base",
+      "implementation": "c",
+      "passes": 7713,
+      "seconds": 5.000006,
+      "passes_per_second": 1542.5981488822213,
+      "output": "danielspaangberg_1of2;7713;5.000006;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "test": "segmented",
+      "implementation": "vx",
+      "passes": 11155,
+      "seconds": 5.000308,
+      "passes_per_second": 2230.8625788651416,
+      "output": "Primes up to and including 1000000: 78498\nvx;11155;5.000308;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "test": "wheel",
+      "implementation": "vx",
+      "passes": 33906,
+      "seconds": 5.000095,
+      "passes_per_second": 6781.071159647967,
+      "output": "Primes up to and including 1000000: 78498\nvx;33906;5.000095;1;algorithm=wheel,faithful=yes,bits=1"
+    }
+  ]
+}
