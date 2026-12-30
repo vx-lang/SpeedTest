@@ -144,6 +144,7 @@ python3 report.py runs/bg.json runs/bg-spectralnorm.json
 |---|---|
 | [`suites/benchmarksgame/`](suites/benchmarksgame/) | the 10 tasks: the site's programs and a Vx program for each |
 | [`suites/benchlang/`](suites/benchlang/) | the 7 workloads of [benchLANG](https://github.com/GlebOlsen/benchLANG), with a Vx port. This page has no run of it yet |
+| [`suites/primes/`](suites/primes/) | single-threaded sieves of Eratosthenes for GitHub Primes, in Vx and C |
 | [`bg.py`](bg.py), [`bench.py`](bench.py) | build and time the Benchmarks Game and benchLANG |
 | [`report.py`](report.py) | makes the tables and the chart of this page from the run files |
 | [`runs/`](runs/) | every run, as JSON |

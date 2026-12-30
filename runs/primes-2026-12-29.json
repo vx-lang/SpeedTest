@@ -1,0 +1,890 @@
+{
+  "iter1": {
+    "label": "iter1",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "v0": 1132.3062450429104,
+      "v1": 1596.8502154497908,
+      "c": 1559.9809682321877
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "v0",
+        "passes": 5662,
+        "seconds": 5.000414,
+        "passes_per_second": 1132.3062450429104,
+        "output": "Primes up to and including 1000000: 78498\nvx;5662;5.000414;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "v1",
+        "passes": 7838,
+        "seconds": 5.000612,
+        "passes_per_second": 1567.4081492425325,
+        "output": "Primes up to and including 1000000: 78498\nvx;7838;5.000612;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "c",
+        "passes": 7800,
+        "seconds": 5.000061,
+        "passes_per_second": 1559.9809682321877,
+        "output": "danielspaangberg_1of2;7800;5.000061;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "c",
+        "passes": 8115,
+        "seconds": 5.00055,
+        "passes_per_second": 1622.82148963614,
+        "output": "danielspaangberg_1of2;8115;5.000550;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "v1",
+        "passes": 8183,
+        "seconds": 5.000408,
+        "passes_per_second": 1636.4664643365102,
+        "output": "Primes up to and including 1000000: 78498\nvx;8183;5.000408;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "v0",
+        "passes": 5704,
+        "seconds": 5.000812,
+        "passes_per_second": 1140.6147641623002,
+        "output": "Primes up to and including 1000000: 78498\nvx;5704;5.000812;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "v0",
+        "passes": 5579,
+        "seconds": 5.000387,
+        "passes_per_second": 1115.7136437639726,
+        "output": "Primes up to and including 1000000: 78498\nvx;5579;5.000387;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "v1",
+        "passes": 7985,
+        "seconds": 5.000469,
+        "passes_per_second": 1596.8502154497908,
+        "output": "Primes up to and including 1000000: 78498\nvx;7985;5.000469;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "c",
+        "passes": 7412,
+        "seconds": 5.000341,
+        "passes_per_second": 1482.298907214528,
+        "output": "danielspaangberg_1of2;7412;5.000341;1;algorithm=base,faithful=yes,bits=1"
+      }
+    ]
+  },
+  "iter2": {
+    "label": "iter2",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "v1": 1635.6665296111837,
+      "p1": 1820.3461177549143,
+      "u2": 1727.583760712649,
+      "u4": 1808.4802786055564,
+      "p4": 1978.1651842927565,
+      "g": 2042.8668050843085
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "v1",
+        "passes": 8044,
+        "seconds": 5.000581,
+        "passes_per_second": 1608.6130791602016,
+        "output": "Primes up to and including 1000000: 78498\nvx;8044;5.000581;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "p1",
+        "passes": 8932,
+        "seconds": 5.000115,
+        "passes_per_second": 1786.3589137449837,
+        "output": "Primes up to and including 1000000: 78498\nvx;8932;5.000115;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "u2",
+        "passes": 8638,
+        "seconds": 5.000047,
+        "passes_per_second": 1727.583760712649,
+        "output": "Primes up to and including 1000000: 78498\nvx;8638;5.000047;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "u4",
+        "passes": 8933,
+        "seconds": 5.000487,
+        "passes_per_second": 1786.4260021073949,
+        "output": "Primes up to and including 1000000: 78498\nvx;8933;5.000487;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "p4",
+        "passes": 9777,
+        "seconds": 5.000435,
+        "passes_per_second": 1955.229894999135,
+        "output": "Primes up to and including 1000000: 78498\nvx;9777;5.000435;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "g",
+        "passes": 10175,
+        "seconds": 5.000042,
+        "passes_per_second": 2034.9829061435885,
+        "output": "Primes up to and including 1000000: 78498\nvx;10175;5.000042;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "g",
+        "passes": 10215,
+        "seconds": 5.000326,
+        "passes_per_second": 2042.8668050843085,
+        "output": "Primes up to and including 1000000: 78498\nvx;10215;5.000326;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "p4",
+        "passes": 9964,
+        "seconds": 5.000246,
+        "passes_per_second": 1992.7019590636141,
+        "output": "Primes up to and including 1000000: 78498\nvx;9964;5.000246;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "u4",
+        "passes": 9181,
+        "seconds": 5.000414,
+        "passes_per_second": 1836.047975227651,
+        "output": "Primes up to and including 1000000: 78498\nvx;9181;5.000414;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "u2",
+        "passes": 8704,
+        "seconds": 5.000077,
+        "passes_per_second": 1740.7731920928418,
+        "output": "Primes up to and including 1000000: 78498\nvx;8704;5.000077;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "p1",
+        "passes": 9102,
+        "seconds": 5.000148,
+        "passes_per_second": 1820.3461177549143,
+        "output": "Primes up to and including 1000000: 78498\nvx;9102;5.000148;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "v1",
+        "passes": 8179,
+        "seconds": 5.000408,
+        "passes_per_second": 1635.6665296111837,
+        "output": "Primes up to and including 1000000: 78498\nvx;8179;5.000408;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "v1",
+        "passes": 8195,
+        "seconds": 5.000346,
+        "passes_per_second": 1638.8865890480376,
+        "output": "Primes up to and including 1000000: 78498\nvx;8195;5.000346;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "p1",
+        "passes": 9127,
+        "seconds": 5.000485,
+        "passes_per_second": 1825.2229533735226,
+        "output": "Primes up to and including 1000000: 78498\nvx;9127;5.000485;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "u2",
+        "passes": 8633,
+        "seconds": 5.000396,
+        "passes_per_second": 1726.4632641094825,
+        "output": "Primes up to and including 1000000: 78498\nvx;8633;5.000396;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "u4",
+        "passes": 9043,
+        "seconds": 5.000331,
+        "passes_per_second": 1808.4802786055564,
+        "output": "Primes up to and including 1000000: 78498\nvx;9043;5.000331;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "p4",
+        "passes": 9891,
+        "seconds": 5.000088,
+        "passes_per_second": 1978.1651842927565,
+        "output": "Primes up to and including 1000000: 78498\nvx;9891;5.000088;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "g",
+        "passes": 10467,
+        "seconds": 5.000182,
+        "passes_per_second": 2093.3238030135703,
+        "output": "Primes up to and including 1000000: 78498\nvx;10467;5.000182;1;algorithm=base,faithful=yes,bits=1"
+      }
+    ]
+  },
+  "iter3": {
+    "label": "iter3",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "g": 2097.717769463437,
+      "gp": 2427.567956102979,
+      "gpu4": 2515.2445578863226,
+      "per3": 2352.473436929093,
+      "per35": 2692.3020002071926,
+      "per357": 2964.5940708118587,
+      "g16": 2144.1549727455726
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "g",
+        "passes": 10489,
+        "seconds": 5.000196,
+        "passes_per_second": 2097.717769463437,
+        "output": "Primes up to and including 1000000: 78498\nvx;10489;5.000196;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "gp",
+        "passes": 12171,
+        "seconds": 5.000035,
+        "passes_per_second": 2434.1829607192753,
+        "output": "Primes up to and including 1000000: 78498\nvx;12171;5.000035;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "gpu4",
+        "passes": 12577,
+        "seconds": 5.000309,
+        "passes_per_second": 2515.2445578863226,
+        "output": "Primes up to and including 1000000: 78498\nvx;12577;5.000309;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "per3",
+        "passes": 11824,
+        "seconds": 5.000304,
+        "passes_per_second": 2364.6562289012827,
+        "output": "Primes up to and including 1000000: 78498\nvx;11824;5.000304;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "per35",
+        "passes": 13462,
+        "seconds": 5.000182,
+        "passes_per_second": 2692.3020002071926,
+        "output": "Primes up to and including 1000000: 78498\nvx;13462;5.000182;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "per357",
+        "passes": 14823,
+        "seconds": 5.00001,
+        "passes_per_second": 2964.5940708118587,
+        "output": "Primes up to and including 1000000: 78498\nvx;14823;5.000010;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "g16",
+        "passes": 10761,
+        "seconds": 5.000164,
+        "passes_per_second": 2152.129410155347,
+        "output": "Primes up to and including 1000000: 78498\nvx;10761;5.000164;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "g16",
+        "passes": 10694,
+        "seconds": 5.000442,
+        "passes_per_second": 2138.610946792304,
+        "output": "Primes up to and including 1000000: 78498\nvx;10694;5.000442;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "per357",
+        "passes": 14745,
+        "seconds": 5.000164,
+        "passes_per_second": 2948.9032759725483,
+        "output": "Primes up to and including 1000000: 78498\nvx;14745;5.000164;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "per35",
+        "passes": 13503,
+        "seconds": 5.000086,
+        "passes_per_second": 2700.553550478932,
+        "output": "Primes up to and including 1000000: 78498\nvx;13503;5.000086;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "per3",
+        "passes": 11763,
+        "seconds": 5.000269,
+        "passes_per_second": 2352.473436929093,
+        "output": "Primes up to and including 1000000: 78498\nvx;11763;5.000269;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "gpu4",
+        "passes": 12696,
+        "seconds": 5.000117,
+        "passes_per_second": 2539.1405841103315,
+        "output": "Primes up to and including 1000000: 78498\nvx;12696;5.000117;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "gp",
+        "passes": 12138,
+        "seconds": 5.000066,
+        "passes_per_second": 2427.567956102979,
+        "output": "Primes up to and including 1000000: 78498\nvx;12138;5.000066;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "g",
+        "passes": 10510,
+        "seconds": 5.000162,
+        "passes_per_second": 2101.931897406524,
+        "output": "Primes up to and including 1000000: 78498\nvx;10510;5.000162;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "g",
+        "passes": 10433,
+        "seconds": 5.000058,
+        "passes_per_second": 2086.5757957207697,
+        "output": "Primes up to and including 1000000: 78498\nvx;10433;5.000058;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "gp",
+        "passes": 12124,
+        "seconds": 5.000161,
+        "passes_per_second": 2424.7219239540486,
+        "output": "Primes up to and including 1000000: 78498\nvx;12124;5.000161;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "gpu4",
+        "passes": 12569,
+        "seconds": 5.00037,
+        "passes_per_second": 2513.6139925645502,
+        "output": "Primes up to and including 1000000: 78498\nvx;12569;5.000370;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "per3",
+        "passes": 11699,
+        "seconds": 5.000212,
+        "passes_per_second": 2339.70079668622,
+        "output": "Primes up to and including 1000000: 78498\nvx;11699;5.000212;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "per35",
+        "passes": 13212,
+        "seconds": 5.000176,
+        "passes_per_second": 2642.3069907939243,
+        "output": "Primes up to and including 1000000: 78498\nvx;13212;5.000176;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "per357",
+        "passes": 15014,
+        "seconds": 5.000216,
+        "passes_per_second": 3002.6702846437033,
+        "output": "Primes up to and including 1000000: 78498\nvx;15014;5.000216;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "g16",
+        "passes": 10721,
+        "seconds": 5.000105,
+        "passes_per_second": 2144.1549727455726,
+        "output": "Primes up to and including 1000000: 78498\nvx;10721;5.000105;1;algorithm=base,faithful=yes,bits=1"
+      }
+    ]
+  },
+  "iter4": {
+    "label": "iter4",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "per357": 2984.5337433508976,
+      "short": 2993.050946062886,
+      "wheel6": 5172.9824118598,
+      "wheel30": 6853.603986925975,
+      "wheel210": 6400.388479300736
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "per357",
+        "passes": 14750,
+        "seconds": 5.000246,
+        "passes_per_second": 2949.854867140537,
+        "output": "Primes up to and including 1000000: 78498\nvx;14750;5.000246;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "short",
+        "passes": 14741,
+        "seconds": 5.000324,
+        "passes_per_second": 2948.0089690188074,
+        "output": "Primes up to and including 1000000: 78498\nvx;14741;5.000324;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "wheel6",
+        "passes": 25865,
+        "seconds": 5.000017,
+        "passes_per_second": 5172.9824118598,
+        "output": "Primes up to and including 1000000: 78498\nvx;25865;5.000017;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "wheel30",
+        "passes": 34269,
+        "seconds": 5.000143,
+        "passes_per_second": 6853.603986925975,
+        "output": "Primes up to and including 1000000: 78498\nvx;34269;5.000143;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "wheel210",
+        "passes": 32190,
+        "seconds": 5.000023,
+        "passes_per_second": 6437.970385336228,
+        "output": "Primes up to and including 1000000: 78498\nvx;32190;5.000023;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "wheel210",
+        "passes": 32002,
+        "seconds": 5.000009,
+        "passes_per_second": 6400.388479300736,
+        "output": "Primes up to and including 1000000: 78498\nvx;32002;5.000009;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "wheel30",
+        "passes": 32429,
+        "seconds": 5.000043,
+        "passes_per_second": 6485.744222599686,
+        "output": "Primes up to and including 1000000: 78498\nvx;32429;5.000043;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "wheel6",
+        "passes": 25246,
+        "seconds": 5.000018,
+        "passes_per_second": 5049.1818229454375,
+        "output": "Primes up to and including 1000000: 78498\nvx;25246;5.000018;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "short",
+        "passes": 14966,
+        "seconds": 5.000249,
+        "passes_per_second": 2993.050946062886,
+        "output": "Primes up to and including 1000000: 78498\nvx;14966;5.000249;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "per357",
+        "passes": 15071,
+        "seconds": 5.00018,
+        "passes_per_second": 3014.091492706262,
+        "output": "Primes up to and including 1000000: 78498\nvx;15071;5.000180;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "per357",
+        "passes": 14923,
+        "seconds": 5.000111,
+        "passes_per_second": 2984.5337433508976,
+        "output": "Primes up to and including 1000000: 78498\nvx;14923;5.000111;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "short",
+        "passes": 15005,
+        "seconds": 5.000158,
+        "passes_per_second": 3000.905171396584,
+        "output": "Primes up to and including 1000000: 78498\nvx;15005;5.000158;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "wheel6",
+        "passes": 25918,
+        "seconds": 5.000087,
+        "passes_per_second": 5183.50980692936,
+        "output": "Primes up to and including 1000000: 78498\nvx;25918;5.000087;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "wheel30",
+        "passes": 34352,
+        "seconds": 5.000139,
+        "passes_per_second": 6870.209008189572,
+        "output": "Primes up to and including 1000000: 78498\nvx;34352;5.000139;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "wheel210",
+        "passes": 31847,
+        "seconds": 5.000072,
+        "passes_per_second": 6369.30828196074,
+        "output": "Primes up to and including 1000000: 78498\nvx;31847;5.000072;1;algorithm=wheel,faithful=yes,bits=1"
+      }
+    ]
+  },
+  "iter5": {
+    "label": "iter5",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "wheel30": 6683.699744503832,
+      "wptr": 8025.1181437949335,
+      "winit": 6642.021993810566,
+      "wptrinit": 8175.295356219441
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "wheel30",
+        "passes": 33359,
+        "seconds": 5.00006,
+        "passes_per_second": 6671.719939360727,
+        "output": "Primes up to and including 1000000: 78498\nvx;33359;5.000060;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "wptr",
+        "passes": 40475,
+        "seconds": 5.000012,
+        "passes_per_second": 8094.9805720466275,
+        "output": "Primes up to and including 1000000: 78498\nvx;40475;5.000012;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "winit",
+        "passes": 34006,
+        "seconds": 5.000144,
+        "passes_per_second": 6801.004131081026,
+        "output": "Primes up to and including 1000000: 78498\nvx;34006;5.000144;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "wptrinit",
+        "passes": 40877,
+        "seconds": 5.000064,
+        "passes_per_second": 8175.295356219441,
+        "output": "Primes up to and including 1000000: 78498\nvx;40877;5.000064;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "wptrinit",
+        "passes": 41021,
+        "seconds": 5.000108,
+        "passes_per_second": 8204.02279310767,
+        "output": "Primes up to and including 1000000: 78498\nvx;41021;5.000108;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "winit",
+        "passes": 33211,
+        "seconds": 5.000134,
+        "passes_per_second": 6642.021993810566,
+        "output": "Primes up to and including 1000000: 78498\nvx;33211;5.000134;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "wptr",
+        "passes": 38962,
+        "seconds": 5.000033,
+        "passes_per_second": 7792.348570499435,
+        "output": "Primes up to and including 1000000: 78498\nvx;38962;5.000033;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "wheel30",
+        "passes": 33419,
+        "seconds": 5.000075,
+        "passes_per_second": 6683.699744503832,
+        "output": "Primes up to and including 1000000: 78498\nvx;33419;5.000075;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "wheel30",
+        "passes": 33504,
+        "seconds": 5.000002,
+        "passes_per_second": 6700.797319681072,
+        "output": "Primes up to and including 1000000: 78498\nvx;33504;5.000002;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "wptr",
+        "passes": 40126,
+        "seconds": 5.000051,
+        "passes_per_second": 8025.1181437949335,
+        "output": "Primes up to and including 1000000: 78498\nvx;40126;5.000051;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "winit",
+        "passes": 33079,
+        "seconds": 5.000099,
+        "passes_per_second": 6615.6690097536075,
+        "output": "Primes up to and including 1000000: 78498\nvx;33079;5.000099;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "wptrinit",
+        "passes": 40779,
+        "seconds": 5.000069,
+        "passes_per_second": 8155.687451513169,
+        "output": "Primes up to and including 1000000: 78498\nvx;40779;5.000069;1;algorithm=wheel,faithful=yes,bits=1"
+      }
+    ]
+  },
+  "final": {
+    "label": "committed",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "v0": 1144.6109102776222,
+      "committed_base": 2531.48912077651,
+      "committed_wheel": 8052.767788928844,
+      "c": 1646.866603805092
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "v0",
+        "passes": 5716,
+        "seconds": 5.000465,
+        "passes_per_second": 1143.0936922866174,
+        "output": "Primes up to and including 1000000: 78498\nvx;5716;5.000465;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "committed_base",
+        "passes": 12427,
+        "seconds": 5.000329,
+        "passes_per_second": 2485.2364714401792,
+        "output": "Primes up to and including 1000000: 78498\nvx;12427;5.000329;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "committed_wheel",
+        "passes": 40264,
+        "seconds": 5.00002,
+        "passes_per_second": 8052.767788928844,
+        "output": "Primes up to and including 1000000: 78498\nvx;40264;5.000020;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "c",
+        "passes": 8253,
+        "seconds": 5.000336,
+        "passes_per_second": 1650.4890871333446,
+        "output": "danielspaangberg_1of2;8253;5.000336;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "c",
+        "passes": 8164,
+        "seconds": 5.000006,
+        "passes_per_second": 1632.7980406423512,
+        "output": "danielspaangberg_1of2;8164;5.000006;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "committed_wheel",
+        "passes": 39638,
+        "seconds": 5.000002,
+        "passes_per_second": 7927.596828961268,
+        "output": "Primes up to and including 1000000: 78498\nvx;39638;5.000002;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "committed_base",
+        "passes": 12658,
+        "seconds": 5.000219,
+        "passes_per_second": 2531.48912077651,
+        "output": "Primes up to and including 1000000: 78498\nvx;12658;5.000219;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "v0",
+        "passes": 5735,
+        "seconds": 5.00074,
+        "passes_per_second": 1146.8302691201702,
+        "output": "Primes up to and including 1000000: 78498\nvx;5735;5.000740;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "v0",
+        "passes": 5724,
+        "seconds": 5.000826,
+        "passes_per_second": 1144.6109102776222,
+        "output": "Primes up to and including 1000000: 78498\nvx;5724;5.000826;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "committed_base",
+        "passes": 12702,
+        "seconds": 5.000315,
+        "passes_per_second": 2540.2399648822125,
+        "output": "Primes up to and including 1000000: 78498\nvx;12702;5.000315;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "committed_wheel",
+        "passes": 40370,
+        "seconds": 5.00009,
+        "passes_per_second": 8073.854670615929,
+        "output": "Primes up to and including 1000000: 78498\nvx;40370;5.000090;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "c",
+        "passes": 8235,
+        "seconds": 5.000405,
+        "passes_per_second": 1646.866603805092,
+        "output": "danielspaangberg_1of2;8235;5.000405;1;algorithm=base,faithful=yes,bits=1"
+      }
+    ]
+  },
+  "previous_cleanup_candidate": {
+    "label": "final",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "pinned_cpu": 0,
+    "medians": {
+      "v0": 1136.9554313470912,
+      "final_base": 2490.4759742964798,
+      "final_wheel": 7879.899137291042,
+      "c": 1645.5045607354775
+    },
+    "runs": [
+      {
+        "round": 1,
+        "program": "v0",
+        "passes": 5685,
+        "seconds": 5.000196,
+        "passes_per_second": 1136.9554313470912,
+        "output": "Primes up to and including 1000000: 78498\nvx;5685;5.000196;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "final_base",
+        "passes": 12562,
+        "seconds": 5.000181,
+        "passes_per_second": 2512.30905441223,
+        "output": "Primes up to and including 1000000: 78498\nvx;12562;5.000181;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "final_wheel",
+        "passes": 39188,
+        "seconds": 5.000082,
+        "passes_per_second": 7837.4714654679665,
+        "output": "Primes up to and including 1000000: 78498\nvx;39188;5.000082;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 1,
+        "program": "c",
+        "passes": 8228,
+        "seconds": 5.00029,
+        "passes_per_second": 1645.5045607354775,
+        "output": "danielspaangberg_1of2;8228;5.000290;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "c",
+        "passes": 8245,
+        "seconds": 5.000549,
+        "passes_per_second": 1648.8189596782272,
+        "output": "danielspaangberg_1of2;8245;5.000549;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "final_wheel",
+        "passes": 40351,
+        "seconds": 5.00011,
+        "passes_per_second": 8070.022459505891,
+        "output": "Primes up to and including 1000000: 78498\nvx;40351;5.000110;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "final_base",
+        "passes": 12397,
+        "seconds": 5.000223,
+        "passes_per_second": 2479.289423691703,
+        "output": "Primes up to and including 1000000: 78498\nvx;12397;5.000223;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 2,
+        "program": "v0",
+        "passes": 5569,
+        "seconds": 5.000086,
+        "passes_per_second": 1113.780842969501,
+        "output": "Primes up to and including 1000000: 78498\nvx;5569;5.000086;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "v0",
+        "passes": 5718,
+        "seconds": 5.000606,
+        "passes_per_second": 1143.4614124768077,
+        "output": "Primes up to and including 1000000: 78498\nvx;5718;5.000606;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "final_base",
+        "passes": 12453,
+        "seconds": 5.000249,
+        "passes_per_second": 2490.4759742964798,
+        "output": "Primes up to and including 1000000: 78498\nvx;12453;5.000249;1;algorithm=base,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "final_wheel",
+        "passes": 39400,
+        "seconds": 5.000064,
+        "passes_per_second": 7879.899137291042,
+        "output": "Primes up to and including 1000000: 78498\nvx;39400;5.000064;1;algorithm=wheel,faithful=yes,bits=1"
+      },
+      {
+        "round": 3,
+        "program": "c",
+        "passes": 8197,
+        "seconds": 5.000324,
+        "passes_per_second": 1639.2937737634602,
+        "output": "danielspaangberg_1of2;8197;5.000324;1;algorithm=base,faithful=yes,bits=1"
+      }
+    ]
+  }
+}

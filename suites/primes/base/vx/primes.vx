@@ -1,0 +1,129 @@
+// Single-threaded sieve of Eratosthenes for the GitHub Primes benchmark rules.
+// Stores only odd numbers, one bit each. A set bit means composite.
+import core::convert;
+import core::option;
+import core::time;
+import std::root;
+import std::string;
+import std::time;
+import std::vec;
+
+struct PrimeSieve {
+  size : i32,
+  bits : Vec<u64>,
+}
+
+fn new_sieve(size : i32) -> PrimeSieve {
+  let words = (size / 2) / 64 + 1;
+  let bits = unsafe { Vec<u64>::zeroed(words) };
+  return PrimeSieve { size : size, bits : bits };
+}
+
+fn run_sieve(size : i32) -> PrimeSieve {
+  let sieve = new_sieve(size);
+  // The vector never grows. Loop bounds keep every direct access within it.
+  let bits = sieve.bits.as_mut_ptr();
+  let limit = ((size + 1) / 2) as u32;
+  let mut factor = 3;
+  while factor * factor <= size {
+    let index = (factor as u32) >> 1u32;
+    let ow = (index >> 6u32) as i32;
+    let word = unsafe { bits[ow] };
+    let mask = 1u64 << u64::from((index & 63u32));
+    if (word & mask) == 0u64 {
+      let multiple = factor * factor;
+      let mut idx = (multiple / 2) as u32;
+      let step = factor as u32;
+      if factor < 32 {
+        while idx + 192u32 < limit {
+          // Combine the multiples that fall within one 64-bit word.
+          let gw = (idx >> 6u32) as i32;
+          let gend = ((idx >> 6u32) + 1u32) << 6u32;
+          let mut combined = 0u64;
+          while idx < gend {
+            combined = combined | (1u64 << u64::from((idx & 63u32)));
+            idx += step;
+          }
+          unsafe { bits[gw] = bits[gw] | combined; }
+        }
+      }
+      while idx + 3u32 * step < limit {
+        let w0 = (idx >> 6u32) as i32;
+        let m0 = 1u64 << u64::from((idx & 63u32));
+        unsafe { bits[w0] = bits[w0] | m0; }
+        let w1 = ((idx + 1u32 * step) >> 6u32) as i32;
+        let m1 = 1u64 << u64::from(((idx + 1u32 * step) & 63u32));
+        unsafe { bits[w1] = bits[w1] | m1; }
+        let w2 = ((idx + 2u32 * step) >> 6u32) as i32;
+        let m2 = 1u64 << u64::from(((idx + 2u32 * step) & 63u32));
+        unsafe { bits[w2] = bits[w2] | m2; }
+        let w3 = ((idx + 3u32 * step) >> 6u32) as i32;
+        let m3 = 1u64 << u64::from(((idx + 3u32 * step) & 63u32));
+        unsafe { bits[w3] = bits[w3] | m3; }
+        idx += 4u32 * step;
+      }
+      while idx < limit {
+        let w = (idx >> 6u32) as i32;
+        let m = 1u64 << u64::from((idx & 63u32));
+        unsafe { bits[w] = bits[w] | m; }
+        idx += step;
+      }
+    }
+    factor += 2;
+  }
+  return sieve;
+}
+
+fn main(_root : Root, args : Vec<String>) -> i32 {
+  let mut size = 1000000;
+  if args.len() > 1 {
+    let arg = args.get_ref(1).to_bytes();
+    size = i64::parse(&arg, 0, arg.len()).unwrap() as i32;
+  }
+  if size < 2 || size > 100000000 {
+    println!("Size must be between 2 and 100000000.");
+    return 1;
+  }
+
+  let check = run_sieve(size);
+  let mut count = 1;
+  let mut n = 3;
+  while n <= size {
+    let idx = n / 2;
+    if (check.bits[idx / 64] & (1u64 << ((idx % 64) as u64))) == 0u64 {
+      count += 1;
+    }
+    n += 2;
+  }
+  println!("Primes up to and including {}: {}", size, count);
+  if args.len() > 1 {
+    return 0;
+  }
+  if count != 78498 {
+    return 1;
+  }
+
+  let start = Instant::now();
+  let mut passes = 0;
+  loop {
+    let sieve = run_sieve(size);
+    passes += 1;
+    if start.elapsed().as_nanos() >= 5000000000u64 {
+      let seconds = start.elapsed().as_secs_f64();
+      let mut same = sieve.bits.len() == check.bits.len();
+      if same {
+        for i in 0..sieve.bits.len() {
+          if sieve.bits[i] != check.bits[i] {
+            same = false;
+          }
+        }
+      }
+      if !same {
+        return 1;
+      }
+      println!("vx;{};{:.6};1;algorithm=base,faithful=yes,bits=1", passes, seconds);
+      break;
+    }
+  }
+  return 0;
+}
