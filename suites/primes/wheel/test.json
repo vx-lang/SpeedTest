@@ -1,0 +1,46 @@
+{
+  "description": "GitHub Primes: wheel-based sieve of Eratosthenes up to 1,000,000",
+  "minimum_seconds": 5,
+  "check_limits": [
+    2,
+    3,
+    8,
+    9,
+    10,
+    25,
+    49,
+    127,
+    128,
+    129,
+    255,
+    256,
+    257,
+    1000,
+    13567,
+    13568,
+    13569,
+    13695,
+    13696,
+    13697,
+    26880,
+    1000000,
+    1000001
+  ],
+  "implementations": {
+    "vx": {
+      "language": "vx",
+      "source": "vx/primes.vx",
+      "check_count": true
+    },
+    "c": {
+      "language": "c",
+      "source": "../common/c/sieve_1of2.c",
+      "flags": [
+        "-DCOMPILE_64_BIT"
+      ],
+      "libs": [
+        "-lm"
+      ]
+    }
+  }
+}
