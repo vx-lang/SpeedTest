@@ -1,0 +1,111 @@
+{
+  "cpu": "Intel Xeon virtual machine",
+  "pinned_cpu": 0,
+  "vx": "0.0.7",
+  "flags": "-O3",
+  "limit": 1000000,
+  "runs": [
+    {
+      "round": 1,
+      "program": "previous_segmented",
+      "passes": 9195,
+      "seconds": 5.000494,
+      "passes_per_second": 1838.8183247495149,
+      "output": "Primes up to and including 1000000: 78498\nvx;9195;5.000494;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 1,
+      "program": "optimized_segmented",
+      "passes": 34461,
+      "seconds": 5.000008,
+      "passes_per_second": 6892.188972497644,
+      "output": "Primes up to and including 1000000: 78498\nvx;34461;5.000008;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 1,
+      "program": "wheel",
+      "passes": 34020,
+      "seconds": 5.0001,
+      "passes_per_second": 6803.863922721546,
+      "output": "Primes up to and including 1000000: 78498\nvx;34020;5.000100;1;algorithm=wheel,faithful=yes,bits=1"
+    },
+    {
+      "round": 1,
+      "program": "c",
+      "passes": 5149,
+      "seconds": 5.000404,
+      "passes_per_second": 1029.7167988826504,
+      "output": "danielspaangberg_1of2;5149;5.000404;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "program": "c",
+      "passes": 5152,
+      "seconds": 5.000595,
+      "passes_per_second": 1030.2773969897582,
+      "output": "danielspaangberg_1of2;5152;5.000595;1;algorithm=base,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "program": "wheel",
+      "passes": 34215,
+      "seconds": 5.000081,
+      "passes_per_second": 6842.889145195848,
+      "output": "Primes up to and including 1000000: 78498\nvx;34215;5.000081;1;algorithm=wheel,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "program": "optimized_segmented",
+      "passes": 34335,
+      "seconds": 5.000109,
+      "passes_per_second": 6866.850302663402,
+      "output": "Primes up to and including 1000000: 78498\nvx;34335;5.000109;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 2,
+      "program": "previous_segmented",
+      "passes": 9109,
+      "seconds": 5.000317,
+      "passes_per_second": 1821.6845052023702,
+      "output": "Primes up to and including 1000000: 78498\nvx;9109;5.000317;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "program": "previous_segmented",
+      "passes": 9097,
+      "seconds": 5.000002,
+      "passes_per_second": 1819.399272240291,
+      "output": "Primes up to and including 1000000: 78498\nvx;9097;5.000002;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "program": "optimized_segmented",
+      "passes": 39972,
+      "seconds": 5.000027,
+      "passes_per_second": 7994.356830473115,
+      "output": "Primes up to and including 1000000: 78498\nvx;39972;5.000027;1;algorithm=other,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "program": "wheel",
+      "passes": 33386,
+      "seconds": 5.000173,
+      "passes_per_second": 6676.9689768734,
+      "output": "Primes up to and including 1000000: 78498\nvx;33386;5.000173;1;algorithm=wheel,faithful=yes,bits=1"
+    },
+    {
+      "round": 3,
+      "program": "c",
+      "passes": 6760,
+      "seconds": 5.000215,
+      "passes_per_second": 1351.9418664997406,
+      "output": "danielspaangberg_1of2;6760;5.000215;1;algorithm=base,faithful=yes,bits=1"
+    }
+  ],
+  "median_passes_per_second": {
+    "previous_segmented": 1821.6845052023702,
+    "optimized_segmented": 6892.188972497644,
+    "wheel": 6803.863922721546,
+    "c": 1030.2773969897582
+  }
+}

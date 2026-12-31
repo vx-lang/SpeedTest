@@ -9,7 +9,7 @@ least 5 seconds.
 |---|---|
 | [`base/`](base/) | The base algorithm, as in the C reference. This is the direct comparison between Vx and C. |
 | [`wheel/`](wheel/) | A faster Vx sieve that copies a periodic pattern for the multiples of 3, 5, and 7, then skips multiples of 3 and 5 when marking with later primes. |
-| [`segmented/`](segmented/) | A Vx sieve that finds the primes up to the square root of the limit, then marks composites in 16 KiB segments, remembering the next multiple of each prime for the following segment. The complete bit array is still returned. |
+| [`segmented/`](segmented/) | A Vx sieve that finds the primes up to the square root of the limit, then marks composites in 16 KiB segments, remembering the next multiple of each prime for the following segment. For larger limits, each segment starts with the periodic multiples of 3, 5, and 7, and later primes use a modulo-30 wheel. The complete bit array is still returned. |
 
 ## Build and run
 
@@ -80,7 +80,7 @@ Both final Vx programs produced the complete list of primes, matching an indepen
 sieve, for 162 limits, including every limit from 2 through 139, word boundaries, the boundary
 between the small and large sieve paths, 1,000,000, and 1,000,001.
 
-### Segmented sieve comparison
+### Initial segmented sieve comparison
 
 A separate session measured the segmented sieve alongside the base, wheel, and C programs,
 on the same machine with the same settings. Compare values within this table only.
@@ -98,6 +98,28 @@ Vx base sieve, and slower than the Vx wheel sieve. These measurements are in
 The segmented sieve produced the complete list of primes, matching an independent Python
 sieve, for 173 limits, including every limit from 2 through 139, segment boundaries,
 1,000,000, 1,000,001, and 10,000,000.
+
+### Optimized segmented sieve comparison
+
+The segmented sieve now combines segmentation with the periodic pattern and modulo-30 wheel
+used by the wheel sieve. Small limits use the previous segmented algorithm.
+
+A separate session measured these programs on the same machine, pinned to CPU 0, with Vx 0.0.7
+and gcc 14.2.0 at `-O3`. Each value is the median of three runs of at least 5 seconds.
+
+| Program | Median passes per second |
+|---|---:|
+| Vx, previous segmented | 1,822 |
+| Vx, optimized segmented | 6,892 |
+| Vx, wheel | 6,804 |
+| C, Daniel Spångberg's `sieve_1of2.c` | 1,030 |
+
+The optimized segmented sieve is 3.8 times as fast as the previous segmented sieve
+and about as fast as the existing wheel sieve. These measurements are in
+[`runs/primes-segmented-optimized-2026-12-30.json`](../../runs/primes-segmented-optimized-2026-12-30.json).
+The optimized sieve produced the complete list of primes, matching an independent Python sieve,
+for 371 limits, including every limit from 2 through 299, the boundary between the small and
+large paths, segment boundaries, 1,000,000, 1,000,001, and 10,000,000.
 
 ## Adding tests
 
