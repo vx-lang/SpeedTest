@@ -4,6 +4,8 @@
 //
 // A small sieve finds the odd primes up to the square root of the limit. The result
 // is then marked segment by segment, so that the words being written stay in cache.
+// For larger limits, each segment starts with the periodic multiples of 3, 5, and 7.
+// Later primes mark only multiples whose other factor is coprime to 2, 3, and 5.
 // Each base prime records the next multiple to mark in the following segment.
 // The complete bit array is returned, as in the other sieves.
 import core::convert;
@@ -19,6 +21,7 @@ struct PrimeSieve {
   bits : Vec<u64>,
   factors : Vec<u32>,
   next : Vec<u32>,
+  phase : Vec<u32>,
 }
 
 fn new_sieve(size : i32, root : i32) -> PrimeSieve {
@@ -27,7 +30,8 @@ fn new_sieve(size : i32, root : i32) -> PrimeSieve {
   let capacity = root / 2 + 1;
   let factors = unsafe { Vec<u32>::zeroed(capacity) };
   let next = unsafe { Vec<u32>::zeroed(capacity) };
-  return PrimeSieve { size : size, bits : bits, factors : factors, next : next };
+  let phase = unsafe { Vec<u32>::zeroed(capacity) };
+  return PrimeSieve { size : size, bits : bits, factors : factors, next : next, phase : phase };
 }
 
 fn run_sieve(size : i32) -> PrimeSieve {
@@ -52,6 +56,7 @@ fn run_sieve(size : i32) -> PrimeSieve {
   let small = unsafe { Vec<u64>::zeroed((root / 2) / 64 + 1) };
   // None of the vectors grows. All indices below are within their allocations.
   let bits = sieve.bits.as_mut_ptr();
+  let phases = sieve.phase.as_mut_ptr();
   let factors = sieve.factors.as_mut_ptr();
   let next = sieve.next.as_mut_ptr();
   let sp = small.as_mut_ptr();
@@ -80,66 +85,257 @@ fn run_sieve(size : i32) -> PrimeSieve {
   }
 
   let limit = ((size + 1) / 2) as u32;
-  // 131,072 odd numbers occupy 2,048 words, or 16 KiB.
-  let segment = 131072u32;
-  let mut low = 0u32;
-  let mut active = 0;
-  while low < limit {
-    let mut high = low + segment;
-    if high > limit {
-      high = limit;
+  let full_words = (limit >> 6u32) as i32;
+  if full_words > 106 {
+    // Words 1 through 105 contain one complete periodic pattern.
+    let prefix_end = 6784u32;
+    let mut pidx3 = 4u32;
+    while pidx3 < prefix_end {
+      let pw = (pidx3 >> 6u32) as i32;
+      unsafe { bits[pw] = bits[pw] | (1u64 << u64::from((pidx3 & 63u32))); }
+      pidx3 += 3u32;
     }
-    // Activate primes whose squares occur before the end of this segment.
-    let mut more = true;
-    while more && active < used {
-      let p_active = unsafe { factors[active] };
-      if ((p_active * p_active) >> 1u32) < high {
-        active += 1;
-      } else {
-        more = false;
+    let mut pidx5 = 12u32;
+    while pidx5 < prefix_end {
+      let pw = (pidx5 >> 6u32) as i32;
+      unsafe { bits[pw] = bits[pw] | (1u64 << u64::from((pidx5 & 63u32))); }
+      pidx5 += 5u32;
+    }
+    let mut pidx7 = 24u32;
+    while pidx7 < prefix_end {
+      let pw = (pidx7 >> 6u32) as i32;
+      unsafe { bits[pw] = bits[pw] | (1u64 << u64::from((pidx7 & 63u32))); }
+      pidx7 += 7u32;
+    }
+    // Later primes mark the result bits, so keep an unchanged copy of the pattern.
+    let pattern = unsafe { Vec<u64>::zeroed(105) };
+    let pp = pattern.as_mut_ptr();
+    let mut save = 0;
+    while save < 105 {
+      unsafe { pp[save] = bits[save + 1]; }
+      save += 1;
+    }
+    let deltas = unsafe { Vec<u32>::zeroed(8) };
+    let dp = deltas.as_mut_ptr();
+    unsafe { dp[0] = 3u32; }
+    unsafe { dp[1] = 2u32; }
+    unsafe { dp[2] = 1u32; }
+    unsafe { dp[3] = 2u32; }
+    unsafe { dp[4] = 1u32; }
+    unsafe { dp[5] = 2u32; }
+    unsafe { dp[6] = 3u32; }
+    unsafe { dp[7] = 1u32; }
+
+    // Record where each larger prime starts on the modulo-30 wheel.
+    let residues = unsafe { Vec<u32>::zeroed(30) };
+    let rp = residues.as_mut_ptr();
+    unsafe {
+      rp[7] = 1u32;
+      rp[11] = 2u32;
+      rp[13] = 3u32;
+      rp[17] = 4u32;
+      rp[19] = 5u32;
+      rp[23] = 6u32;
+      rp[29] = 7u32;
+    }
+    let mut j = 3;
+    while j < used {
+      let p0 = unsafe { factors[j] };
+      unsafe { phases[j] = rp[(p0 % 30u32) as i32]; }
+      j += 1;
+    }
+
+    let segment = 131072u32;
+    let mut low = 0u32;
+    let mut active = 0;
+    while low < limit {
+      let mut high = low + segment;
+      if high > limit {
+        high = limit;
       }
-    }
-    let mut k = 0;
-    while k < active {
-      let step = unsafe { factors[k] };
-      let mut idx = unsafe { next[k] };
-      if step < 32u32 {
-        while idx + 192u32 < high {
-          let gw = (idx >> 6u32) as i32;
-          let gend = ((idx >> 6u32) + 1u32) << 6u32;
-          let mut combined = 0u64;
-          while idx < gend {
-            combined = combined | (1u64 << u64::from((idx & 63u32)));
-            idx += step;
+
+      // Fill this segment with the multiples of 3, 5, and 7.
+      let current_start = (low >> 6u32) as i32;
+      let mut cw = current_start;
+      if cw < 106 {
+        cw = 106;
+      }
+      let segment_end = (high >> 6u32) as i32;
+      if low != 0u32 {
+        let mut saved_end = current_start + 105;
+        if saved_end > segment_end {
+          saved_end = segment_end;
+        }
+        let mut pi = (cw - 1) % 105;
+        while cw < saved_end {
+          unsafe { bits[cw] = pp[pi]; }
+          cw += 1;
+          pi += 1;
+          if pi == 105 {
+            pi = 0;
           }
-          unsafe { bits[gw] = bits[gw] | combined; }
         }
       }
-      while idx + 3u32 * step < high {
-        let w0 = (idx >> 6u32) as i32;
-        let m0 = 1u64 << u64::from((idx & 63u32));
-        unsafe { bits[w0] = bits[w0] | m0; }
-        let w1 = ((idx + step) >> 6u32) as i32;
-        let m1 = 1u64 << u64::from(((idx + step) & 63u32));
-        unsafe { bits[w1] = bits[w1] | m1; }
-        let w2 = ((idx + 2u32 * step) >> 6u32) as i32;
-        let m2 = 1u64 << u64::from(((idx + 2u32 * step) & 63u32));
-        unsafe { bits[w2] = bits[w2] | m2; }
-        let w3 = ((idx + 3u32 * step) >> 6u32) as i32;
-        let m3 = 1u64 << u64::from(((idx + 3u32 * step) & 63u32));
-        unsafe { bits[w3] = bits[w3] | m3; }
-        idx += 4u32 * step;
+      while cw < segment_end {
+        unsafe { bits[cw] = bits[cw - 105]; }
+        cw += 1;
       }
-      while idx < high {
-        let w = (idx >> 6u32) as i32;
-        let m = 1u64 << u64::from((idx & 63u32));
-        unsafe { bits[w] = bits[w] | m; }
-        idx += step;
+      if high == limit {
+        let tail_bits = limit & 63u32;
+        if tail_bits != 0u32 {
+          let tail = unsafe { pp[(full_words - 1) % 105] } & ((1u64 << u64::from(tail_bits)) - 1u64);
+          unsafe { bits[full_words] = tail; }
+        }
       }
-      unsafe { next[k] = idx; }
-      k += 1;
+
+      let mut more = true;
+      while more && active < used {
+        let p_active = unsafe { factors[active] };
+        if ((p_active * p_active) >> 1u32) < high {
+          active += 1;
+        } else {
+          more = false;
+        }
+      }
+
+      // The first three base primes (3, 5, and 7) are already in the pattern.
+      let mut k = 3;
+      while k < active {
+        let step = unsafe { factors[k] };
+        let mut idx = unsafe { next[k] };
+        let mut ph = unsafe { phases[k] };
+
+        // Finish a cycle left over from the previous segment.
+        while ph != 0u32 && idx < high {
+          let aP = idx;
+          let wP = (aP >> 6u32) as i32;
+          let mP = 1u64 << u64::from((aP & 63u32));
+          unsafe { bits[wP] = bits[wP] | mP; }
+          idx += step * (unsafe { dp[ph as i32] });
+          ph += 1u32;
+          if ph == 8u32 {
+            ph = 0u32;
+          }
+        }
+
+        let cycle = step * 15u32;
+        while idx + cycle <= high {
+          let aC0 = idx;
+          let wC0 = (aC0 >> 6u32) as i32;
+          let mC0 = 1u64 << u64::from((aC0 & 63u32));
+          unsafe { bits[wC0] = bits[wC0] | mC0; }
+          let aC1 = idx + step * 3u32;
+          let wC1 = (aC1 >> 6u32) as i32;
+          let mC1 = 1u64 << u64::from((aC1 & 63u32));
+          unsafe { bits[wC1] = bits[wC1] | mC1; }
+          let aC2 = idx + step * 5u32;
+          let wC2 = (aC2 >> 6u32) as i32;
+          let mC2 = 1u64 << u64::from((aC2 & 63u32));
+          unsafe { bits[wC2] = bits[wC2] | mC2; }
+          let aC3 = idx + step * 6u32;
+          let wC3 = (aC3 >> 6u32) as i32;
+          let mC3 = 1u64 << u64::from((aC3 & 63u32));
+          unsafe { bits[wC3] = bits[wC3] | mC3; }
+          let aC4 = idx + step * 8u32;
+          let wC4 = (aC4 >> 6u32) as i32;
+          let mC4 = 1u64 << u64::from((aC4 & 63u32));
+          unsafe { bits[wC4] = bits[wC4] | mC4; }
+          let aC5 = idx + step * 9u32;
+          let wC5 = (aC5 >> 6u32) as i32;
+          let mC5 = 1u64 << u64::from((aC5 & 63u32));
+          unsafe { bits[wC5] = bits[wC5] | mC5; }
+          let aC6 = idx + step * 11u32;
+          let wC6 = (aC6 >> 6u32) as i32;
+          let mC6 = 1u64 << u64::from((aC6 & 63u32));
+          unsafe { bits[wC6] = bits[wC6] | mC6; }
+          let aC7 = idx + step * 14u32;
+          let wC7 = (aC7 >> 6u32) as i32;
+          let mC7 = 1u64 << u64::from((aC7 & 63u32));
+          unsafe { bits[wC7] = bits[wC7] | mC7; }
+          idx += cycle;
+        }
+
+        while idx < high {
+          let aT = idx;
+          let wT = (aT >> 6u32) as i32;
+          let mT = 1u64 << u64::from((aT & 63u32));
+          unsafe { bits[wT] = bits[wT] | mT; }
+          idx += step * (unsafe { dp[ph as i32] });
+          ph += 1u32;
+          if ph == 8u32 {
+            ph = 0u32;
+          }
+        }
+        unsafe {
+          next[k] = idx;
+          phases[k] = ph;
+        }
+        k += 1;
+      }
+      low = high;
     }
-    low = high;
+  } else {
+    // 131,072 odd numbers occupy 2,048 words, or 16 KiB.
+    let segment = 131072u32;
+    let mut low = 0u32;
+    let mut active = 0;
+    while low < limit {
+      let mut high = low + segment;
+      if high > limit {
+        high = limit;
+      }
+      // Activate primes whose squares occur before the end of this segment.
+      let mut more = true;
+      while more && active < used {
+        let p_active = unsafe { factors[active] };
+        if ((p_active * p_active) >> 1u32) < high {
+          active += 1;
+        } else {
+          more = false;
+        }
+      }
+      let mut k = 0;
+      while k < active {
+        let step = unsafe { factors[k] };
+        let mut idx = unsafe { next[k] };
+        if step < 32u32 {
+          while idx + 192u32 < high {
+            let gw = (idx >> 6u32) as i32;
+            let gend = ((idx >> 6u32) + 1u32) << 6u32;
+            let mut combined = 0u64;
+            while idx < gend {
+              combined = combined | (1u64 << u64::from((idx & 63u32)));
+              idx += step;
+            }
+            unsafe { bits[gw] = bits[gw] | combined; }
+          }
+        }
+        while idx + 3u32 * step < high {
+          let w0 = (idx >> 6u32) as i32;
+          let m0 = 1u64 << u64::from((idx & 63u32));
+          unsafe { bits[w0] = bits[w0] | m0; }
+          let w1 = ((idx + step) >> 6u32) as i32;
+          let m1 = 1u64 << u64::from(((idx + step) & 63u32));
+          unsafe { bits[w1] = bits[w1] | m1; }
+          let w2 = ((idx + 2u32 * step) >> 6u32) as i32;
+          let m2 = 1u64 << u64::from(((idx + 2u32 * step) & 63u32));
+          unsafe { bits[w2] = bits[w2] | m2; }
+          let w3 = ((idx + 3u32 * step) >> 6u32) as i32;
+          let m3 = 1u64 << u64::from(((idx + 3u32 * step) & 63u32));
+          unsafe { bits[w3] = bits[w3] | m3; }
+          idx += 4u32 * step;
+        }
+        while idx < high {
+          let w = (idx >> 6u32) as i32;
+          let m = 1u64 << u64::from((idx & 63u32));
+          unsafe { bits[w] = bits[w] | m; }
+          idx += step;
+        }
+        unsafe { next[k] = idx; }
+        k += 1;
+      }
+      low = high;
+    }
   }
   return sieve;
 }
